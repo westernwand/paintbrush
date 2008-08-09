@@ -33,4 +33,20 @@
 	[[NSColorPanel sharedColorPanel] close];
 }
 
+- (void)drawRect:(NSRect)rect
+{
+	NSLog(@"%@", [NSValue valueWithRect:rect]);
+	//[super drawRect:rect];
+	[self lockFocus];
+	//rect = NSInsetRect(rect, 3.0, 3.0);
+	[[self color] setFill];
+	[NSBezierPath fillRect:rect];
+	[self unlockFocus];
+}
+
+- (BOOL)isOpaque
+{
+	return NO;
+}
+
 @end
