@@ -24,6 +24,12 @@
 
 @interface SWButtonCell : NSButtonCell {
 	NSImage *altImage;
+	NSImage *hovImage;
+	NSImage *backupImage;
 }
+
+- (void)generateAltImage;
+- (void)generateHovImage;
+- (void)setIsHovered:(BOOL)flag;
 
 @end
