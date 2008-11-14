@@ -21,6 +21,15 @@
 
 #import <Cocoa/Cocoa.h>
 
-@interface SWColorWell : NSColorWell
+@interface SWColorWell : NSColorWell {
+	NSImage *hovImage;
+	NSImage *pressedImage;
+	
+	BOOL isHovered;
+}
+
+//- (void)needsRedraw:(NSNotification *)n;
+
+@property (assign) BOOL isHovered;
 
 @end
