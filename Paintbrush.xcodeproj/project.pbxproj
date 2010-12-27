@@ -25,12 +25,6 @@
 		272A86F80D74FA0B00630D0B /* text.png in Resources */ = {isa = PBXBuildFile; fileRef = 272A86E40D74FA0B00630D0B /* text.png */; };
 		2734B4D20C9AFCC8003A32BF /* SWSelectionBuilder.m in Sources */ = {isa = PBXBuildFile; fileRef = 2734B4D00C9AFCC8003A32BF /* SWSelectionBuilder.m */; };
 		2735134B0D8F83BB00F24379 /* SWAirbrushTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 2735134A0D8F83BB00F24379 /* SWAirbrushTool.m */; };
-		27389A170F2A9AB50062831A /* MyDocument.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27389A160F2A9AB50062831A /* MyDocument.xib */; };
-		27389A190F2A9ABC0062831A /* Preferences.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27389A180F2A9ABC0062831A /* Preferences.xib */; };
-		27389A1C0F2A9AD90062831A /* SizeWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27389A1B0F2A9AD90062831A /* SizeWindow.xib */; };
-		27389A1E0F2A9AE00062831A /* TextEntry.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27389A1D0F2A9AE00062831A /* TextEntry.xib */; };
-		27389A200F2A9AE60062831A /* Toolbox.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27389A1F0F2A9AE60062831A /* Toolbox.xib */; };
-		273BE3BD101135C800AA0B05 /* ResizePanel.xib in Resources */ = {isa = PBXBuildFile; fileRef = 273BE3BC101135C800AA0B05 /* ResizePanel.xib */; };
 		273BE3C21011389E00AA0B05 /* SWResizeWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 273BE3C11011389E00AA0B05 /* SWResizeWindowController.m */; };
 		273E0B3B0E32F99D00D11815 /* SWImageTools.m in Sources */ = {isa = PBXBuildFile; fileRef = 273E0B390E32F99D00D11815 /* SWImageTools.m */; };
 		273E0B6E0E32FC2200D11815 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 273E0B6D0E32FC2200D11815 /* QuartzCore.framework */; };
@@ -42,7 +36,6 @@
 		275110320F169A0800A67F22 /* COPYING.txt in Resources */ = {isa = PBXBuildFile; fileRef = 275110310F169A0800A67F22 /* COPYING.txt */; };
 		275C82DE0BAF98DC00F836FA /* SWPreferenceController.m in Sources */ = {isa = PBXBuildFile; fileRef = 275C82DC0BAF98DC00F836FA /* SWPreferenceController.m */; };
 		2774CC770C0A1D5100FE7F0F /* SWCurveTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 2774CC750C0A1D5100FE7F0F /* SWCurveTool.m */; };
-		277FCC0F123C6E8300249A3F /* Sparkle.framework in CopyFiles */ = {isa = PBXBuildFile; fileRef = 27A1CFC61226E8E000822B7D /* Sparkle.framework */; };
 		277FCC84123DB70800249A3F /* PFMoveApplication.m in Sources */ = {isa = PBXBuildFile; fileRef = 277FCC83123DB70800249A3F /* PFMoveApplication.m */; };
 		277FCC95123DB74A00249A3F /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 277FCC94123DB74A00249A3F /* Security.framework */; };
 		278BF71A0D4E47D40046BCA2 /* SWEyeDropperTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 278BF7190D4E47D40046BCA2 /* SWEyeDropperTool.m */; };
@@ -57,8 +50,6 @@
 		27955CC00CFDE0C800D5AF99 /* SWColorWell.m in Sources */ = {isa = PBXBuildFile; fileRef = 27955CBF0CFDE0C800D5AF99 /* SWColorWell.m */; };
 		27955D070CFDE7B900D5AF99 /* arrow.png in Resources */ = {isa = PBXBuildFile; fileRef = 27955D060CFDE7B900D5AF99 /* arrow.png */; };
 		27A1CD2E10A64F02005D2D84 /* SWSavePanelAccessoryViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 27A1CD2D10A64F02005D2D84 /* SWSavePanelAccessoryViewController.m */; };
-		27A1CD6810A650D4005D2D84 /* SavePanelAccessoryView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27A1CD6710A650D4005D2D84 /* SavePanelAccessoryView.xib */; };
-		27A1CFC71226E8E000822B7D /* Sparkle.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 27A1CFC61226E8E000822B7D /* Sparkle.framework */; };
 		27A2E3AD0F31051500BD41AC /* SWToolbox.m in Sources */ = {isa = PBXBuildFile; fileRef = 27A2E3AC0F31051500BD41AC /* SWToolbox.m */; };
 		27A45BC30E99E5D000AC15F0 /* rounded rectangle.png in Resources */ = {isa = PBXBuildFile; fileRef = 27A45BBF0E99E5D000AC15F0 /* rounded rectangle.png */; };
 		27A45BC40E99E5D000AC15F0 /* selection_old.png in Resources */ = {isa = PBXBuildFile; fileRef = 27A45BC00E99E5D000AC15F0 /* selection_old.png */; };
@@ -67,7 +58,6 @@
 		27A45BEB0E9A82B400AC15F0 /* hoveredwidetall.png in Resources */ = {isa = PBXBuildFile; fileRef = 27A45BE90E9A82B400AC15F0 /* hoveredwidetall.png */; };
 		27A45BEC0E9A82B400AC15F0 /* hoveredwide.png in Resources */ = {isa = PBXBuildFile; fileRef = 27A45BEA0E9A82B400AC15F0 /* hoveredwide.png */; };
 		27A45C100E9A84B500AC15F0 /* SWSliderCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 27A45C0F0E9A84B500AC15F0 /* SWSliderCell.m */; };
-		27A45C4B0E9AB05000AC15F0 /* knob.png in Resources */ = {isa = PBXBuildFile; fileRef = 27A45C4A0E9AB05000AC15F0 /* knob.png */; };
 		27A4872B0C57AEE10047DF3C /* SWSizeWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 27A487290C57AEE00047DF3C /* SWSizeWindowController.m */; };
 		27A4E1790F1E9FF900A1F367 /* JPEG.icns in Resources */ = {isa = PBXBuildFile; fileRef = 27A4E1740F1E9FF900A1F367 /* JPEG.icns */; };
 		27A4E17A0F1E9FF900A1F367 /* GIF.icns in Resources */ = {isa = PBXBuildFile; fileRef = 27A4E1750F1E9FF900A1F367 /* GIF.icns */; };
@@ -94,8 +84,18 @@
 		27BE1DA70EC8FB1B00B0A0F1 /* zoom-cursor-2.png in Resources */ = {isa = PBXBuildFile; fileRef = 27BE1DA60EC8FB1B00B0A0F1 /* zoom-cursor-2.png */; };
 		27BE1F350ECB738000B0A0F1 /* SWColorSelector.m in Sources */ = {isa = PBXBuildFile; fileRef = 27BE1F340ECB738000B0A0F1 /* SWColorSelector.m */; };
 		27CBED9A0EB13E9B00541F98 /* bomb3.png in Resources */ = {isa = PBXBuildFile; fileRef = 27CBED990EB13E9B00541F98 /* bomb3.png */; };
-		27CD321E11F635B900AB5996 /* PrintPanelAccessoryView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27CD321D11F635B900AB5996 /* PrintPanelAccessoryView.xib */; };
 		27CD323011F6361700AB5996 /* SWPrintPanelAccessoryViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 27CD322F11F6361700AB5996 /* SWPrintPanelAccessoryViewController.m */; };
+		27CE381912C51536003F75D1 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27CE380712C51536003F75D1 /* MainMenu.xib */; };
+		27CE381A12C51536003F75D1 /* MyDocument.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27CE380912C51536003F75D1 /* MyDocument.xib */; };
+		27CE381B12C51536003F75D1 /* Preferences.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27CE380B12C51536003F75D1 /* Preferences.xib */; };
+		27CE381C12C51536003F75D1 /* PrintPanelAccessoryView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27CE380D12C51536003F75D1 /* PrintPanelAccessoryView.xib */; };
+		27CE381D12C51536003F75D1 /* ResizePanel.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27CE380F12C51536003F75D1 /* ResizePanel.xib */; };
+		27CE381E12C51536003F75D1 /* SavePanelAccessoryView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27CE381112C51536003F75D1 /* SavePanelAccessoryView.xib */; };
+		27CE381F12C51536003F75D1 /* SizeWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27CE381312C51536003F75D1 /* SizeWindow.xib */; };
+		27CE382012C51536003F75D1 /* TextEntry.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27CE381512C51536003F75D1 /* TextEntry.xib */; };
+		27CE382112C51536003F75D1 /* Toolbox.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27CE381712C51536003F75D1 /* Toolbox.xib */; };
+		27CE382612C51548003F75D1 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 27CE382212C51548003F75D1 /* InfoPlist.strings */; };
+		27CE382712C51548003F75D1 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 27CE382412C51548003F75D1 /* Localizable.strings */; };
 		27D62F7F0BF6CF6E008DA207 /* SWScalingScrollView.m in Sources */ = {isa = PBXBuildFile; fileRef = 27D62F7D0BF6CF6E008DA207 /* SWScalingScrollView.m */; };
 		27E08C320E33F807002F49E6 /* stroke.png in Resources */ = {isa = PBXBuildFile; fileRef = 27E08C300E33F807002F49E6 /* stroke.png */; };
 		27E08C3A0E33F817002F49E6 /* fillstroke.png in Resources */ = {isa = PBXBuildFile; fileRef = 27E08C380E33F817002F49E6 /* fillstroke.png */; };
@@ -112,12 +112,9 @@
 		27F3C6B50D864B35006AB05A /* zoom-cursor.png in Resources */ = {isa = PBXBuildFile; fileRef = 27F3C6B40D864B35006AB05A /* zoom-cursor.png */; };
 		27F5364E0E8C2A67001FA420 /* SWMatrix.m in Sources */ = {isa = PBXBuildFile; fileRef = 27F5364D0E8C2A67001FA420 /* SWMatrix.m */; };
 		27F537D00E917CA4001FA420 /* hoveredsmall.png in Resources */ = {isa = PBXBuildFile; fileRef = 27F537CF0E917CA4001FA420 /* hoveredsmall.png */; };
-		27F7B8920DE3671D0038ED41 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 27F7B8900DE3671D0038ED41 /* MainMenu.xib */; };
-		27FB972C1093718300147DDF /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 27FB972B1093718300147DDF /* Localizable.strings */; };
 		27FFFE970ECCC78E0036CFE6 /* pressedwell.png in Resources */ = {isa = PBXBuildFile; fileRef = 27FFFE960ECCC78E0036CFE6 /* pressedwell.png */; };
 		27FFFEA30ECCE40E0036CFE6 /* hoveredwell.png in Resources */ = {isa = PBXBuildFile; fileRef = 27FFFEA20ECCE40E0036CFE6 /* hoveredwell.png */; };
 		594D309F0DFF939E0095E075 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 594D309E0DFF939E0095E075 /* Cocoa.framework */; };
-		8D15AC2F0486D014006FF6A4 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C165FFE840EACC02AAC07 /* InfoPlist.strings */; };
 		8D15AC320486D014006FF6A4 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 2A37F4B0FDCFA73011CA2CEA /* main.m */; settings = {ATTRIBUTES = (); }; };
 /* End PBXBuildFile section */
 
@@ -128,174 +125,171 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				277FCC0F123C6E8300249A3F /* Sparkle.framework in CopyFiles */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		089C1660FE840EACC02AAC07 /* English */ = {isa = PBXFileReference; fileEncoding = 10; lastKnownFileType = text.plist.strings; name = English; path = English.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		13E42FBA07B3F13500E4EEF1 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = /System/Library/Frameworks/CoreData.framework; sourceTree = "<absolute>"; };
-		2704064A0BFE3F3600C308C8 /* ToDo.rtf */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; path = ToDo.rtf; sourceTree = "<group>"; };
-		2706B80F10ED6FE400080D4A /* PaintViewDrawingTest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PaintViewDrawingTest.h; sourceTree = "<group>"; };
-		2706B81010ED6FE400080D4A /* PaintViewDrawingTest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PaintViewDrawingTest.m; sourceTree = "<group>"; };
+		2704064A0BFE3F3600C308C8 /* ToDo.rtf */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = ToDo.rtf; path = Resources/ToDo.rtf; sourceTree = "<group>"; };
+		2706B80F10ED6FE400080D4A /* PaintViewDrawingTest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PaintViewDrawingTest.h; path = Source/PaintViewDrawingTest.h; sourceTree = "<group>"; };
+		2706B81010ED6FE400080D4A /* PaintViewDrawingTest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = PaintViewDrawingTest.m; path = Source/PaintViewDrawingTest.m; sourceTree = "<group>"; };
 		2706B83910ED702F00080D4A /* Test.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Test.octest; sourceTree = BUILT_PRODUCTS_DIR; };
-		2706B83A10ED702F00080D4A /* Test-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Test-Info.plist"; sourceTree = "<group>"; };
+		2706B83A10ED702F00080D4A /* Test-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Test-Info.plist"; path = "Resources/Test-Info.plist"; sourceTree = "<group>"; };
 		2706B83E10ED709200080D4A /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Library/Frameworks/SenTestingKit.framework; sourceTree = DEVELOPER_DIR; };
-		2706B94B10ED77A600080D4A /* DebugLog.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DebugLog.h; sourceTree = "<group>"; };
-		2706B94C10ED77A600080D4A /* DebugLog.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DebugLog.m; sourceTree = "<group>"; };
-		270F02710BD0218F005B92A3 /* SWTextToolWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWTextToolWindowController.h; sourceTree = "<group>"; };
-		270F02720BD0218F005B92A3 /* SWTextToolWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWTextToolWindowController.m; sourceTree = "<group>"; };
-		271B97BB0D85C47200D1B36D /* SWZoomTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWZoomTool.h; sourceTree = "<group>"; };
-		271EEB0B0BBC34A800319865 /* SWSelectionTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWSelectionTool.h; sourceTree = "<group>"; };
-		271EEB0C0BBC34A800319865 /* SWSelectionTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWSelectionTool.m; sourceTree = "<group>"; };
-		271EEB1B0BBC352300319865 /* SWTextTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWTextTool.h; sourceTree = "<group>"; };
-		271EEB1C0BBC352300319865 /* SWTextTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWTextTool.m; sourceTree = "<group>"; };
-		2723FB5D1162830F005BCB1B /* SWImageDataSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWImageDataSource.h; sourceTree = "<group>"; };
-		2723FB5E1162830F005BCB1B /* SWImageDataSource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWImageDataSource.m; sourceTree = "<group>"; };
-		272A86D40D74FA0B00630D0B /* curve.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = curve.png; sourceTree = "<group>"; };
-		272A86D60D74FA0B00630D0B /* ellipse.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ellipse.png; sourceTree = "<group>"; };
-		272A86D80D74FA0B00630D0B /* eraser.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = eraser.png; sourceTree = "<group>"; };
-		272A86DA0D74FA0B00630D0B /* line.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = line.png; sourceTree = "<group>"; };
-		272A86DC0D74FA0B00630D0B /* pencil.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pencil.png; sourceTree = "<group>"; };
-		272A86DE0D74FA0B00630D0B /* rectangle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = rectangle.png; sourceTree = "<group>"; };
-		272A86E40D74FA0B00630D0B /* text.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = text.png; sourceTree = "<group>"; };
-		2734B4D00C9AFCC8003A32BF /* SWSelectionBuilder.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = SWSelectionBuilder.m; sourceTree = "<group>"; };
-		2734B4D10C9AFCC8003A32BF /* SWSelectionBuilder.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = SWSelectionBuilder.h; sourceTree = "<group>"; };
-		273513490D8F83BB00F24379 /* SWAirbrushTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWAirbrushTool.h; sourceTree = "<group>"; };
-		2735134A0D8F83BB00F24379 /* SWAirbrushTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWAirbrushTool.m; sourceTree = "<group>"; };
-		273BE3BA101135BF00AA0B05 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = English.lproj/ResizePanel.xib; sourceTree = "<group>"; };
-		273BE3C01011389E00AA0B05 /* SWResizeWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWResizeWindowController.h; sourceTree = "<group>"; };
-		273BE3C11011389E00AA0B05 /* SWResizeWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWResizeWindowController.m; sourceTree = "<group>"; };
-		273E0B390E32F99D00D11815 /* SWImageTools.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWImageTools.m; sourceTree = "<group>"; };
-		273E0B3A0E32F99D00D11815 /* SWImageTools.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWImageTools.h; sourceTree = "<group>"; };
+		2706B94B10ED77A600080D4A /* DebugLog.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DebugLog.h; path = Source/DebugLog.h; sourceTree = "<group>"; };
+		2706B94C10ED77A600080D4A /* DebugLog.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DebugLog.m; path = Source/DebugLog.m; sourceTree = "<group>"; };
+		270F02710BD0218F005B92A3 /* SWTextToolWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWTextToolWindowController.h; path = Source/SWTextToolWindowController.h; sourceTree = SOURCE_ROOT; };
+		270F02720BD0218F005B92A3 /* SWTextToolWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWTextToolWindowController.m; path = Source/SWTextToolWindowController.m; sourceTree = SOURCE_ROOT; };
+		271B97BB0D85C47200D1B36D /* SWZoomTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWZoomTool.h; path = Source/SWZoomTool.h; sourceTree = "<group>"; };
+		271EEB0B0BBC34A800319865 /* SWSelectionTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWSelectionTool.h; path = Source/SWSelectionTool.h; sourceTree = "<group>"; };
+		271EEB0C0BBC34A800319865 /* SWSelectionTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWSelectionTool.m; path = Source/SWSelectionTool.m; sourceTree = "<group>"; };
+		271EEB1B0BBC352300319865 /* SWTextTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWTextTool.h; path = Source/SWTextTool.h; sourceTree = "<group>"; };
+		271EEB1C0BBC352300319865 /* SWTextTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWTextTool.m; path = Source/SWTextTool.m; sourceTree = "<group>"; };
+		2723FB5D1162830F005BCB1B /* SWImageDataSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWImageDataSource.h; path = Source/SWImageDataSource.h; sourceTree = "<group>"; };
+		2723FB5E1162830F005BCB1B /* SWImageDataSource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWImageDataSource.m; path = Source/SWImageDataSource.m; sourceTree = "<group>"; };
+		272A86D40D74FA0B00630D0B /* curve.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = curve.png; path = Resources/curve.png; sourceTree = "<group>"; };
+		272A86D60D74FA0B00630D0B /* ellipse.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = ellipse.png; path = Resources/ellipse.png; sourceTree = "<group>"; };
+		272A86D80D74FA0B00630D0B /* eraser.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = eraser.png; path = Resources/eraser.png; sourceTree = "<group>"; };
+		272A86DA0D74FA0B00630D0B /* line.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = line.png; path = Resources/line.png; sourceTree = "<group>"; };
+		272A86DC0D74FA0B00630D0B /* pencil.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = pencil.png; path = Resources/pencil.png; sourceTree = "<group>"; };
+		272A86DE0D74FA0B00630D0B /* rectangle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = rectangle.png; path = Resources/rectangle.png; sourceTree = "<group>"; };
+		272A86E40D74FA0B00630D0B /* text.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = text.png; path = Resources/text.png; sourceTree = "<group>"; };
+		2734B4D00C9AFCC8003A32BF /* SWSelectionBuilder.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; name = SWSelectionBuilder.m; path = Source/SWSelectionBuilder.m; sourceTree = "<group>"; };
+		2734B4D10C9AFCC8003A32BF /* SWSelectionBuilder.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = SWSelectionBuilder.h; path = Source/SWSelectionBuilder.h; sourceTree = "<group>"; };
+		273513490D8F83BB00F24379 /* SWAirbrushTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWAirbrushTool.h; path = Source/SWAirbrushTool.h; sourceTree = "<group>"; };
+		2735134A0D8F83BB00F24379 /* SWAirbrushTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWAirbrushTool.m; path = Source/SWAirbrushTool.m; sourceTree = "<group>"; };
+		273BE3C01011389E00AA0B05 /* SWResizeWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWResizeWindowController.h; path = Source/SWResizeWindowController.h; sourceTree = SOURCE_ROOT; };
+		273BE3C11011389E00AA0B05 /* SWResizeWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWResizeWindowController.m; path = Source/SWResizeWindowController.m; sourceTree = SOURCE_ROOT; };
+		273E0B390E32F99D00D11815 /* SWImageTools.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWImageTools.m; path = Source/SWImageTools.m; sourceTree = "<group>"; };
+		273E0B3A0E32F99D00D11815 /* SWImageTools.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWImageTools.h; path = Source/SWImageTools.h; sourceTree = "<group>"; };
 		273E0B6D0E32FC2200D11815 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = /System/Library/Frameworks/QuartzCore.framework; sourceTree = "<absolute>"; };
-		273E77970EBD71850094C630 /* selection.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = selection.png; sourceTree = "<group>"; };
-		274194B10C1DA5E400605CDC /* SWCenteringClipView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWCenteringClipView.h; sourceTree = "<group>"; };
-		274194B20C1DA5E400605CDC /* SWCenteringClipView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWCenteringClipView.m; sourceTree = "<group>"; };
-		2742CCA40DA58518004BF119 /* airbrush-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "airbrush-cursor.png"; sourceTree = "<group>"; };
-		2744468D0C0E515C00D84CE1 /* SWBombTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWBombTool.h; sourceTree = "<group>"; };
-		2744468E0C0E515C00D84CE1 /* SWBombTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWBombTool.m; sourceTree = "<group>"; };
-		2748ED801078167800F7A836 /* bgImage.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bgImage.png; sourceTree = "<group>"; };
-		275110310F169A0800A67F22 /* COPYING.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = COPYING.txt; sourceTree = "<group>"; };
-		275C82DB0BAF98DC00F836FA /* SWPreferenceController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWPreferenceController.h; sourceTree = "<group>"; };
-		275C82DC0BAF98DC00F836FA /* SWPreferenceController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWPreferenceController.m; sourceTree = "<group>"; };
-		275E293D0C7E46F300A99231 /* Changes.rtf */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; path = Changes.rtf; sourceTree = "<group>"; };
-		2774CC740C0A1D5100FE7F0F /* SWCurveTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWCurveTool.h; sourceTree = "<group>"; };
-		2774CC750C0A1D5100FE7F0F /* SWCurveTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWCurveTool.m; sourceTree = "<group>"; };
-		277FCC82123DB70800249A3F /* PFMoveApplication.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PFMoveApplication.h; sourceTree = "<group>"; };
-		277FCC83123DB70800249A3F /* PFMoveApplication.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PFMoveApplication.m; sourceTree = "<group>"; };
+		273E77970EBD71850094C630 /* selection.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = selection.png; path = Resources/selection.png; sourceTree = "<group>"; };
+		274194B10C1DA5E400605CDC /* SWCenteringClipView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWCenteringClipView.h; path = Source/SWCenteringClipView.h; sourceTree = "<group>"; };
+		274194B20C1DA5E400605CDC /* SWCenteringClipView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWCenteringClipView.m; path = Source/SWCenteringClipView.m; sourceTree = "<group>"; };
+		2742CCA40DA58518004BF119 /* airbrush-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "airbrush-cursor.png"; path = "Resources/airbrush-cursor.png"; sourceTree = "<group>"; };
+		2744468D0C0E515C00D84CE1 /* SWBombTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWBombTool.h; path = Source/SWBombTool.h; sourceTree = "<group>"; };
+		2744468E0C0E515C00D84CE1 /* SWBombTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWBombTool.m; path = Source/SWBombTool.m; sourceTree = "<group>"; };
+		2748ED801078167800F7A836 /* bgImage.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = bgImage.png; path = Resources/bgImage.png; sourceTree = "<group>"; };
+		275110310F169A0800A67F22 /* COPYING.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = COPYING.txt; path = Resources/COPYING.txt; sourceTree = "<group>"; };
+		275C82DB0BAF98DC00F836FA /* SWPreferenceController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWPreferenceController.h; path = Source/SWPreferenceController.h; sourceTree = SOURCE_ROOT; };
+		275C82DC0BAF98DC00F836FA /* SWPreferenceController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWPreferenceController.m; path = Source/SWPreferenceController.m; sourceTree = SOURCE_ROOT; };
+		275E293D0C7E46F300A99231 /* Changes.rtf */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = Changes.rtf; path = Resources/Changes.rtf; sourceTree = "<group>"; };
+		2774CC740C0A1D5100FE7F0F /* SWCurveTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWCurveTool.h; path = Source/SWCurveTool.h; sourceTree = "<group>"; };
+		2774CC750C0A1D5100FE7F0F /* SWCurveTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWCurveTool.m; path = Source/SWCurveTool.m; sourceTree = "<group>"; };
+		277FCC82123DB70800249A3F /* PFMoveApplication.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PFMoveApplication.h; path = Source/PFMoveApplication.h; sourceTree = "<group>"; };
+		277FCC83123DB70800249A3F /* PFMoveApplication.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = PFMoveApplication.m; path = Source/PFMoveApplication.m; sourceTree = "<group>"; };
 		277FCC94123DB74A00249A3F /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
-		278BF7180D4E47D40046BCA2 /* SWEyeDropperTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWEyeDropperTool.h; sourceTree = "<group>"; };
-		278BF7190D4E47D40046BCA2 /* SWEyeDropperTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWEyeDropperTool.m; sourceTree = "<group>"; };
-		278D5BBC0E216E7F00C01A52 /* SWSlider.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWSlider.h; sourceTree = "<group>"; };
-		278D5BBD0E216E7F00C01A52 /* SWSlider.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWSlider.m; sourceTree = "<group>"; };
-		278FC09D0E478024006065E6 /* SWButtonCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWButtonCell.h; sourceTree = "<group>"; };
-		278FC09E0E478024006065E6 /* SWButtonCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWButtonCell.m; sourceTree = "<group>"; };
-		278FC0E50E47845E006065E6 /* pressedsmall.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pressedsmall.png; sourceTree = "<group>"; };
-		278FC0FC0E478713006065E6 /* pressedwidetall.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pressedwidetall.png; sourceTree = "<group>"; };
-		278FC0FE0E47871B006065E6 /* pressedwide.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pressedwide.png; sourceTree = "<group>"; };
-		278FC1000E47879B006065E6 /* selection-opaque.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "selection-opaque.png"; sourceTree = "<group>"; };
-		278FC1010E47879B006065E6 /* selection-transparent.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "selection-transparent.png"; sourceTree = "<group>"; };
-		278FC2B80E4A3E21006065E6 /* SWToolboxPanel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWToolboxPanel.h; sourceTree = "<group>"; };
-		278FC2B90E4A3E21006065E6 /* SWToolboxPanel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWToolboxPanel.m; sourceTree = "<group>"; };
-		27955CBE0CFDE0C800D5AF99 /* SWColorWell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWColorWell.h; sourceTree = "<group>"; };
-		27955CBF0CFDE0C800D5AF99 /* SWColorWell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWColorWell.m; sourceTree = "<group>"; };
-		27955D060CFDE7B900D5AF99 /* arrow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = arrow.png; sourceTree = "<group>"; };
-		27A1CD2C10A64F02005D2D84 /* SWSavePanelAccessoryViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWSavePanelAccessoryViewController.h; sourceTree = "<group>"; };
-		27A1CD2D10A64F02005D2D84 /* SWSavePanelAccessoryViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWSavePanelAccessoryViewController.m; sourceTree = "<group>"; };
-		27A1CD6510A650BB005D2D84 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = English.lproj/SavePanelAccessoryView.xib; sourceTree = "<group>"; };
-		27A1CFC61226E8E000822B7D /* Sparkle.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Sparkle.framework; path = Frameworks/Sparkle.framework; sourceTree = "<group>"; };
-		27A2E3AB0F31051500BD41AC /* SWToolbox.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWToolbox.h; sourceTree = "<group>"; };
-		27A2E3AC0F31051500BD41AC /* SWToolbox.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWToolbox.m; sourceTree = "<group>"; };
-		27A45BBF0E99E5D000AC15F0 /* rounded rectangle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "rounded rectangle.png"; sourceTree = "<group>"; };
-		27A45BC00E99E5D000AC15F0 /* selection_old.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = selection_old.png; sourceTree = "<group>"; };
-		27A45BC10E99E5D000AC15F0 /* fillonly.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = fillonly.png; sourceTree = "<group>"; };
-		27A45BC20E99E5D000AC15F0 /* fill.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = fill.png; sourceTree = "<group>"; };
-		27A45BE90E9A82B400AC15F0 /* hoveredwidetall.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = hoveredwidetall.png; sourceTree = "<group>"; };
-		27A45BEA0E9A82B400AC15F0 /* hoveredwide.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = hoveredwide.png; sourceTree = "<group>"; };
-		27A45C0E0E9A84B500AC15F0 /* SWSliderCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWSliderCell.h; sourceTree = "<group>"; };
-		27A45C0F0E9A84B500AC15F0 /* SWSliderCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWSliderCell.m; sourceTree = "<group>"; };
-		27A45C4A0E9AB05000AC15F0 /* knob.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = knob.png; sourceTree = "<group>"; };
-		27A487280C57AEE00047DF3C /* SWSizeWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWSizeWindowController.h; sourceTree = "<group>"; };
-		27A487290C57AEE00047DF3C /* SWSizeWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWSizeWindowController.m; sourceTree = "<group>"; };
-		27A4E1740F1E9FF900A1F367 /* JPEG.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = JPEG.icns; sourceTree = "<group>"; };
-		27A4E1750F1E9FF900A1F367 /* GIF.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = GIF.icns; sourceTree = "<group>"; };
-		27A4E1760F1E9FF900A1F367 /* TIFF.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = TIFF.icns; sourceTree = "<group>"; };
-		27A4E1770F1E9FF900A1F367 /* PNG.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = PNG.icns; sourceTree = "<group>"; };
-		27A4E1780F1E9FF900A1F367 /* BMP.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = BMP.icns; sourceTree = "<group>"; };
-		27A4E2950F1FFF2E00A1F367 /* dsa_pub.pem */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = dsa_pub.pem; sourceTree = "<group>"; };
-		27A60E120B879A6A0091A1B0 /* SWTool.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = SWTool.h; sourceTree = "<group>"; };
-		27A60E130B879A6A0091A1B0 /* SWTool.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = SWTool.m; sourceTree = "<group>"; };
-		27A60E140B879A6A0091A1B0 /* SWEllipseTool.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = SWEllipseTool.h; sourceTree = "<group>"; };
-		27A60E150B879A6A0091A1B0 /* SWEllipseTool.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = SWEllipseTool.m; sourceTree = "<group>"; };
-		27A60E160B879A6A0091A1B0 /* SWEraserTool.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = SWEraserTool.h; sourceTree = "<group>"; };
-		27A60E170B879A6A0091A1B0 /* SWEraserTool.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = SWEraserTool.m; sourceTree = "<group>"; };
-		27A60E180B879A6A0091A1B0 /* SWLineTool.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = SWLineTool.h; sourceTree = "<group>"; };
-		27A60E190B879A6A0091A1B0 /* SWLineTool.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = SWLineTool.m; sourceTree = "<group>"; };
-		27A60E1A0B879A6A0091A1B0 /* SWBrushTool.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = SWBrushTool.h; sourceTree = "<group>"; };
-		27A60E1B0B879A6A0091A1B0 /* SWBrushTool.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = SWBrushTool.m; sourceTree = "<group>"; };
-		27A60E1C0B879A6A0091A1B0 /* SWRectangleTool.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = SWRectangleTool.h; sourceTree = "<group>"; };
-		27A60E1D0B879A6A0091A1B0 /* SWRectangleTool.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = SWRectangleTool.m; sourceTree = "<group>"; };
-		27A60E1E0B879A6A0091A1B0 /* SWToolList.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = SWToolList.h; sourceTree = "<group>"; };
-		27A60E1F0B879A6A0091A1B0 /* SWAppController.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = SWAppController.h; sourceTree = "<group>"; };
-		27A60E210B879A6A0091A1B0 /* SWPaintView.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = SWPaintView.h; sourceTree = "<group>"; };
-		27A60E220B879A6A0091A1B0 /* SWPaintView.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = SWPaintView.m; sourceTree = "<group>"; };
-		27A60E230B879A6A0091A1B0 /* SWToolboxController.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = SWToolboxController.h; sourceTree = "<group>"; };
-		27A60E240B879A6A0091A1B0 /* SWToolboxController.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = SWToolboxController.m; sourceTree = "<group>"; };
-		27A60E250B879A6A0091A1B0 /* SWDocument.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = SWDocument.h; sourceTree = "<group>"; };
-		27A60E260B879A6A0091A1B0 /* SWDocument.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = SWDocument.m; sourceTree = "<group>"; };
-		27A725BB0FCCBEC800731565 /* paint.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = paint.icns; sourceTree = "<group>"; };
-		27A99AA20E9D792300C9781C /* brush.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = brush.png; sourceTree = "<group>"; };
-		27A99AD60E9D842200C9781C /* brush-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "brush-cursor.png"; sourceTree = "<group>"; };
-		27AFFDF10D68C06800368E2B /* SWAppController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWAppController.m; sourceTree = "<group>"; };
-		27B30B100F0DAD3800AF880F /* airbrush.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = airbrush.png; sourceTree = "<group>"; };
-		27B686C30BA1395B0028A526 /* SWFillTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWFillTool.h; sourceTree = "<group>"; };
-		27B686C40BA1395B0028A526 /* SWFillTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWFillTool.m; sourceTree = "<group>"; };
-		27BA9CFA0F1553E90053045D /* newicon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = newicon.icns; sourceTree = "<group>"; };
-		27BE1DA40EC8FB1200B0A0F1 /* airbrush-cursor-2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "airbrush-cursor-2.png"; sourceTree = "<group>"; };
-		27BE1DA60EC8FB1B00B0A0F1 /* zoom-cursor-2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "zoom-cursor-2.png"; sourceTree = "<group>"; };
-		27BE1F330ECB738000B0A0F1 /* SWColorSelector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWColorSelector.h; sourceTree = "<group>"; };
-		27BE1F340ECB738000B0A0F1 /* SWColorSelector.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWColorSelector.m; sourceTree = "<group>"; };
-		27CBED990EB13E9B00541F98 /* bomb3.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bomb3.png; sourceTree = "<group>"; };
-		27CD321A11F635B400AB5996 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = English.lproj/PrintPanelAccessoryView.xib; sourceTree = "<group>"; };
-		27CD322E11F6361700AB5996 /* SWPrintPanelAccessoryViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWPrintPanelAccessoryViewController.h; sourceTree = "<group>"; };
-		27CD322F11F6361700AB5996 /* SWPrintPanelAccessoryViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWPrintPanelAccessoryViewController.m; sourceTree = "<group>"; };
-		27D62F7C0BF6CF6E008DA207 /* SWScalingScrollView.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = SWScalingScrollView.h; sourceTree = "<group>"; };
-		27D62F7D0BF6CF6E008DA207 /* SWScalingScrollView.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = SWScalingScrollView.m; sourceTree = "<group>"; };
-		27E08C300E33F807002F49E6 /* stroke.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = stroke.png; sourceTree = "<group>"; };
-		27E08C380E33F817002F49E6 /* fillstroke.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = fillstroke.png; sourceTree = "<group>"; };
-		27E1BB400D906A6600C9BB74 /* bomb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bomb.png; sourceTree = "<group>"; };
-		27E1BB610D90704A00C9BB74 /* bomb-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bomb-cursor.png"; sourceTree = "<group>"; };
-		27EA85430D3FDF6200A376A2 /* bucket-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bucket-cursor.png"; sourceTree = "<group>"; };
-		27EA85440D3FDF6200A376A2 /* eraser-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "eraser-cursor.png"; sourceTree = "<group>"; };
-		27EA85450D3FDF6200A376A2 /* pencil-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "pencil-cursor.png"; sourceTree = "<group>"; };
-		27EF10EE0D6A1CE800851E2E /* SWRoundedRectangleTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWRoundedRectangleTool.h; sourceTree = "<group>"; };
-		27EF10EF0D6A1CE800851E2E /* SWRoundedRectangleTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWRoundedRectangleTool.m; sourceTree = "<group>"; };
-		27F3C6020D85C550006AB05A /* SWZoomTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWZoomTool.m; sourceTree = "<group>"; };
-		27F3C6630D85F66D006AB05A /* zoom.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = zoom.png; sourceTree = "<group>"; };
-		27F3C67F0D85F9A8006AB05A /* eyedrop-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "eyedrop-cursor.png"; sourceTree = "<group>"; };
-		27F3C6AA0D864A1B006AB05A /* eyedropper.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = eyedropper.png; sourceTree = "<group>"; };
-		27F3C6B40D864B35006AB05A /* zoom-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "zoom-cursor.png"; sourceTree = "<group>"; };
-		27F5364C0E8C2A67001FA420 /* SWMatrix.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWMatrix.h; sourceTree = "<group>"; };
-		27F5364D0E8C2A67001FA420 /* SWMatrix.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWMatrix.m; sourceTree = "<group>"; };
-		27F537CF0E917CA4001FA420 /* hoveredsmall.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = hoveredsmall.png; sourceTree = "<group>"; };
-		27F7B8910DE3671D0038ED41 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = English.lproj/MainMenu.xib; sourceTree = "<group>"; };
-		27F7B8940DE3673B0038ED41 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = English.lproj/MyDocument.xib; sourceTree = "<group>"; };
-		27F7B8970DE3674C0038ED41 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = English.lproj/Preferences.xib; sourceTree = "<group>"; };
-		27F7B89A0DE368CC0038ED41 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = English.lproj/SizeWindow.xib; sourceTree = "<group>"; };
-		27F7B89D0DE368FA0038ED41 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = English.lproj/TextEntry.xib; sourceTree = "<group>"; };
-		27F7B8A00DE369080038ED41 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = English.lproj/Toolbox.xib; sourceTree = "<group>"; };
-		27FB97291093717400147DDF /* English */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = English; path = English.lproj/Localizable.strings; sourceTree = "<group>"; };
-		27FFFE960ECCC78E0036CFE6 /* pressedwell.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pressedwell.png; sourceTree = "<group>"; };
-		27FFFEA20ECCE40E0036CFE6 /* hoveredwell.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = hoveredwell.png; sourceTree = "<group>"; };
-		2A37F4B0FDCFA73011CA2CEA /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		278BF7180D4E47D40046BCA2 /* SWEyeDropperTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWEyeDropperTool.h; path = Source/SWEyeDropperTool.h; sourceTree = "<group>"; };
+		278BF7190D4E47D40046BCA2 /* SWEyeDropperTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWEyeDropperTool.m; path = Source/SWEyeDropperTool.m; sourceTree = "<group>"; };
+		278D5BBC0E216E7F00C01A52 /* SWSlider.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWSlider.h; path = Source/SWSlider.h; sourceTree = "<group>"; };
+		278D5BBD0E216E7F00C01A52 /* SWSlider.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWSlider.m; path = Source/SWSlider.m; sourceTree = "<group>"; };
+		278FC09D0E478024006065E6 /* SWButtonCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWButtonCell.h; path = Source/SWButtonCell.h; sourceTree = "<group>"; };
+		278FC09E0E478024006065E6 /* SWButtonCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWButtonCell.m; path = Source/SWButtonCell.m; sourceTree = "<group>"; };
+		278FC0E50E47845E006065E6 /* pressedsmall.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = pressedsmall.png; path = Resources/pressedsmall.png; sourceTree = "<group>"; };
+		278FC0FC0E478713006065E6 /* pressedwidetall.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = pressedwidetall.png; path = Resources/pressedwidetall.png; sourceTree = "<group>"; };
+		278FC0FE0E47871B006065E6 /* pressedwide.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = pressedwide.png; path = Resources/pressedwide.png; sourceTree = "<group>"; };
+		278FC1000E47879B006065E6 /* selection-opaque.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "selection-opaque.png"; path = "Resources/selection-opaque.png"; sourceTree = "<group>"; };
+		278FC1010E47879B006065E6 /* selection-transparent.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "selection-transparent.png"; path = "Resources/selection-transparent.png"; sourceTree = "<group>"; };
+		278FC2B80E4A3E21006065E6 /* SWToolboxPanel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWToolboxPanel.h; path = Source/SWToolboxPanel.h; sourceTree = "<group>"; };
+		278FC2B90E4A3E21006065E6 /* SWToolboxPanel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWToolboxPanel.m; path = Source/SWToolboxPanel.m; sourceTree = "<group>"; };
+		27955CBE0CFDE0C800D5AF99 /* SWColorWell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWColorWell.h; path = Source/SWColorWell.h; sourceTree = "<group>"; };
+		27955CBF0CFDE0C800D5AF99 /* SWColorWell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWColorWell.m; path = Source/SWColorWell.m; sourceTree = "<group>"; };
+		27955D060CFDE7B900D5AF99 /* arrow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = arrow.png; path = Resources/arrow.png; sourceTree = "<group>"; };
+		27A1CD2C10A64F02005D2D84 /* SWSavePanelAccessoryViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWSavePanelAccessoryViewController.h; path = Source/SWSavePanelAccessoryViewController.h; sourceTree = SOURCE_ROOT; };
+		27A1CD2D10A64F02005D2D84 /* SWSavePanelAccessoryViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWSavePanelAccessoryViewController.m; path = Source/SWSavePanelAccessoryViewController.m; sourceTree = SOURCE_ROOT; };
+		27A2E3AB0F31051500BD41AC /* SWToolbox.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWToolbox.h; path = Source/SWToolbox.h; sourceTree = SOURCE_ROOT; };
+		27A2E3AC0F31051500BD41AC /* SWToolbox.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWToolbox.m; path = Source/SWToolbox.m; sourceTree = SOURCE_ROOT; };
+		27A45BBF0E99E5D000AC15F0 /* rounded rectangle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "rounded rectangle.png"; path = "Resources/rounded rectangle.png"; sourceTree = "<group>"; };
+		27A45BC00E99E5D000AC15F0 /* selection_old.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = selection_old.png; path = Resources/selection_old.png; sourceTree = "<group>"; };
+		27A45BC10E99E5D000AC15F0 /* fillonly.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = fillonly.png; path = Resources/fillonly.png; sourceTree = "<group>"; };
+		27A45BC20E99E5D000AC15F0 /* fill.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = fill.png; path = Resources/fill.png; sourceTree = "<group>"; };
+		27A45BE90E9A82B400AC15F0 /* hoveredwidetall.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = hoveredwidetall.png; path = Resources/hoveredwidetall.png; sourceTree = "<group>"; };
+		27A45BEA0E9A82B400AC15F0 /* hoveredwide.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = hoveredwide.png; path = Resources/hoveredwide.png; sourceTree = "<group>"; };
+		27A45C0E0E9A84B500AC15F0 /* SWSliderCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWSliderCell.h; path = Source/SWSliderCell.h; sourceTree = "<group>"; };
+		27A45C0F0E9A84B500AC15F0 /* SWSliderCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWSliderCell.m; path = Source/SWSliderCell.m; sourceTree = "<group>"; };
+		27A487280C57AEE00047DF3C /* SWSizeWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWSizeWindowController.h; path = Source/SWSizeWindowController.h; sourceTree = SOURCE_ROOT; };
+		27A487290C57AEE00047DF3C /* SWSizeWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWSizeWindowController.m; path = Source/SWSizeWindowController.m; sourceTree = SOURCE_ROOT; };
+		27A4E1740F1E9FF900A1F367 /* JPEG.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = JPEG.icns; path = Resources/JPEG.icns; sourceTree = "<group>"; };
+		27A4E1750F1E9FF900A1F367 /* GIF.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = GIF.icns; path = Resources/GIF.icns; sourceTree = "<group>"; };
+		27A4E1760F1E9FF900A1F367 /* TIFF.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = TIFF.icns; path = Resources/TIFF.icns; sourceTree = "<group>"; };
+		27A4E1770F1E9FF900A1F367 /* PNG.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = PNG.icns; path = Resources/PNG.icns; sourceTree = "<group>"; };
+		27A4E1780F1E9FF900A1F367 /* BMP.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = BMP.icns; path = Resources/BMP.icns; sourceTree = "<group>"; };
+		27A4E2950F1FFF2E00A1F367 /* dsa_pub.pem */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = dsa_pub.pem; path = Resources/dsa_pub.pem; sourceTree = "<group>"; };
+		27A60E120B879A6A0091A1B0 /* SWTool.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = SWTool.h; path = Source/SWTool.h; sourceTree = "<group>"; };
+		27A60E130B879A6A0091A1B0 /* SWTool.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; name = SWTool.m; path = Source/SWTool.m; sourceTree = "<group>"; };
+		27A60E140B879A6A0091A1B0 /* SWEllipseTool.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = SWEllipseTool.h; path = Source/SWEllipseTool.h; sourceTree = "<group>"; };
+		27A60E150B879A6A0091A1B0 /* SWEllipseTool.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; name = SWEllipseTool.m; path = Source/SWEllipseTool.m; sourceTree = "<group>"; };
+		27A60E160B879A6A0091A1B0 /* SWEraserTool.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = SWEraserTool.h; path = Source/SWEraserTool.h; sourceTree = "<group>"; };
+		27A60E170B879A6A0091A1B0 /* SWEraserTool.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; name = SWEraserTool.m; path = Source/SWEraserTool.m; sourceTree = "<group>"; };
+		27A60E180B879A6A0091A1B0 /* SWLineTool.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = SWLineTool.h; path = Source/SWLineTool.h; sourceTree = "<group>"; };
+		27A60E190B879A6A0091A1B0 /* SWLineTool.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; name = SWLineTool.m; path = Source/SWLineTool.m; sourceTree = "<group>"; };
+		27A60E1A0B879A6A0091A1B0 /* SWBrushTool.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = SWBrushTool.h; path = Source/SWBrushTool.h; sourceTree = "<group>"; };
+		27A60E1B0B879A6A0091A1B0 /* SWBrushTool.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; name = SWBrushTool.m; path = Source/SWBrushTool.m; sourceTree = "<group>"; };
+		27A60E1C0B879A6A0091A1B0 /* SWRectangleTool.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = SWRectangleTool.h; path = Source/SWRectangleTool.h; sourceTree = "<group>"; };
+		27A60E1D0B879A6A0091A1B0 /* SWRectangleTool.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; name = SWRectangleTool.m; path = Source/SWRectangleTool.m; sourceTree = "<group>"; };
+		27A60E1E0B879A6A0091A1B0 /* SWToolList.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = SWToolList.h; path = Source/SWToolList.h; sourceTree = "<group>"; };
+		27A60E1F0B879A6A0091A1B0 /* SWAppController.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = SWAppController.h; path = Source/SWAppController.h; sourceTree = SOURCE_ROOT; };
+		27A60E210B879A6A0091A1B0 /* SWPaintView.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = SWPaintView.h; path = Source/SWPaintView.h; sourceTree = "<group>"; };
+		27A60E220B879A6A0091A1B0 /* SWPaintView.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; name = SWPaintView.m; path = Source/SWPaintView.m; sourceTree = "<group>"; };
+		27A60E230B879A6A0091A1B0 /* SWToolboxController.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = SWToolboxController.h; path = Source/SWToolboxController.h; sourceTree = SOURCE_ROOT; };
+		27A60E240B879A6A0091A1B0 /* SWToolboxController.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; name = SWToolboxController.m; path = Source/SWToolboxController.m; sourceTree = SOURCE_ROOT; };
+		27A60E250B879A6A0091A1B0 /* SWDocument.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = SWDocument.h; path = Source/SWDocument.h; sourceTree = SOURCE_ROOT; };
+		27A60E260B879A6A0091A1B0 /* SWDocument.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; name = SWDocument.m; path = Source/SWDocument.m; sourceTree = SOURCE_ROOT; };
+		27A725BB0FCCBEC800731565 /* paint.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = paint.icns; path = Resources/paint.icns; sourceTree = "<group>"; };
+		27A99AA20E9D792300C9781C /* brush.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = brush.png; path = Resources/brush.png; sourceTree = "<group>"; };
+		27A99AD60E9D842200C9781C /* brush-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "brush-cursor.png"; path = "Resources/brush-cursor.png"; sourceTree = "<group>"; };
+		27AFFDF10D68C06800368E2B /* SWAppController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWAppController.m; path = Source/SWAppController.m; sourceTree = SOURCE_ROOT; };
+		27B30B100F0DAD3800AF880F /* airbrush.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = airbrush.png; path = Resources/airbrush.png; sourceTree = "<group>"; };
+		27B686C30BA1395B0028A526 /* SWFillTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWFillTool.h; path = Source/SWFillTool.h; sourceTree = "<group>"; };
+		27B686C40BA1395B0028A526 /* SWFillTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWFillTool.m; path = Source/SWFillTool.m; sourceTree = "<group>"; };
+		27BA9CFA0F1553E90053045D /* newicon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = newicon.icns; path = Resources/newicon.icns; sourceTree = "<group>"; };
+		27BE1DA40EC8FB1200B0A0F1 /* airbrush-cursor-2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "airbrush-cursor-2.png"; path = "Resources/airbrush-cursor-2.png"; sourceTree = "<group>"; };
+		27BE1DA60EC8FB1B00B0A0F1 /* zoom-cursor-2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "zoom-cursor-2.png"; path = "Resources/zoom-cursor-2.png"; sourceTree = "<group>"; };
+		27BE1F330ECB738000B0A0F1 /* SWColorSelector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWColorSelector.h; path = Source/SWColorSelector.h; sourceTree = "<group>"; };
+		27BE1F340ECB738000B0A0F1 /* SWColorSelector.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWColorSelector.m; path = Source/SWColorSelector.m; sourceTree = "<group>"; };
+		27CBED990EB13E9B00541F98 /* bomb3.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = bomb3.png; path = Resources/bomb3.png; sourceTree = "<group>"; };
+		27CD322E11F6361700AB5996 /* SWPrintPanelAccessoryViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWPrintPanelAccessoryViewController.h; path = Source/SWPrintPanelAccessoryViewController.h; sourceTree = SOURCE_ROOT; };
+		27CD322F11F6361700AB5996 /* SWPrintPanelAccessoryViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWPrintPanelAccessoryViewController.m; path = Source/SWPrintPanelAccessoryViewController.m; sourceTree = SOURCE_ROOT; };
+		27CE380812C51536003F75D1 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = Resources/English.lproj/MainMenu.xib; sourceTree = "<group>"; };
+		27CE380A12C51536003F75D1 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = Resources/English.lproj/MyDocument.xib; sourceTree = "<group>"; };
+		27CE380C12C51536003F75D1 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = Resources/English.lproj/Preferences.xib; sourceTree = "<group>"; };
+		27CE380E12C51536003F75D1 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = Resources/English.lproj/PrintPanelAccessoryView.xib; sourceTree = "<group>"; };
+		27CE381012C51536003F75D1 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = Resources/English.lproj/ResizePanel.xib; sourceTree = "<group>"; };
+		27CE381212C51536003F75D1 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = Resources/English.lproj/SavePanelAccessoryView.xib; sourceTree = "<group>"; };
+		27CE381412C51536003F75D1 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = Resources/English.lproj/SizeWindow.xib; sourceTree = "<group>"; };
+		27CE381612C51536003F75D1 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = Resources/English.lproj/TextEntry.xib; sourceTree = "<group>"; };
+		27CE381812C51536003F75D1 /* English */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = English; path = Resources/English.lproj/Toolbox.xib; sourceTree = "<group>"; };
+		27CE382312C51548003F75D1 /* English */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = English; path = Resources/English.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		27CE382512C51548003F75D1 /* English */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = English; path = Resources/English.lproj/Localizable.strings; sourceTree = "<group>"; };
+		27D62F7C0BF6CF6E008DA207 /* SWScalingScrollView.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = SWScalingScrollView.h; path = Source/SWScalingScrollView.h; sourceTree = "<group>"; };
+		27D62F7D0BF6CF6E008DA207 /* SWScalingScrollView.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; name = SWScalingScrollView.m; path = Source/SWScalingScrollView.m; sourceTree = "<group>"; };
+		27E08C300E33F807002F49E6 /* stroke.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = stroke.png; path = Resources/stroke.png; sourceTree = "<group>"; };
+		27E08C380E33F817002F49E6 /* fillstroke.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = fillstroke.png; path = Resources/fillstroke.png; sourceTree = "<group>"; };
+		27E1BB400D906A6600C9BB74 /* bomb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = bomb.png; path = Resources/bomb.png; sourceTree = "<group>"; };
+		27E1BB610D90704A00C9BB74 /* bomb-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "bomb-cursor.png"; path = "Resources/bomb-cursor.png"; sourceTree = "<group>"; };
+		27EA85430D3FDF6200A376A2 /* bucket-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "bucket-cursor.png"; path = "Resources/bucket-cursor.png"; sourceTree = "<group>"; };
+		27EA85440D3FDF6200A376A2 /* eraser-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "eraser-cursor.png"; path = "Resources/eraser-cursor.png"; sourceTree = "<group>"; };
+		27EA85450D3FDF6200A376A2 /* pencil-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "pencil-cursor.png"; path = "Resources/pencil-cursor.png"; sourceTree = "<group>"; };
+		27EF10EE0D6A1CE800851E2E /* SWRoundedRectangleTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWRoundedRectangleTool.h; path = Source/SWRoundedRectangleTool.h; sourceTree = "<group>"; };
+		27EF10EF0D6A1CE800851E2E /* SWRoundedRectangleTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWRoundedRectangleTool.m; path = Source/SWRoundedRectangleTool.m; sourceTree = "<group>"; };
+		27F3C6020D85C550006AB05A /* SWZoomTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWZoomTool.m; path = Source/SWZoomTool.m; sourceTree = "<group>"; };
+		27F3C6630D85F66D006AB05A /* zoom.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = zoom.png; path = Resources/zoom.png; sourceTree = "<group>"; };
+		27F3C67F0D85F9A8006AB05A /* eyedrop-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "eyedrop-cursor.png"; path = "Resources/eyedrop-cursor.png"; sourceTree = "<group>"; };
+		27F3C6AA0D864A1B006AB05A /* eyedropper.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = eyedropper.png; path = Resources/eyedropper.png; sourceTree = "<group>"; };
+		27F3C6B40D864B35006AB05A /* zoom-cursor.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "zoom-cursor.png"; path = "Resources/zoom-cursor.png"; sourceTree = "<group>"; };
+		27F5364C0E8C2A67001FA420 /* SWMatrix.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWMatrix.h; path = Source/SWMatrix.h; sourceTree = "<group>"; };
+		27F5364D0E8C2A67001FA420 /* SWMatrix.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWMatrix.m; path = Source/SWMatrix.m; sourceTree = "<group>"; };
+		27F537CF0E917CA4001FA420 /* hoveredsmall.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = hoveredsmall.png; path = Resources/hoveredsmall.png; sourceTree = "<group>"; };
+		27FFFE960ECCC78E0036CFE6 /* pressedwell.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = pressedwell.png; path = Resources/pressedwell.png; sourceTree = "<group>"; };
+		27FFFEA20ECCE40E0036CFE6 /* hoveredwell.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = hoveredwell.png; path = Resources/hoveredwell.png; sourceTree = "<group>"; };
+		2A37F4B0FDCFA73011CA2CEA /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = Source/main.m; sourceTree = "<group>"; };
 		2A37F4C4FDCFA73011CA2CEA /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = /System/Library/Frameworks/AppKit.framework; sourceTree = "<absolute>"; };
 		2A37F4C5FDCFA73011CA2CEA /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = /System/Library/Frameworks/Foundation.framework; sourceTree = "<absolute>"; };
-		32DBCF750370BD2300C91783 /* Paintbrush_Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Paintbrush_Prefix.pch; sourceTree = "<group>"; };
+		32DBCF750370BD2300C91783 /* Paintbrush_Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Paintbrush_Prefix.pch; path = Source/Paintbrush_Prefix.pch; sourceTree = "<group>"; };
 		594D309E0DFF939E0095E075 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = /System/Library/Frameworks/Cocoa.framework; sourceTree = "<absolute>"; };
-		8D15AC360486D014006FF6A4 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8D15AC360486D014006FF6A4 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Resources/Info.plist; sourceTree = "<group>"; };
 		8D15AC370486D014006FF6A4 /* Paintbrush.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Paintbrush.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -314,7 +308,6 @@
 			files = (
 				594D309F0DFF939E0095E075 /* Cocoa.framework in Frameworks */,
 				273E0B6E0E32FC2200D11815 /* QuartzCore.framework in Frameworks */,
-				27A1CFC71226E8E000822B7D /* Sparkle.framework in Frameworks */,
 				277FCC95123DB74A00249A3F /* Security.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -377,7 +370,6 @@
 				27A45BC10E99E5D000AC15F0 /* fillonly.png */,
 				27E08C380E33F817002F49E6 /* fillstroke.png */,
 				27E08C300E33F807002F49E6 /* stroke.png */,
-				27A45C4A0E9AB05000AC15F0 /* knob.png */,
 				27B30B100F0DAD3800AF880F /* airbrush.png */,
 				27A99AA20E9D792300C9781C /* brush.png */,
 				272A86DC0D74FA0B00630D0B /* pencil.png */,
@@ -505,15 +497,15 @@
 		27BE1F450ECB741900B0A0F1 /* NIBs */ = {
 			isa = PBXGroup;
 			children = (
-				27F7B8900DE3671D0038ED41 /* MainMenu.xib */,
-				27389A160F2A9AB50062831A /* MyDocument.xib */,
-				27389A180F2A9ABC0062831A /* Preferences.xib */,
-				27CD321D11F635B900AB5996 /* PrintPanelAccessoryView.xib */,
-				273BE3BC101135C800AA0B05 /* ResizePanel.xib */,
-				27A1CD6710A650D4005D2D84 /* SavePanelAccessoryView.xib */,
-				27389A1B0F2A9AD90062831A /* SizeWindow.xib */,
-				27389A1D0F2A9AE00062831A /* TextEntry.xib */,
-				27389A1F0F2A9AE60062831A /* Toolbox.xib */,
+				27CE380712C51536003F75D1 /* MainMenu.xib */,
+				27CE380912C51536003F75D1 /* MyDocument.xib */,
+				27CE380B12C51536003F75D1 /* Preferences.xib */,
+				27CE380D12C51536003F75D1 /* PrintPanelAccessoryView.xib */,
+				27CE380F12C51536003F75D1 /* ResizePanel.xib */,
+				27CE381112C51536003F75D1 /* SavePanelAccessoryView.xib */,
+				27CE381312C51536003F75D1 /* SizeWindow.xib */,
+				27CE381512C51536003F75D1 /* TextEntry.xib */,
+				27CE381712C51536003F75D1 /* Toolbox.xib */,
 			);
 			name = NIBs;
 			sourceTree = "<group>";
@@ -631,10 +623,10 @@
 				275E293D0C7E46F300A99231 /* Changes.rtf */,
 				2704064A0BFE3F3600C308C8 /* ToDo.rtf */,
 				275110310F169A0800A67F22 /* COPYING.txt */,
-				8D15AC360486D014006FF6A4 /* Info.plist */,
-				27FB972B1093718300147DDF /* Localizable.strings */,
 				27A4E2950F1FFF2E00A1F367 /* dsa_pub.pem */,
-				089C165FFE840EACC02AAC07 /* InfoPlist.strings */,
+				8D15AC360486D014006FF6A4 /* Info.plist */,
+				27CE382212C51548003F75D1 /* InfoPlist.strings */,
+				27CE382412C51548003F75D1 /* Localizable.strings */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -651,7 +643,6 @@
 		594D30730DFF93770095E075 /* Linked Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				27A1CFC61226E8E000822B7D /* Sparkle.framework */,
 				594D309E0DFF939E0095E075 /* Cocoa.framework */,
 				2706B83E10ED709200080D4A /* SenTestingKit.framework */,
 				277FCC94123DB74A00249A3F /* Security.framework */,
@@ -704,7 +695,7 @@
 /* Begin PBXProject section */
 		2A37F4A9FDCFA73011CA2CEA /* Project object */ = {
 			isa = PBXProject;
-			buildConfigurationList = C05733CB08A9546B00998B17 /* Build configuration list for PBXProject "Paintbrush2" */;
+			buildConfigurationList = C05733CB08A9546B00998B17 /* Build configuration list for PBXProject "Paintbrush" */;
 			compatibilityVersion = "Xcode 3.1";
 			hasScannedForEncodings = 1;
 			mainGroup = 2A37F4AAFDCFA73011CA2CEA /* Paintbrush */;
@@ -729,7 +720,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8D15AC2F0486D014006FF6A4 /* InfoPlist.strings in Resources */,
 				27955D070CFDE7B900D5AF99 /* arrow.png in Resources */,
 				27EA85460D3FDF6200A376A2 /* bucket-cursor.png in Resources */,
 				27EA85470D3FDF6200A376A2 /* eraser-cursor.png in Resources */,
@@ -748,14 +738,6 @@
 				27E1BB420D906A6600C9BB74 /* bomb.png in Resources */,
 				27E1BB620D90704A00C9BB74 /* bomb-cursor.png in Resources */,
 				2742CCA50DA58518004BF119 /* airbrush-cursor.png in Resources */,
-				27F7B8920DE3671D0038ED41 /* MainMenu.xib in Resources */,
-				27389A170F2A9AB50062831A /* MyDocument.xib in Resources */,
-				27389A190F2A9ABC0062831A /* Preferences.xib in Resources */,
-				273BE3BD101135C800AA0B05 /* ResizePanel.xib in Resources */,
-				27A1CD6810A650D4005D2D84 /* SavePanelAccessoryView.xib in Resources */,
-				27389A1C0F2A9AD90062831A /* SizeWindow.xib in Resources */,
-				27389A1E0F2A9AE00062831A /* TextEntry.xib in Resources */,
-				27389A200F2A9AE60062831A /* Toolbox.xib in Resources */,
 				27E08C320E33F807002F49E6 /* stroke.png in Resources */,
 				27E08C3A0E33F817002F49E6 /* fillstroke.png in Resources */,
 				278FC0E60E47845E006065E6 /* pressedsmall.png in Resources */,
@@ -770,7 +752,6 @@
 				27A45BC60E99E5D000AC15F0 /* fill.png in Resources */,
 				27A45BEB0E9A82B400AC15F0 /* hoveredwidetall.png in Resources */,
 				27A45BEC0E9A82B400AC15F0 /* hoveredwide.png in Resources */,
-				27A45C4B0E9AB05000AC15F0 /* knob.png in Resources */,
 				27A99AA30E9D792300C9781C /* brush.png in Resources */,
 				27A99AD70E9D842200C9781C /* brush-cursor.png in Resources */,
 				27CBED9A0EB13E9B00541F98 /* bomb3.png in Resources */,
@@ -789,8 +770,17 @@
 				27A4E17D0F1E9FF900A1F367 /* BMP.icns in Resources */,
 				27A4E2960F1FFF2E00A1F367 /* dsa_pub.pem in Resources */,
 				2748ED811078167800F7A836 /* bgImage.png in Resources */,
-				27FB972C1093718300147DDF /* Localizable.strings in Resources */,
-				27CD321E11F635B900AB5996 /* PrintPanelAccessoryView.xib in Resources */,
+				27CE381912C51536003F75D1 /* MainMenu.xib in Resources */,
+				27CE381A12C51536003F75D1 /* MyDocument.xib in Resources */,
+				27CE381B12C51536003F75D1 /* Preferences.xib in Resources */,
+				27CE381C12C51536003F75D1 /* PrintPanelAccessoryView.xib in Resources */,
+				27CE381D12C51536003F75D1 /* ResizePanel.xib in Resources */,
+				27CE381E12C51536003F75D1 /* SavePanelAccessoryView.xib in Resources */,
+				27CE381F12C51536003F75D1 /* SizeWindow.xib in Resources */,
+				27CE382012C51536003F75D1 /* TextEntry.xib in Resources */,
+				27CE382112C51536003F75D1 /* Toolbox.xib in Resources */,
+				27CE382612C51548003F75D1 /* InfoPlist.strings in Resources */,
+				27CE382712C51548003F75D1 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -874,90 +864,90 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
-		089C165FFE840EACC02AAC07 /* InfoPlist.strings */ = {
+		27CE380712C51536003F75D1 /* MainMenu.xib */ = {
 			isa = PBXVariantGroup;
 			children = (
-				089C1660FE840EACC02AAC07 /* English */,
-			);
-			name = InfoPlist.strings;
-			sourceTree = "<group>";
-		};
-		27389A160F2A9AB50062831A /* MyDocument.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				27F7B8940DE3673B0038ED41 /* English */,
-			);
-			name = MyDocument.xib;
-			sourceTree = "<group>";
-		};
-		27389A180F2A9ABC0062831A /* Preferences.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				27F7B8970DE3674C0038ED41 /* English */,
-			);
-			name = Preferences.xib;
-			sourceTree = "<group>";
-		};
-		27389A1B0F2A9AD90062831A /* SizeWindow.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				27F7B89A0DE368CC0038ED41 /* English */,
-			);
-			name = SizeWindow.xib;
-			sourceTree = "<group>";
-		};
-		27389A1D0F2A9AE00062831A /* TextEntry.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				27F7B89D0DE368FA0038ED41 /* English */,
-			);
-			name = TextEntry.xib;
-			sourceTree = "<group>";
-		};
-		27389A1F0F2A9AE60062831A /* Toolbox.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				27F7B8A00DE369080038ED41 /* English */,
-			);
-			name = Toolbox.xib;
-			sourceTree = "<group>";
-		};
-		273BE3BC101135C800AA0B05 /* ResizePanel.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				273BE3BA101135BF00AA0B05 /* English */,
-			);
-			name = ResizePanel.xib;
-			sourceTree = "<group>";
-		};
-		27A1CD6710A650D4005D2D84 /* SavePanelAccessoryView.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				27A1CD6510A650BB005D2D84 /* English */,
-			);
-			name = SavePanelAccessoryView.xib;
-			sourceTree = "<group>";
-		};
-		27CD321D11F635B900AB5996 /* PrintPanelAccessoryView.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				27CD321A11F635B400AB5996 /* English */,
-			);
-			name = PrintPanelAccessoryView.xib;
-			sourceTree = "<group>";
-		};
-		27F7B8900DE3671D0038ED41 /* MainMenu.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				27F7B8910DE3671D0038ED41 /* English */,
+				27CE380812C51536003F75D1 /* English */,
 			);
 			name = MainMenu.xib;
 			sourceTree = "<group>";
 		};
-		27FB972B1093718300147DDF /* Localizable.strings */ = {
+		27CE380912C51536003F75D1 /* MyDocument.xib */ = {
 			isa = PBXVariantGroup;
 			children = (
-				27FB97291093717400147DDF /* English */,
+				27CE380A12C51536003F75D1 /* English */,
+			);
+			name = MyDocument.xib;
+			sourceTree = "<group>";
+		};
+		27CE380B12C51536003F75D1 /* Preferences.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				27CE380C12C51536003F75D1 /* English */,
+			);
+			name = Preferences.xib;
+			sourceTree = "<group>";
+		};
+		27CE380D12C51536003F75D1 /* PrintPanelAccessoryView.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				27CE380E12C51536003F75D1 /* English */,
+			);
+			name = PrintPanelAccessoryView.xib;
+			sourceTree = "<group>";
+		};
+		27CE380F12C51536003F75D1 /* ResizePanel.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				27CE381012C51536003F75D1 /* English */,
+			);
+			name = ResizePanel.xib;
+			sourceTree = "<group>";
+		};
+		27CE381112C51536003F75D1 /* SavePanelAccessoryView.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				27CE381212C51536003F75D1 /* English */,
+			);
+			name = SavePanelAccessoryView.xib;
+			sourceTree = "<group>";
+		};
+		27CE381312C51536003F75D1 /* SizeWindow.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				27CE381412C51536003F75D1 /* English */,
+			);
+			name = SizeWindow.xib;
+			sourceTree = "<group>";
+		};
+		27CE381512C51536003F75D1 /* TextEntry.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				27CE381612C51536003F75D1 /* English */,
+			);
+			name = TextEntry.xib;
+			sourceTree = "<group>";
+		};
+		27CE381712C51536003F75D1 /* Toolbox.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				27CE381812C51536003F75D1 /* English */,
+			);
+			name = Toolbox.xib;
+			sourceTree = "<group>";
+		};
+		27CE382212C51548003F75D1 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				27CE382312C51548003F75D1 /* English */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		27CE382412C51548003F75D1 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				27CE382512C51548003F75D1 /* English */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
@@ -1025,7 +1015,7 @@
 			buildSettings = {
 				ARCHS = "$(NATIVE_ARCH_ACTUAL)";
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2.1.2;
+				CURRENT_PROJECT_VERSION = 3.0.0;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(FRAMEWORK_SEARCH_PATHS_QUOTED_1)",
@@ -1042,9 +1032,9 @@
 				GCC_ENABLE_SSE3_EXTENSIONS = YES;
 				GCC_MODEL_TUNING = G4;
 				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREFIX_HEADER = Paintbrush_Prefix.pch;
+				GCC_PREFIX_HEADER = Source/Paintbrush_Prefix.pch;
 				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
-				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_FILE = Resources/Info.plist;
 				INSTALL_PATH = "$(HOME)/Applications";
 				OTHER_CFLAGS = "-DDEBUG";
 				PRODUCT_NAME = Paintbrush;
@@ -1060,7 +1050,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
-				CURRENT_PROJECT_VERSION = 2.1.2;
+				CURRENT_PROJECT_VERSION = 3.0.0;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(FRAMEWORK_SEARCH_PATHS_QUOTED_1)",
@@ -1078,9 +1068,9 @@
 				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				GCC_MODEL_TUNING = G4;
 				GCC_OPTIMIZATION_LEVEL = 3;
-				GCC_PREFIX_HEADER = Paintbrush_Prefix.pch;
+				GCC_PREFIX_HEADER = Source/Paintbrush_Prefix.pch;
 				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
-				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_FILE = Resources/Info.plist;
 				INSTALL_PATH = "$(HOME)/Applications";
 				PRODUCT_NAME = Paintbrush;
 				SDKROOT = macosx10.5;
@@ -1095,7 +1085,7 @@
 			buildSettings = {
 				ARCHS = "$(NATIVE_ARCH)";
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2.0.0;
+				CURRENT_PROJECT_VERSION = 3;
 				GCC_ALTIVEC_EXTENSIONS = YES;
 				GCC_ENABLE_SSE3_EXTENSIONS = YES;
 				GCC_ENABLE_SUPPLEMENTAL_SSE3_INSTRUCTIONS = YES;
@@ -1104,6 +1094,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				PREBINDING = NO;
 				SDKROOT = macosx10.5;
+				SYMROOT = "$(PROJECT_DIR)/../builds/3.0/";
 				VERSIONING_SYSTEM = "apple-generic";
 				VERSION_INFO_PREFIX = "";
 				VERSION_INFO_SUFFIX = "";
@@ -1114,7 +1105,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
-				CURRENT_PROJECT_VERSION = 2.0.0;
+				CURRENT_PROJECT_VERSION = 3;
 				GCC_ENABLE_OBJC_GC = supported;
 				GCC_ENABLE_SSE3_EXTENSIONS = YES;
 				GCC_ENABLE_SUPPLEMENTAL_SSE3_INSTRUCTIONS = YES;
@@ -1124,6 +1115,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				PREBINDING = NO;
 				SDKROOT = macosx10.5;
+				SYMROOT = "$(PROJECT_DIR)/../builds/3.0/";
 				VERSIONING_SYSTEM = "apple-generic";
 				VERSION_INFO_PREFIX = "";
 				VERSION_INFO_SUFFIX = "";
@@ -1151,7 +1143,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C05733CB08A9546B00998B17 /* Build configuration list for PBXProject "Paintbrush2" */ = {
+		C05733CB08A9546B00998B17 /* Build configuration list for PBXProject "Paintbrush" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				C05733CC08A9546B00998B17 /* Debug */,

@@ -33,7 +33,9 @@
 #import "SWToolboxController.h"
 #import "SWDocument.h"
 #import "PFMoveApplication.h"
+#ifdef SPARKLE
 #import <Sparkle/Sparkle.h>
+#endif // SPARKLE
 
 NSString * const kSWUndoKey = @"UndoLevels";
 
@@ -125,11 +127,13 @@ NSString * const kSWUndoKey = @"UndoLevels";
 	}
 }
 
+#ifdef SPARKLE
 // Called immediately before relaunching by Sparkle
 - (void)updaterWillRelaunchApplication:(SUUpdater *)updater
 {
 	[self killTheSheet:nil];
 }
+#endif // SPARKLE
 
 - (IBAction)quit:(id)sender
 {
