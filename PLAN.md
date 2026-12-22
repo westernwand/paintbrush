@@ -28,8 +28,9 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 ## Milestone 1: PaintCore engine (Swift 6, tested)
 - Document model: an ordered stack of layers. Each layer has its own RGBA bitmap (premultiplied, sRGB), position, scale/rotation, opacity, blend mode, visibility and lock (done).
 - In v1 every layer is a raster (pixel) layer. The layer type is designed so other kinds, such as editable text after v1, can be added without changing undo or the `.ora` format.
+- Rendering: Core Graphics for everything it can do (compositing, blending, transforms, shapes, text). Bitmaps share their pixels with Core Graphics without copying. Our own pixel code is only for what it doesn't offer, such as flood fill, color picking and undo comparisons.
 - Compositor: flattens the visible layers over a transparent base for display and export. Redraws only the changed area (done).
-  - Blend modes: normal, multiply, screen, overlay, darken, lighten, color dodge, color burn, hard light, soft light and difference, all available in OpenRaster. They follow the W3C formulas, which differ from Core Graphics for soft light, dodge and burn.
+  - Blend modes: normal, multiply, screen, overlay, darken, lighten, color dodge, color burn, hard light, soft light and difference, all available in OpenRaster. Core Graphics' versions of soft light, dodge and burn differ from the W3C formulas, so layered files can look slightly different in other apps.
 - Everything is transparency-aware: tools draw into the active layer, and the eraser erases to real alpha (and can lock alpha).
 - Undo: per-operation records (the changed pixel region of a layer, or a layer-stack change) (done).
   - `DocumentEditor` finds what changed by comparing the document before and after each step, so tools don't record anything themselves. A drag is one step.

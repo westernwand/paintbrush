@@ -1,13 +1,14 @@
 // Part of westernwand's Paintbrush.
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import CoreGraphics
 import Foundation
 
 /// How a scaled or rotated layer picks its colours.
 public enum Resampling: String, CaseIterable, Sendable {
     /// Hard-edged pixels.
     case nearest
-    /// Bilinear blending between neighbouring pixels.
+    /// Blending between neighbouring pixels.
     case smooth
 }
 
@@ -78,12 +79,12 @@ public struct LayerTransform: Hashable, Sendable {
         }
         guard isDrawable else { return .empty }
         let (sin, cos) = sineAndCosine
-        // Smooth edges fade out over half a layer pixel beyond the layer.
-        let margin = resampling == .smooth ? 0.5 : 0
+        // Smooth scaling spreads each pixel over its neighbours.
+        let margin = resampling == .smooth ? 4.0 : 0
         let halfW = (Double(portion.width) / 2 + margin) * abs(scaleX)
         let halfH = (Double(portion.height) / 2 + margin) * abs(scaleY)
-        let reachX = halfW * abs(cos) + halfH * abs(sin)
-        let reachY = halfW * abs(sin) + halfH * abs(cos)
+        let reachX = halfW * abs(cos) + halfH * abs(sin) + 1
+        let reachY = halfW * abs(sin) + halfH * abs(cos) + 1
         // The portion's centre, measured from the layer's centre and then transformed.
         let fromCentreX = (Double(portion.x) + Double(portion.width - size.width) / 2) * scaleX
         let fromCentreY = (Double(portion.y) + Double(portion.height - size.height) / 2) * scaleY
@@ -99,25 +100,21 @@ public struct LayerTransform: Hashable, Sendable {
             height: whole((centreY + reachY).rounded(.up)) - top)
     }
 
-    /// Maps canvas positions back to layer positions. Nil if nothing can be drawn.
-    func canvasToLayer(size: PixelSize) -> InverseMap? {
-        guard isDrawable else { return nil }
+    /// Draws a layer's image where this transform puts it. The context's origin must
+    /// be the canvas's top-left corner, with y growing downwards.
+    func draw(_ image: CGImage, in context: CGContext) {
+        guard isDrawable else { return }
+        let width = CGFloat(image.width), height = CGFloat(image.height)
         let (sin, cos) = sineAndCosine
-        let halfW = Double(size.width) / 2, halfH = Double(size.height) / 2
-        let centreX = x + halfW, centreY = y + halfH
-        let a = cos / scaleX, b = sin / scaleX
-        let c = -sin / scaleY, d = cos / scaleY
-        return InverseMap(
-            a: a, b: b, c: c, d: d,
-            tx: halfW - a * centreX - b * centreY,
-            ty: halfH - c * centreX - d * centreY)
+        context.setShouldAntialias(resampling == .smooth)
+        context.interpolationQuality = resampling == .smooth ? .high : .none
+        context.translateBy(x: x + width / 2, y: y + height / 2)
+        context.concatenate(CGAffineTransform(a: cos, b: sin, c: -sin, d: cos, tx: 0, ty: 0))
+        // Core Graphics draws images bottom-up, so flip y to keep them upright.
+        context.scaleBy(x: scaleX, y: -scaleY)
+        context.draw(image, in: CGRect(x: -width / 2, y: -height / 2, width: width, height: height))
     }
 
     /// Far beyond any real canvas, and small enough that sums can't overflow.
     private static let limit = 1 << 40
-}
-
-/// An affine map: `(a·x + b·y + tx, c·x + d·y + ty)`.
-struct InverseMap {
-    var a, b, c, d, tx, ty: Double
 }

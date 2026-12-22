@@ -12,6 +12,7 @@ A new Swift paint app for macOS, a spiritual successor to the original Paintbrus
 - Bundle ID `io.github.westernwand.paintbrush`. Cask token `westernwands-paintbrush`. Swift package and executable `Paintbrush`.
 - Platform: macOS 27 minimum, Apple silicon (arm64) only, with no Intel builds and no availability checks for older macOS.
 - License: GPLv3. Keep the original copyright notices and credit the original app in CREDITS.md.
+- Rendering: Core Graphics. Write our own pixel code only for what it doesn't offer (flood fill, color picking, undo comparisons).
 - Native format: OpenRaster (`.ora`). PNG, JPEG, TIFF, BMP, GIF and HEIC are flattened exports.
 - v1 text tool behaves like the legacy one: placed text becomes pixels. Editable text layers come after v1.
 - Distribution is free:
