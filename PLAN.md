@@ -22,12 +22,12 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Add `PLAN.md` and `CLAUDE.md` (done).
 - Add the README, LICENSE, CREDITS and .gitignore (done).
 - Add `.gitattributes` with `legacy/** linguist-vendored`, plus a `legacy/README.md` marking it read-only (done).
-- Name: **westernwand's Paintbrush**. Bundle ID `io.github.westernwand.paintbrush`, Homebrew cask token `westernwands-paintbrush`, repo `westernwand/paintbrush`, Swift package and executable `Paintbrush`. Decided: minimum macOS 27 (Liquid Glass design; builds need the macOS 27 SDK, so Xcode 27 or its Command Line Tools locally and on CI runners), GPLv3, OpenRaster (`.ora`) as the native format, and Apple silicon (arm64) only: no Intel builds. macOS 27 doesn't run on Intel Macs anyway, so this costs no users.
+- Name: **westernwand's Paintbrush**. Bundle ID `io.github.westernwand.paintbrush`, Homebrew cask token `westernwands-paintbrush`, repo `westernwand/paintbrush`, Swift package and executable `Paintbrush`. Decided: minimum macOS 27 (Liquid Glass design; builds need the macOS 27 SDK, so Xcode 27 or its Command Line Tools locally and on CI runners), GPLv3, our own package (`.wpaint`) as the native format with OpenRaster (`.ora`) for import and export, and Apple silicon (arm64) only: no Intel builds. macOS 27 doesn't run on Intel Macs anyway, so this costs no users.
 - Tooling: the installed Command Line Tools (Swift 6.4, macOS 27.2 SDK) already build SwiftUI/AppKit and run Swift Testing. Optional: `brew install gh` + `gh auth login` to manage releases from the terminal. Xcode 27.3 is installed too (done), but stays optional: it's for the visual debugger, Instruments and SwiftUI previews, and the Command Line Tools remain the active toolchain.
 
 ## Milestone 1: PaintCore engine (Swift 6, tested)
 - Document model: an ordered stack of layers. Each layer has its own RGBA bitmap (premultiplied, sRGB), position, scale/rotation, opacity, blend mode, visibility and lock (done).
-- In v1 every layer is a raster (pixel) layer. The layer type is designed so other kinds, such as editable text after v1, can be added without changing undo or the `.ora` format.
+- In v1 every layer is a raster (pixel) layer. The layer type is designed so other kinds, such as editable text after v1, can be added without changing undo or the file format's structure.
 - Rendering: Core Graphics for everything it can do (compositing, blending, transforms, shapes, text). Bitmaps share their pixels with Core Graphics without copying. Our own pixel code is only for what it doesn't offer, such as flood fill, color picking and undo comparisons.
 - Compositor: flattens the visible layers over a transparent base for display and export. Redraws only the changed area (done).
   - Blend modes: normal, multiply, screen, overlay, darken, lighten, color dodge, color burn, hard light, soft light and difference, all available in OpenRaster. Core Graphics' versions of soft light, dodge and burn differ from the W3C formulas, so layered files can look slightly different in other apps.
@@ -35,11 +35,17 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Undo: per-operation records (the changed pixel region of a layer, or a layer-stack change) (done).
   - `DocumentEditor` finds what changed by comparing the document before and after each step, so tools don't record anything themselves. A drag is one step.
   - History is limited by memory (512 MB by default), not by a number of steps.
-- File I/O: native layered format OpenRaster (`.ora`), plus flattened PNG, JPEG, TIFF, BMP, GIF and HEIC via ImageIO, keeping alpha where the format supports it.
-- Unit tests use Swift Testing (`import Testing`). XCTest is avoided because it needs full Xcode. Tests cover: flood fill with tolerance, shape rasterization, airbrush spray, color picking, compositing and blend math, `.ora` round-trip.
+- Native file format: a package, `.wpaint` (a folder that macOS shows as one file).
+  - `document.json`: format version, canvas size, and each layer's properties (name, position, scale, rotation, resampling, opacity, blend mode, visibility, lock).
+  - `layers/<layer ID>.png`: each layer's own pixels, before its transform.
+  - `preview.png`: the flattened image, so the work can be recovered without the app.
+  - Saving rewrites only the layers that changed. Files from a newer format version are refused with a clear message, not opened with parts missing.
+- OpenRaster (`.ora`) import and export. It stores only a whole-pixel position per layer, so export applies scale and rotation to the pixels.
+- Flattened import and export: PNG, JPEG, TIFF, BMP, GIF and HEIC via ImageIO, keeping alpha where the format supports it.
+- Unit tests use Swift Testing (`import Testing`). XCTest is avoided because it needs full Xcode. Tests cover: flood fill with tolerance, shape rasterization, airbrush spray, color picking, compositing and blend math, `.wpaint` round-trip, `.ora` import and export.
 
 ## Milestone 2: app shell
-- NSDocument app with autosave/Versions and UTType declarations (`.ora` as the native type).
+- NSDocument app with autosave/Versions and UTType declarations: `.wpaint` as the native type (exported, `io.github.westernwand.paintbrush.document`, conforming to `com.apple.package`), and `.ora` for import and export.
 - Canvas view: Retina-correct, nearest-neighbor pixels at high zoom, pinch/fit zoom, centered canvas, optional grid.
 - Checkerboard behind transparent areas.
 - New-image dialog with a background choice: white, background color, or transparent.
@@ -104,7 +110,7 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - A text layer kind that keeps its attributed text and layout, renders with Core Text and caches the result. It stays sharp when transformed.
 - Type directly on the canvas, and click a text layer to edit it again. A text inspector covers alignment, line spacing, box wrapping, an anti-aliasing on/off switch, and outline/shadow.
 - Rasterize Layer converts a text layer to pixels. Merging, flattening and flattened exports rasterize text automatically. Text layers get a "T" badge in the layers panel.
-- In `.ora`, each text layer is saved as its rendered PNG (readable by GIMP and Krita), with the editable text as our own metadata. First confirm the OpenRaster spec allows this.
+- In `.wpaint`, a text layer saves its editable text and also a rendered PNG. Exporting to `.ora` keeps only the rendered pixels.
 
 ## Decisions needed
 - Free route: prebuilt cask (one-time approval) or build-from-source formula, or both.

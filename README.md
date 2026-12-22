@@ -9,7 +9,8 @@ A simple paint app for macOS, written in Swift. It's a spiritual successor to [P
 - The original's tools: brush, eraser, line, curve, shapes, fill, airbrush, eyedropper, text and selection.
 - Layers with opacity and blend modes, kept out of the way until you need them.
 - Real transparency throughout.
-- Layered files in the open [OpenRaster](https://www.openraster.org) format (`.ora`), plus export to PNG, JPEG, TIFF, BMP, GIF and HEIC.
+- Layered project files, made of ordinary PNG images and a small JSON file.
+- Import and export of layered [OpenRaster](https://www.openraster.org) files (`.ora`), plus export to PNG, JPEG, TIFF, BMP, GIF and HEIC.
 
 ## Requirements
 

@@ -13,7 +13,7 @@ A new Swift paint app for macOS, a spiritual successor to the original Paintbrus
 - Platform: macOS 27 minimum, Apple silicon (arm64) only, with no Intel builds and no availability checks for older macOS.
 - License: GPLv3. Keep the original copyright notices and credit the original app in CREDITS.md.
 - Rendering: Core Graphics. Write our own pixel code only for what it doesn't offer (flood fill, color picking, undo comparisons).
-- Native format: OpenRaster (`.ora`). PNG, JPEG, TIFF, BMP, GIF and HEIC are flattened exports.
+- Native format: our own package, `.wpaint` (a folder that macOS shows as one file; layout in PLAN.md). OpenRaster (`.ora`) is import and export only. PNG, JPEG, TIFF, BMP, GIF and HEIC are flattened exports.
 - v1 text tool behaves like the legacy one: placed text becomes pixels. Editable text layers come after v1.
 - Distribution is free:
   - GitHub repo `westernwand/paintbrush`, plus the tap `westernwand/homebrew-tap` (cloned at `~/homebrew-tap`).
