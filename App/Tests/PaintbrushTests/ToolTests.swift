@@ -82,7 +82,8 @@ struct ToolTests {
         setup.drag((10, 2))
         #expect(setup.tools.hasPendingWork)
         setup.drag((25, 28))
-        #expect(!setup.tools.hasPendingWork)
+        #expect(setup.tools.hasPendingWork, "still adjustable")
+        #expect(setup.tools.confirmPending() && !setup.tools.hasPendingWork)
         #expect(setup.image[2, 15] == red && setup.image[35, 15] == red)
         #expect((0..<13).contains { setup.image[12, $0] == red }, "bends up")
         #expect((17..<30).contains { setup.image[26, $0] == red }, "and then down")
@@ -96,7 +97,7 @@ struct ToolTests {
         setup.drag((2, 25), (36, 25))
         #expect(setup.tools.hasPendingWork)
         setup.drag((10, 10), (19, 5))
-        #expect(!setup.tools.hasPendingWork && setup.undo.undoActionName == "Curve")
+        #expect(setup.tools.confirmPending() && setup.undo.undoActionName == "Curve")
         for x in 2...36 {
             for y in 0..<30 where setup.image[x, y] == red {
                 let mirrored = (y - 1...y + 1).contains { (0..<30).contains($0) && setup.image[38 - x, $0] == red }
@@ -119,11 +120,62 @@ struct ToolTests {
         #expect(tools.mouseDown(at: CGPoint(x: 25.5, y: 28.5)))
         #expect(tools.curveHandles?.bends.count == 2)
         tools.mouseUp()
+        #expect(tools.confirmPending())
         #expect(tools.curveHandles == nil && scrollView.curveHandles.isHidden)
 
         setup.drag((2, 15), (35, 15))
         tools.cancelPending()
         #expect(scrollView.curveHandles.isHidden)
+    }
+
+    @Test func curvePointsCanBeAdjusted() {
+        let setup = Setup(.curve)
+        setup.drag((2, 15), (35, 15))
+        setup.drag((36, 16), (35, 25))
+        #expect(setup.tools.curveHandles?.end == CGPoint(x: 35.5, y: 25.5) && setup.tools.curveHandles?.bends == [])
+        setup.drag((12, 2))
+        setup.drag((24, 5))
+        setup.drag((3, 14), (4, 28))
+        setup.drag((12, 2), (12, 12))
+        setup.drag((24, 5), (24, 12))
+        setup.drag((24, 12))
+        let adjusted = setup.tools.curveHandles
+        #expect(adjusted?.start == CGPoint(x: 4.5, y: 28.5))
+        #expect(adjusted?.bends == [CGPoint(x: 12.5, y: 12.5), CGPoint(x: 24.5, y: 12.5)])
+
+        // The same as drawing it that way at once.
+        let direct = Setup(.curve)
+        direct.drag((4, 28), (35, 25))
+        direct.drag((12, 12))
+        direct.drag((24, 12))
+        #expect(setup.image == direct.image)
+
+        // Dragging elsewhere keeps this curve and starts another.
+        setup.drag((20, 1), (38, 1))
+        #expect(setup.undo.undoActionName == "Curve" && setup.tools.curveHandles?.bends == [])
+        setup.tools.cancelPending()
+        #expect(setup.image == direct.image)
+        setup.undo.undo()
+        #expect(setup.image == white)
+    }
+
+    @Test func curveOptionsApplyWhileAdjusting() {
+        let setup = Setup(.curve)
+        setup.drag((2, 15), (35, 15))
+        let thin = setup.count(red)
+        setup.settings.width = 5
+        setup.tools.refreshPending()
+        #expect(setup.count(red) > thin * 4)
+        setup.settings.width = 1
+        setup.tools.refreshPending()
+        #expect(setup.count(red) == thin)
+    }
+
+    @Test func pastingKeepsAnOpenCurve() {
+        let setup = Setup(.curve)
+        setup.drag((2, 25), (35, 25))
+        setup.tools.paste(Bitmap(width: 2, height: 2, fill: blue), at: .zero)
+        #expect(setup.count(red) == 34 && setup.count(blue) == 4)
     }
 
     @Test func unfinishedCurves() throws {

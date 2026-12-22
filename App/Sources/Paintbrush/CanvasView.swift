@@ -37,9 +37,10 @@ final class CanvasView: NSView, NSMenuItemValidation {
         document.willUndoOrRedo = { [weak self] in self?.tools.cancelPending() }
         document.didUndoOrRedo = { [weak self] in self?.tools.deselect() }
         tools.onSelectionChange = { [weak self] in self?.updateOverlay() }
-        tools.onCurveChange = { [weak self] in
-            (self?.enclosingScrollView as? CanvasScrollView)?.updateCurveHandles()
+        tools.onPendingChange = { [weak self] in
+            (self?.enclosingScrollView as? CanvasScrollView)?.updateGuides()
         }
+        tools.zoomLevel = { [weak self] in self?.zoom ?? 1 }
         tools.mousePosition = { [weak self] in self?.mousePosition }
         tools.requestText = { [weak self] in
             guard let window = self?.window else { return }
@@ -216,6 +217,8 @@ final class CanvasView: NSView, NSMenuItemValidation {
         switch key {
         case "\u{1b}":
             if !tools.cancelPending() { tools.deselect() }
+        case "\r", "\u{3}":  // Return and Enter
+            if !tools.confirmPending() { super.keyDown(with: event) }
         case "\u{7f}", "\u{f728}":  // Delete and Forward Delete
             if !tools.deleteSelection() { NSSound.beep() }
         case "[": settings.width -= 1

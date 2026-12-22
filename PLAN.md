@@ -63,7 +63,7 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 
 ## Milestone 3: tool parity with legacy (built, needs trying out by hand)
 - Pencil/brush, eraser, line, curve, rectangle, rounded rectangle, ellipse (stroke / fill / both) (done). As in the original, Shift snaps lines and shapes, Option swaps the two colors, and a curve takes three drags.
-  - A curve can have one bend instead of two, which takes two drags. Its ends and bends are marked while it's being drawn.
+  - A curve can have one bend instead of two, which takes two drags. Its ends and bends are marked while it's being drawn. Any of these points can be dragged until Return, another tool or a new curve finishes it.
 - Fill bucket (with an adjustable tolerance, unlike the legacy hard-coded 0), eyedropper (current layer or all layers), airbrush, zoom (done).
 - Text tool, same behaviour as legacy (done):
   - Click the canvas to open a text-entry sheet with a rich-text box and the system Font and Color panels.
@@ -77,14 +77,16 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - "Clear Image" (clears the current layer) as a menu command, replacing the bomb tool (done).
 - A tool palette at the side of the window, with colors and the chosen tool's options (done). Each tool has a letter key, `[` and `]` change the width, and X swaps the colors. Milestone 5 refines its look.
 
-## Milestone 4: layers UI
-- Layers panel, hidden until first use or when a layered file is opened.
-- Add, duplicate, delete, reorder, rename, show/hide, lock.
-- Opacity and blend mode per layer.
-- Merge Down, Merge Visible, Flatten Image.
-- Add Layer from File, by menu or drag-and-drop. Paste as New Layer.
-- Free Transform on a layer or selection: scale, rotate, flip, with Shift to keep proportions. Resampling choice: nearest-neighbor or smooth.
-- Undo covers every layer operation.
+## Milestone 4: layers UI (built, needs trying out by hand)
+- Layers panel, hidden until there is a second layer or a layered file is opened (done). View > Show Layers and a toolbar button also show and hide it.
+- Add, duplicate, delete, reorder, rename, show/hide, lock (done).
+- Opacity and blend mode per layer (done).
+- Merge Down, Merge Visible, Flatten Image (done). Locked layers can't be merged, and flattening discards hidden layers.
+- Add Layer from File, by menu or drag-and-drop. Paste as New Layer (done). Images keep their size, and parts outside the canvas aren't lost.
+- Free Transform on a layer or selection: scale, rotate, flip, with Shift to keep proportions. Resampling choice: nearest-neighbor or smooth (done).
+  - It can be adjusted freely until it's applied. The result then becomes ordinary pixels, so transforming again starts from those.
+  - In the app, every layer's pixels cover at least the whole canvas, so tools can draw anywhere on any layer. Layers in opened files are converted to that.
+- Undo covers every layer operation (done).
 
 ## Retire legacy/ (once Milestones 3–4 match the old features)
 - Check that every legacy tool and menu command has an equivalent in the new app, or a documented reason it was dropped.

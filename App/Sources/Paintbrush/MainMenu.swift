@@ -9,7 +9,7 @@ enum MainMenu {
 
     static func make() -> NSMenu {
         let main = NSMenu()
-        for menu in [app(), file(), edit(), format(), view(), window(), help()] {
+        for menu in [app(), file(), edit(), layer(), format(), view(), window(), help()] {
             let item = NSMenuItem()
             item.submenu = menu
             main.addItem(item)
@@ -61,12 +61,34 @@ enum MainMenu {
             item("Cut", #selector(NSText.cut), "x"),
             item("Copy", #selector(NSText.copy(_:)), "c"),
             item("Paste", #selector(NSText.paste), "v"),
+            item("Paste as New Layer", #selector(DocumentWindowController.pasteAsNewLayer), "v", [.command, .shift]),
             item("Delete", #selector(NSText.delete)),
             .separator(),
             item("Select All", #selector(NSText.selectAll), "a"),
             item("Deselect", #selector(CanvasView.deselect), "d"),
             .separator(),
+            item("Free Transform", #selector(DocumentWindowController.freeTransform), "t", [.command, .option]),
             item("Clear Image", #selector(CanvasView.clearImage)),
+        ])
+    }
+
+    private static func layer() -> NSMenu {
+        menu("Layer", [
+            item("New Layer", #selector(DocumentWindowController.newLayer), "n", [.command, .shift]),
+            item("Add Layer from File…", #selector(DocumentWindowController.addLayerFromFile)),
+            item("Duplicate Layer", #selector(DocumentWindowController.duplicateLayer), "j"),
+            item("Rename Layer", #selector(DocumentWindowController.renameLayer)),
+            item("Delete Layer", #selector(DocumentWindowController.deleteLayer)),
+            .separator(),
+            item("Hide Layer", #selector(DocumentWindowController.toggleLayerVisibility)),
+            item("Lock Layer", #selector(DocumentWindowController.toggleLayerLock)),
+            .separator(),
+            item("Move Up", #selector(DocumentWindowController.moveLayerUp), "]"),
+            item("Move Down", #selector(DocumentWindowController.moveLayerDown), "["),
+            .separator(),
+            item("Merge Down", #selector(DocumentWindowController.mergeDown), "e"),
+            item("Merge Visible", #selector(DocumentWindowController.mergeVisible)),
+            item("Flatten Image", #selector(DocumentWindowController.flattenImage)),
         ])
     }
 
@@ -115,6 +137,7 @@ enum MainMenu {
             item("Zoom In", #selector(DocumentWindowController.zoomIn), "+"),
             item("Zoom Out", #selector(DocumentWindowController.zoomOut), "-"),
             .separator(),
+            item("Show Layers", #selector(DocumentWindowController.toggleLayersPanel), "l", [.command, .shift]),
             item("Show Pixel Grid", #selector(DocumentWindowController.toggleGrid), "'"),
             .separator(),
             item("Enter Full Screen", #selector(NSWindow.toggleFullScreen), "f", [.command, .control]),

@@ -3,7 +3,7 @@
 
 import AppKit
 
-let app = NSApplication.shared
+let app = PaintApplication.shared
 // The first document controller to be created becomes the shared one.
 let documentController = DocumentController()
 let appDelegate = AppDelegate()

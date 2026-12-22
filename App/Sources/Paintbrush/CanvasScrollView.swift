@@ -14,9 +14,12 @@ final class CanvasScrollView: NSScrollView {
     var onZoom: ((CGFloat) -> Void)?
 
     let sizeLabel = SelectionSizeLabel()
-    let curveHandles = CurveHandlesView()
+    let curveHandles: CurveHandlesView
+    let transformBox: TransformBoxView
 
     init(canvas: CanvasView) {
+        curveHandles = CurveHandlesView(canvas: canvas)
+        transformBox = TransformBoxView(canvas: canvas)
         super.init(frame: NSRect(x: 0, y: 0, width: 800, height: 600))
         contentView = CenteringClipView()
         documentView = canvas
@@ -30,7 +33,9 @@ final class CanvasScrollView: NSScrollView {
         NotificationCenter.default.addObserver(
             self, selector: #selector(pinchEnded), name: NSScrollView.didEndLiveMagnifyNotification,
             object: self)
+        registerForDraggedTypes([.fileURL, .png, .tiff])
         addSubview(curveHandles)
+        addSubview(transformBox)
         addSubview(sizeLabel)
         // Keeps them in place while scrolling and zooming.
         contentView.postsBoundsChangedNotifications = true
@@ -43,13 +48,15 @@ final class CanvasScrollView: NSScrollView {
 
     @objc private func visibleAreaChanged(_ notification: Notification) {
         updateSizeLabel()
-        updateCurveHandles()
+        updateGuides()
     }
 
-    func updateCurveHandles() {
+    func updateGuides() {
         guard let canvas = documentView as? CanvasView else { return }
         curveHandles.frame = contentView.frame
         curveHandles.handles = canvas.tools.curveHandles?.map { curveHandles.convert($0, from: canvas) }
+        transformBox.frame = contentView.frame
+        transformBox.corners = canvas.tools.transformCorners?.map { transformBox.convert($0, from: canvas) }
     }
 
     func updateSizeLabel() {
@@ -65,6 +72,30 @@ final class CanvasScrollView: NSScrollView {
     }
 
     required init?(coder: NSCoder) { fatalError("Not used") }
+
+    // MARK: Dropping images
+
+    override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
+        NSImage.canInit(with: sender.draggingPasteboard) || !Self.files(on: sender.draggingPasteboard).isEmpty
+            ? .copy : []
+    }
+
+    override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
+        guard let canvas = documentView as? CanvasView,
+            let controller = window?.windowController as? DocumentWindowController
+        else { return false }
+        let point = canvas.convert(sender.draggingLocation, from: nil)
+        let files = Self.files(on: sender.draggingPasteboard)
+        if !files.isEmpty { return controller.addFiles(files, centeredAt: point) }
+        guard let pixels = CanvasView.pixels(on: sender.draggingPasteboard) else { return false }
+        controller.layers.add(pixels, centeredAt: point, as: "Add Layer")
+        return true
+    }
+
+    static func files(on pasteboard: NSPasteboard) -> [URL] {
+        let urls = pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true])
+        return urls as? [URL] ?? []
+    }
 
     @objc private func pinchEnded(_ notification: Notification) { zoomChanged() }
 

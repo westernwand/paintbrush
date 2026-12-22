@@ -31,12 +31,12 @@ public enum Compositor {
     ) {
         let isBig = area.width * area.height >= 1 << 18
         let strips = strips ?? (isBig ? ProcessInfo.processInfo.activeProcessorCount : 1)
-        image.drawConcurrently(area, strips: strips) { draw(document, in: $0, area: $1) }
+        image.drawConcurrently(area, strips: strips) { draw(document.layers, in: $0, area: $1) }
     }
 
-    fileprivate static func draw(_ document: PaintDocument, in context: CGContext, area: PixelRect) {
+    static func draw(_ layers: [Layer], in context: CGContext, area: PixelRect) {
         context.clip(to: CGRect(area))
-        for layer in document.layers where layer.isVisible && layer.opacity > 0 {
+        for layer in layers where layer.isVisible && layer.opacity > 0 {
             guard !layer.canvasBounds.intersection(area).isEmpty else { continue }
             context.saveGState()
             context.setAlpha(layer.opacity)
@@ -67,7 +67,7 @@ extension PaintDocument {
                 activeLayer.transform.draw(activeLayer.bitmap.makeImage(), in: context)
             case .allLayers:
                 Compositor.draw(
-                    self, in: context, area: PixelRect(x: point.x, y: point.y, width: 1, height: 1))
+                    layers, in: context, area: PixelRect(x: point.x, y: point.y, width: 1, height: 1))
             }
         }
         return result[0, 0]

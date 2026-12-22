@@ -8,39 +8,52 @@ import SwiftUI
 final class DocumentWindowController: NSWindowController, NSToolbarDelegate, NSMenuItemValidation {
     let canvas: CanvasView
     let scrollView: CanvasScrollView
+    let layers: LayersModel
+    private let layersPanel: NSView
+    /// Once the user has shown or hidden the panel, it no longer opens by itself.
+    private var hasChosenPanel = false
 
     init(document: ImageDocument, settings: ToolSettings = .shared) {
         canvas = CanvasView(document: document, settings: settings)
         scrollView = CanvasScrollView(canvas: canvas)
+        layers = LayersModel(document: document, tools: canvas.tools)
+        let layersPanel = NSHostingView(rootView: LayersPanel(model: layers))
+        layersPanel.sizingOptions = []
+        self.layersPanel = layersPanel
+        // The panel stays hidden until there is more than one layer.
+        let showsLayers = document.contents.layers.count > 1
+        layersPanel.isHidden = !showsLayers
 
         // Fit the image, but stay well inside the screen.
         let screen = NSScreen.main?.visibleFrame.size ?? NSSize(width: 1280, height: 800)
         let image = canvas.frame.size
         let size = NSSize(
-            width: min(max(image.width + 40 + ToolPalette.width, 640), screen.width * 0.85),
+            width: min(
+                max(image.width + 40 + ToolPalette.width, 640) + (showsLayers ? LayersPanel.width : 0),
+                screen.width * 0.85),
             height: min(max(image.height + 40, 500), screen.height * 0.8))
         let window = NSWindow(
             contentRect: NSRect(origin: .zero, size: size),
             styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: true)
-        let palette = NSHostingView(rootView: ToolPalette(settings: settings))
+        let palette = NSHostingView(rootView: ToolPalette(settings: settings, tools: canvas.tools))
         palette.sizingOptions = []
-        let content = NSView()
-        for view in [palette, scrollView] {
-            view.translatesAutoresizingMaskIntoConstraints = false
-            content.addSubview(view)
-        }
+        // A stack view closes the gap when the layers panel is hidden.
+        let content = NSStackView(views: [palette, scrollView, layersPanel])
+        content.spacing = 0
+        content.distribution = .fill
+        scrollView.setContentHuggingPriority(.init(1), for: .horizontal)
         NSLayoutConstraint.activate([
-            palette.leadingAnchor.constraint(equalTo: content.leadingAnchor),
+            layersPanel.topAnchor.constraint(equalTo: content.topAnchor),
+            layersPanel.bottomAnchor.constraint(equalTo: content.bottomAnchor),
+            layersPanel.widthAnchor.constraint(equalToConstant: LayersPanel.width),
             palette.topAnchor.constraint(equalTo: content.topAnchor),
             palette.bottomAnchor.constraint(equalTo: content.bottomAnchor),
             palette.widthAnchor.constraint(equalToConstant: ToolPalette.width),
-            scrollView.leadingAnchor.constraint(equalTo: palette.trailingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: content.trailingAnchor),
             scrollView.topAnchor.constraint(equalTo: content.topAnchor),
             scrollView.bottomAnchor.constraint(equalTo: content.bottomAnchor),
         ])
         window.contentView = content
-        window.contentMinSize = NSSize(width: 440, height: 300)
+        window.contentMinSize = NSSize(width: 560, height: 300)
         window.tabbingMode = .automatic
         super.init(window: window)
 
@@ -58,6 +71,27 @@ final class DocumentWindowController: NSWindowController, NSToolbarDelegate, NSM
         }
         scrollView.onZoom = { [weak self] in self?.showZoom($0) }
         showZoom(scrollView.magnification)
+        layers.isShown = showsLayers
+        layers.onActivate = { [weak self] in self?.focusCanvas() }
+        layers.onLayerCountChange = { [weak self] in
+            guard let self, $0 > 1, !hasChosenPanel else { return }
+            showsLayersPanel = true
+        }
+    }
+
+    private func focusCanvas() { window?.makeFirstResponder(canvas) }
+
+    var showsLayersPanel: Bool {
+        get { !layersPanel.isHidden }
+        set {
+            layersPanel.isHidden = !newValue
+            layers.isShown = newValue
+        }
+    }
+
+    @objc func toggleLayersPanel(_ sender: Any?) {
+        hasChosenPanel = true
+        showsLayersPanel.toggle()
     }
 
     required init?(coder: NSCoder) { fatalError("Not used") }
@@ -81,21 +115,35 @@ final class DocumentWindowController: NSWindowController, NSToolbarDelegate, NSM
         case #selector(toggleGrid):
             item.state = canvas.showsGrid ? .on : .off
             return true
-        default: return true
+        case #selector(toggleLayersPanel):
+            item.title = showsLayersPanel ? "Hide Layers" : "Show Layers"
+            return true
+        default: return validateLayerItem(item)
         }
     }
 
     // MARK: Toolbar
 
     private static let zoomItem = NSToolbarItem.Identifier("Zoom")
+    private static let layersItem = NSToolbarItem.Identifier("Layers")
 
-    func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { [Self.zoomItem] }
-    func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { [Self.zoomItem] }
+    func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { [Self.zoomItem, Self.layersItem] }
+    func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { [Self.zoomItem, Self.layersItem] }
 
     func toolbar(
         _ toolbar: NSToolbar, itemForItemIdentifier identifier: NSToolbarItem.Identifier,
         willBeInsertedIntoToolbar flag: Bool
     ) -> NSToolbarItem? {
+        if identifier == Self.layersItem {
+            let item = NSToolbarItem(itemIdentifier: identifier)
+            item.image = NSImage(systemSymbolName: "square.3.layers.3d", accessibilityDescription: "Layers")
+            item.label = "Layers"
+            item.toolTip = "Show or hide the layers"
+            item.isBordered = true
+            item.target = self
+            item.action = #selector(toggleLayersPanel)
+            return item
+        }
         guard identifier == Self.zoomItem else { return nil }
         let names = ["Zoom Out", "Zoom to Fit", "Zoom In"]
         let symbols = ["minus.magnifyingglass", "arrow.up.left.and.down.right.magnifyingglass", "plus.magnifyingglass"]

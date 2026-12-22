@@ -15,6 +15,8 @@ final class ImageDocument: NSDocument {
 
     /// Called with the canvas area to redraw after every change.
     var onChange: ((PixelRect) -> Void)?
+    /// Called when layers may have changed, but not during a drag.
+    var onLayersChange: (() -> Void)?
     /// Called before a menu command changes the document, so that tools can finish.
     var willPerformCommand: (() -> Void)?
     var willUndoOrRedo: (() -> Void)?
@@ -35,10 +37,19 @@ final class ImageDocument: NSDocument {
 
     /// Starts over with other contents and no undo history.
     func replaceContents(_ contents: PaintDocument) {
+        let contents = contents.coveringCanvas()
         editor = DocumentEditor(contents)
         flattened = Compositor.flatten(contents)
         undoManager?.removeAllActions()
         onChange?(contents.bounds)
+        onLayersChange?()
+    }
+
+    /// Makes a layer the one that tools draw into. This can't be undone, as it isn't a
+    /// change to the image.
+    func activate(_ id: Layer.ID) {
+        editor.activate(id)
+        onLayersChange?()
     }
 
     // MARK: Editing
@@ -69,6 +80,15 @@ final class ImageDocument: NSDocument {
         if let area { redraw(area) }
     }
 
+    /// Changes a layer within the open step, and updates the canvas.
+    func updateLayer(_ id: Layer.ID, _ change: (inout Layer) -> Void) {
+        var area: PixelRect?
+        editor.modify { area = $0.update(id, change) }
+        if let area { redraw(area) }
+    }
+
+    var isInStep: Bool { editor.isInStep }
+
     func endStep() {
         finishStep()
     }
@@ -94,6 +114,7 @@ final class ImageDocument: NSDocument {
             undoManager.setActionName(stepName)
             undoManager.endUndoGrouping()
         }
+        onLayersChange?()
         return area
     }
 
@@ -104,6 +125,7 @@ final class ImageDocument: NSDocument {
         undoManager?.setActionName(name)
         redraw(area)
         didUndoOrRedo?()
+        onLayersChange?()
     }
 
     private func redoStep() {
@@ -113,6 +135,7 @@ final class ImageDocument: NSDocument {
         undoManager?.setActionName(name)
         redraw(area)
         didUndoOrRedo?()
+        onLayersChange?()
     }
 
     private func redraw(_ area: PixelRect) {
@@ -125,6 +148,26 @@ final class ImageDocument: NSDocument {
     }
 
     // MARK: Files
+
+    // A curve or transform may still be open for adjustments. Keep it before anything that
+    // the user expects to include it. Autosaving leaves it alone.
+
+    override func save(_ sender: Any?) {
+        willPerformCommand?()
+        super.save(sender)
+    }
+
+    override func duplicate(_ sender: Any?) {
+        willPerformCommand?()
+        super.duplicate(sender)
+    }
+
+    override func canClose(
+        withDelegate delegate: Any, shouldClose: Selector?, contextInfo: UnsafeMutableRawPointer?
+    ) {
+        willPerformCommand?()
+        super.canClose(withDelegate: delegate, shouldClose: shouldClose, contextInfo: contextInfo)
+    }
 
     override func fileWrapper(ofType typeName: String) throws -> FileWrapper {
         // Leave out text or a curve that is still being placed.
@@ -165,6 +208,7 @@ final class ImageDocument: NSDocument {
 
     @objc func exportImage(_ sender: Any?) {
         guard let window = windowControllers.first?.window else { return }
+        willPerformCommand?()
         let panel = NSSavePanel()
         panel.title = "Export"
         panel.prompt = "Export"
@@ -188,6 +232,18 @@ final class ImageDocument: NSDocument {
             throw FileError.cannotEncode
         }
         try format.data(for: editor.settledDocument).write(to: url, options: .atomic)
+    }
+}
+
+extension PaintDocument {
+    /// Gives every layer pixels for the whole canvas, so that tools can draw anywhere.
+    fileprivate func coveringCanvas() -> PaintDocument {
+        var result = self
+        for layer in layers {
+            let covering = layer.covering(size)
+            if covering != layer { result.update(layer.id) { $0 = covering } }
+        }
+        return result
     }
 }
 

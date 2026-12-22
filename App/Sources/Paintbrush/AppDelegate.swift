@@ -3,6 +3,17 @@
 
 import AppKit
 
+final class PaintApplication: NSApplication {
+    /// Keeps curves and transforms that are still open. This has to happen before AppKit
+    /// looks for unsaved documents, which is too early for the delegate.
+    override func terminate(_ sender: Any?) {
+        for document in NSDocumentController.shared.documents {
+            (document as? ImageDocument)?.willPerformCommand?()
+        }
+        super.terminate(sender)
+    }
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Report every mouse position, so that fast strokes stay smooth.

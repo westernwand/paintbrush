@@ -9,6 +9,7 @@ struct ToolPalette: View {
     static let width: CGFloat = 116
 
     @Bindable var settings: ToolSettings
+    let tools: ToolController
 
     var body: some View {
         ScrollView {
@@ -17,13 +18,46 @@ struct ToolPalette: View {
                     ForEach(Tool.allCases) { toolButton($0) }
                 }
                 colors
-                options
+                if tools.status.isTransforming { transformOptions } else { options }
             }
             .padding(10)
         }
         .scrollIndicators(.never)
         .frame(width: Self.width)
         .controlSize(.small)
+        .onChange(of: settings.width) { tools.refreshPending() }
+        .onChange(of: settings.curveBends) { tools.refreshPending() }
+        .onChange(of: settings.resampling) { tools.refreshPending() }
+    }
+
+    private var transformOptions: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Transform").font(.headline)
+            Picker("Resampling", selection: $settings.resampling) {
+                Text("Smooth").tag(Resampling.smooth)
+                Text("Hard Pixels").tag(Resampling.nearest)
+            }
+            .pickerStyle(.radioGroup)
+            .labelsHidden()
+            HStack(spacing: 4) {
+                icon("Flip Horizontal", "arrow.left.and.right") { tools.flipTransform(horizontally: true) }
+                icon("Flip Vertical", "arrow.up.and.down") { tools.flipTransform(horizontally: false) }
+                icon("Turn 90° Clockwise", "rotate.right") { tools.turnTransform() }
+            }
+            Button("Apply") { _ = tools.confirmPending() }
+                .buttonStyle(.borderedProminent)
+                .help("Keep the result (Return)")
+            Button("Cancel") { tools.cancelPending() }
+                .help("Put everything back (Escape)")
+            Text("Drag inside to move, outside to turn. Hold Shift to keep proportions, or turn in steps.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func icon(_ title: String, _ symbol: String, action: @escaping () -> Void) -> some View {
+        Button(title, systemImage: symbol, action: action).labelStyle(.iconOnly).help(title)
     }
 
     private func toolButton(_ tool: Tool) -> some View {
@@ -86,7 +120,7 @@ struct ToolPalette: View {
             }
             .pickerStyle(.radioGroup)
             .labelsHidden()
-            .help("Drag to draw a line, then drag once for each bend")
+            .help("Drag to draw a line, then drag once for each bend. Drag any point to adjust it, and press Return to finish.")
         case .fill:
             VStack(alignment: .leading, spacing: 2) {
                 Text("Tolerance: \(settings.tolerance)")

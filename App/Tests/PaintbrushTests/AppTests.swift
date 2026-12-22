@@ -77,7 +77,10 @@ struct AppTests {
         _ = canvas.tools.mouseDown(at: CGPoint(x: 15, y: 5))
         canvas.tools.mouseUp()
         #expect(document.flattened[15, 5] == red)
-        #expect(document.contents.activeLayer.bitmap[5, 5] == red)
+        #expect(document.flattened[9, 5] == .clear, "the layer looks as it did")
+        let layer = document.contents.activeLayer
+        let pixel = layer.pixel(at: CGPoint(x: 15.5, y: 5.5))
+        #expect(pixel.map { layer.bitmap[$0.x, $0.y] } == red)
     }
 
     @Test func changingNothingAddsNoUndoStep() {

@@ -32,6 +32,8 @@ final class ToolSettings {
     var curveBends = 2
     /// How different a colour can be and still be filled, from 0 to 255.
     var tolerance = 0
+    /// How Free Transform picks colours when it scales or rotates.
+    var resampling = Resampling.smooth
     /// Where the eyedropper looks.
     var colorSource = ColorSource.allLayers
     /// Leaves out the background colour when moving or pasting a selection.

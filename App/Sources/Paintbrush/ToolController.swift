@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import AppKit
+import Observation
 import PaintCore
 
 /// Turns mouse input on one canvas into changes to its document.
@@ -20,12 +21,28 @@ final class ToolController {
     private struct Curve {
         var start: PixelPoint
         var end: PixelPoint
-        var control1: PixelPoint
-        var control2: PixelPoint
+        var bends: [PixelPoint] = []
         var paint: Paint
-        var clicks = 1
 
-        var shape: Shape { .curve(from: start, to: end, control1: control1, control2: control2) }
+        /// A single bend pulls on both ends, unless another one is still to come.
+        func shape(isSingle: Bool) -> Shape {
+            .curve(
+                from: start, to: end, control1: bends.first ?? start,
+                control2: bends.count == 1 && !isSingle ? end : bends.last ?? end)
+        }
+    }
+
+    private enum CurvePoint {
+        case start, end, bend(Int)
+    }
+
+    /// Pixels that Free Transform has lifted off the layer.
+    private struct Transforming {
+        var pixels: Bitmap
+        /// Where they are on the canvas.
+        var transform: LayerTransform
+        /// To bring back if the transform is cancelled.
+        var selection: Selection?
     }
 
     /// What the mouse is doing while its button is down.
@@ -33,7 +50,8 @@ final class ToolController {
         case stroke
         case spray(Paint, PixelPoint)
         case shape(start: PixelPoint, stroke: Paint?, fill: Paint?)
-        case curve
+        case curve(CurvePoint)
+        case transform(TransformGrip, start: LayerTransform, from: CGPoint)
         case pickColor(forBackground: Bool)
         case select(from: PixelPoint)
         /// The offset is from the selection's corner to the mouse.
@@ -44,6 +62,7 @@ final class ToolController {
     private enum Pending {
         case curve(Curve)
         case text(Bitmap)
+        case transform(Transforming)
     }
 
     struct Selection {
@@ -69,7 +88,11 @@ final class ToolController {
     /// Kept outside `drag`, so that it can change without its pixels being copied.
     private var stroke: BrushStroke?
     private var pending: Pending? {
-        didSet { onCurveChange?() }
+        didSet {
+            let isTransforming = if case .transform = pending { true } else { false }
+            if status.isTransforming != isTransforming { status.isTransforming = isTransforming }
+            onPendingChange?()
+        }
     }
     private var preview: Preview?
 
@@ -78,7 +101,10 @@ final class ToolController {
     }
 
     var onSelectionChange: (() -> Void)?
-    var onCurveChange: (() -> Void)?
+    var onPendingChange: (() -> Void)?
+    /// The canvas's zoom level, so that points are as easy to grab at every size.
+    var zoomLevel: (() -> CGFloat)?
+    let status = ToolStatus()
     /// Asks for text to place. The answer is nil if the user cancels.
     var requestText: ((@escaping (NSAttributedString?) -> Void) -> Void)?
     /// Zooms in or out around a canvas position.
@@ -106,6 +132,13 @@ final class ToolController {
         let isSwapped = modifiers.contains(.option)
         let primary = isSwapped ? settings.background : settings.foreground
         let secondary = isSwapped ? settings.foreground : settings.background
+
+        if case .transform(let state) = pending {
+            let grip = TransformGrip(
+                at: point, on: state.transform, size: state.pixels.size, zoom: zoomLevel?() ?? 1)
+            drag = .transform(grip, start: state.transform, from: point)
+            return true
+        }
 
         switch settings.tool {
         case .zoom:
@@ -144,15 +177,24 @@ final class ToolController {
             }
         case .curve:
             if case .curve(var curve) = pending {
-                curve.clicks += 1
-                pending = .curve(curve)
-            } else {
-                document.beginStep(settings.tool.name)
-                preview = Preview(base: layer.bitmap)
-                pending = .curve(Curve(
-                    start: pixel, end: pixel, control1: pixel, control2: pixel, paint: .color(primary)))
+                if let grabbed = curvePoint(near: point) {
+                    drag = .curve(grabbed)
+                    return true
+                }
+                if curve.bends.count < settings.curveBends {
+                    curve.bends.append(pixel)
+                    pending = .curve(curve)
+                    drag = .curve(.bend(curve.bends.count - 1))
+                    mouseDragged(to: point, modifiers: modifiers)
+                    return true
+                }
+                // The curve is complete, so this starts another one.
+                finishPending()
             }
-            drag = .curve
+            document.beginStep(settings.tool.name)
+            preview = Preview(base: document.contents.activeLayer.bitmap)
+            pending = .curve(Curve(start: pixel, end: pixel, paint: .color(primary)))
+            drag = .curve(.end)
             mouseDragged(to: point, modifiers: modifiers)
         case .text:
             if case .text = pending {
@@ -183,8 +225,13 @@ final class ToolController {
             pickColor(at: point, forBackground: forBackground)
             return
         }
-        guard var pixel = document.contents.activeLayer.pixel(at: point) else { return }
         let isSnapping = modifiers.contains(.shift)
+        if case .transform(let grip, let start, let origin) = drag {
+            guard case .transform(let state) = pending else { return }
+            show(grip.dragged(start, size: state.pixels.size, from: origin, to: point, isSnapping: isSnapping))
+            return
+        }
+        guard var pixel = document.contents.activeLayer.pixel(at: point) else { return }
 
         switch drag {
         case .stroke:
@@ -203,20 +250,15 @@ final class ToolController {
             default: .line(from: start, to: pixel)
             }
             show { $0.draw(shape, stroke: stroke, fill: fill, width: self.settings.width) }
-        case .curve:
+        case .curve(let moved):
             guard case .curve(var curve) = pending else { return }
-            switch curve.clicks {
-            case 1:
-                curve.end = isSnapping ? pixel.snappedToLine(from: curve.start) : pixel
-                curve.control2 = curve.end
-            case _ where settings.curveBends == 1:
-                curve.control1 = pixel
-                curve.control2 = pixel
-            case 2: curve.control1 = pixel
-            default: curve.control2 = pixel
+            switch moved {
+            case .start: curve.start = isSnapping ? pixel.snappedToLine(from: curve.end) : pixel
+            case .end: curve.end = isSnapping ? pixel.snappedToLine(from: curve.start) : pixel
+            case .bend(let i): curve.bends[i] = pixel
             }
             pending = .curve(curve)
-            show { $0.draw(curve.shape, stroke: curve.paint, width: self.settings.width) }
+            refreshPending()
         case .select(let start):
             let area = PixelRect(from: start, to: pixel)
                 .intersection(document.contents.activeLayer.bitmap.bounds)
@@ -224,7 +266,7 @@ final class ToolController {
             selection = area.isEmpty || start == pixel ? nil : Selection(area: area)
         case .move(let dx, let dy):
             moveSelection(to: PixelPoint(x: pixel.x - dx, y: pixel.y - dy))
-        case .pickColor:
+        case .pickColor, .transform:
             break
         }
     }
@@ -245,12 +287,9 @@ final class ToolController {
             document.endStep()
         case .curve:
             guard case .curve(let curve) = pending else { return }
-            if curve.clicks == 1 && curve.start == curve.end {
-                cancelPending()
-            } else if curve.clicks > settings.curveBends {
-                finishPending()
-            }
-        case .pickColor, .select, nil:
+            // A click without a drag.
+            if curve.bends.isEmpty && curve.start == curve.end { cancelPending() }
+        case .pickColor, .select, .transform, nil:
             break
         }
     }
@@ -324,34 +363,173 @@ final class ToolController {
     /// The points of the unfinished curve, on the canvas.
     var curveHandles: CurveHandlesView.Handles? {
         guard case .curve(let curve) = pending else { return nil }
-        let isShared = curve.clicks > 1 && curve.control1 == curve.control2
-        let bends: [PixelPoint] = switch curve.clicks {
-        case 1: []
-        case 2: [curve.control1]
-        default: isShared ? [curve.control1] : [curve.control1, curve.control2]
-        }
         let layer = document.contents.activeLayer
         func center(of pixel: PixelPoint) -> CGPoint {
             let corners = layer.canvasCorners(of: PixelRect(x: pixel.x, y: pixel.y, width: 1, height: 1))
             return CGPoint(x: (corners[0].x + corners[2].x) / 2, y: (corners[0].y + corners[2].y) / 2)
         }
         return CurveHandlesView.Handles(
-            start: center(of: curve.start), end: center(of: curve.end), bends: bends.map(center),
-            hasSharedBend: isShared)
+            start: center(of: curve.start), end: center(of: curve.end), bends: curve.bends.map(center),
+            hasSharedBend: curve.bends.count == 1 && settings.curveBends == 1)
+    }
+
+    /// The point of the unfinished curve that a click would grab.
+    private func curvePoint(near point: CGPoint) -> CurvePoint? {
+        guard let handles = curveHandles else { return nil }
+        let reach = GuideView.reach / (zoomLevel?() ?? 1)
+        var points = handles.bends.enumerated().map { (CurvePoint.bend($0.offset), $0.element) }
+        points += [(.end, handles.end), (.start, handles.start)]
+        return points
+            .map { ($0.0, hypot($0.1.x - point.x, $0.1.y - point.y)) }
+            .filter { $0.1 <= reach }
+            .min { $0.1 < $1.1 }?.0
+    }
+
+    /// Redraws an unfinished curve or transform after its options have changed.
+    func refreshPending() {
+        switch pending {
+        case .curve(let curve):
+            show {
+                $0.draw(
+                    curve.shape(isSingle: self.settings.curveBends == 1), stroke: curve.paint,
+                    width: self.settings.width)
+            }
+            onPendingChange?()
+        case .transform(let state):
+            show(state.transform)
+        case .text, nil:
+            break
+        }
+    }
+
+    // MARK: Free Transform
+
+    /// The corners of what is being transformed, on the canvas.
+    var transformCorners: [CGPoint]? {
+        guard case .transform(let state) = pending else { return nil }
+        return state.transform.corners(of: state.pixels.size)
+    }
+
+    /// Starts transforming the selection, or everything on the active layer. Returns false
+    /// if there is nothing to transform, or the layer can't be changed.
+    @discardableResult
+    func beginTransform() -> Bool {
+        if case .transform = pending { return true }
+        if pending != nil { finishPending() }
+        let layer = document.contents.activeLayer
+        guard layer.isVisible, !layer.isLocked else { return false }
+
+        let bitmap = layer.bitmap
+        let pixels: Bitmap
+        var base: Bitmap
+        let area: PixelRect
+        if let selection {
+            guard let selected = selection.floating.map({ withoutBackground($0.pixels) })
+                ?? bitmap.cropped(to: selection.area).map(withoutBackground) else { return false }
+            pixels = selected
+            area = selection.area
+            if let floating = selection.floating {
+                base = floating.base
+            } else {
+                base = bitmap
+                base.fill(area, with: .clear)
+            }
+        } else {
+            guard let visible = bitmap.visibleBounds, let all = bitmap.cropped(to: visible) else { return false }
+            pixels = all
+            area = visible
+            base = Bitmap(size: bitmap.size)
+        }
+        guard pixels.visibleBounds != nil else { return false }
+
+        document.beginStep("Free Transform")
+        preview = Preview(base: base, area: area)
+        let origin = layer.origin
+        let start = LayerTransform(x: Double(area.x + origin.x), y: Double(area.y + origin.y))
+        let old = selection
+        selection = nil
+        pending = .transform(Transforming(pixels: pixels, transform: start, selection: old))
+        show(start)
+        return true
+    }
+
+    func flipTransform(horizontally: Bool) {
+        guard case .transform(let state) = pending else { return }
+        var transform = state.transform
+        // Flip what is on screen, whichever way it is turned.
+        if horizontally { transform.scaleX *= -1 } else { transform.scaleY *= -1 }
+        transform.rotation = -transform.rotation
+        show(transform)
+    }
+
+    /// Turns a quarter clockwise.
+    func turnTransform() {
+        guard case .transform(let state) = pending else { return }
+        var transform = state.transform
+        transform.rotation += .pi / 2
+        show(transform)
+    }
+
+    private func show(_ transform: LayerTransform) {
+        guard case .transform(var state) = pending else { return }
+        var transform = transform
+        transform.resampling = settings.resampling
+        state.transform = transform.aligned(for: state.pixels.size)
+        pending = .transform(state)
+        let origin = document.contents.activeLayer.origin
+        show { $0.stamp(state.pixels, with: state.transform.moved(x: -Double(origin.x), y: -Double(origin.y))) }
+    }
+
+    /// Keeps the result, making the layer larger if part of it is outside.
+    private func apply(_ state: Transforming) {
+        let layer = document.contents.activeLayer
+        let current = layer.canvasBounds
+        let result = state.transform.box(of: state.pixels.size)
+        var area = document.contents.bounds.union(result)
+        if let preview, let rest = preview.base.visibleBounds {
+            area = area.union(PixelRect(
+                x: rest.x + current.x, y: rest.y + current.y, width: rest.width, height: rest.height))
+        }
+        if let preview, current.union(result) != current,
+            PixelSize(width: area.width, height: area.height).isSupported {
+            var pixels = Bitmap(width: area.width, height: area.height)
+            pixels.stamp(preview.base, at: PixelPoint(x: current.x - area.x, y: current.y - area.y))
+            pixels.stamp(state.pixels, with: state.transform.moved(x: -Double(area.x), y: -Double(area.y)))
+            document.updateLayer(layer.id) {
+                $0.content = .raster(pixels)
+                $0.transform = LayerTransform(x: Double(area.x), y: Double(area.y))
+            }
+        }
+        preview = nil
+        document.endStep()
     }
 
     // MARK: Between clicks
 
     var hasPendingWork: Bool { pending != nil }
 
+    /// Keeps an unfinished curve or transform as it is. Returns false if there is none.
+    func confirmPending() -> Bool {
+        switch pending {
+        case .curve, .transform:
+            finishPending()
+            return true
+        case .text, nil:
+            return false
+        }
+    }
+
     /// Finishes whatever is still going on, before another tool or command takes over.
-    /// A curve is kept as it is. Text that hasn't been placed is dropped.
+    /// A curve or transform is kept as it is. Text that hasn't been placed is dropped.
     func finishPending() {
         switch pending {
         case .curve:
             pending = nil
             preview = nil
             document.endStep()
+        case .transform(let state):
+            pending = nil
+            apply(state)
         case .text:
             cancelPending()
         case nil:
@@ -360,13 +538,14 @@ final class ToolController {
         selection?.floating = nil
     }
 
-    /// Abandons a curve or text that isn't finished. Returns false if there was none.
+    /// Abandons a curve, transform or text that isn't finished. Returns false if there was none.
     @discardableResult
     func cancelPending() -> Bool {
-        guard pending != nil else { return false }
-        pending = nil
+        guard let pending else { return false }
+        self.pending = nil
         preview = nil
         document.cancelStep()
+        if case .transform(let state) = pending { selection = state.selection }
         return true
     }
 
@@ -378,7 +557,26 @@ final class ToolController {
 
     func selectAll() {
         settings.tool = .selection
-        selection = Selection(area: document.contents.activeLayer.bitmap.bounds)
+        finishPending()
+        let layer = document.contents.activeLayer, canvas = document.contents.size
+        let area = PixelRect(
+            x: -layer.origin.x, y: -layer.origin.y, width: canvas.width, height: canvas.height)
+            .intersection(layer.bitmap.bounds)
+        selection = area.isEmpty ? nil : Selection(area: area)
+    }
+
+    /// Makes a layer active, and keeps the selection in the same place on the canvas.
+    func activate(_ id: Layer.ID) {
+        guard id != document.contents.activeLayerID else { return }
+        finishPending()
+        let old = document.contents.activeLayer.origin
+        document.activate(id)
+        guard var area = selection?.area else { return }
+        let layer = document.contents.activeLayer
+        area.x += old.x - layer.origin.x
+        area.y += old.y - layer.origin.y
+        area = area.intersection(layer.bitmap.bounds)
+        selection = area.isEmpty ? nil : Selection(area: area)
     }
 
     /// Lifts the selected pixels, leaving a transparent hole, or a copy of them.
@@ -438,10 +636,14 @@ final class ToolController {
     /// Adds pixels to the active layer as a selection that can be moved.
     @discardableResult
     func paste(_ pixels: Bitmap, at point: CGPoint) -> Bool {
-        let layer = document.contents.activeLayer
-        guard layer.isVisible, !layer.isLocked, let corner = layer.pixel(at: point) else { return false }
+        guard document.contents.activeLayer.isVisible, !document.contents.activeLayer.isLocked else {
+            return false
+        }
         settings.tool = .selection
         finishPending()
+        // Finishing may have changed the layer, so look at it only now.
+        let layer = document.contents.activeLayer
+        guard let corner = layer.pixel(at: point) else { return false }
         selection = Selection(
             area: PixelRect(x: corner.x, y: corner.y, width: pixels.width, height: pixels.height),
             floating: Floating(pixels: pixels, shown: withoutBackground(pixels), base: layer.bitmap))
@@ -452,6 +654,18 @@ final class ToolController {
         document.endStep()
         return true
     }
+}
+
+/// What the palette needs to know about a canvas's tools.
+@Observable
+final class ToolStatus {
+    fileprivate(set) var isTransforming = false
+}
+
+extension Layer {
+    /// The canvas position of the layer's top-left pixel. The app's layers never have any
+    /// other transform, because `ImageDocument` turns it into pixels.
+    var origin: PixelPoint { PixelPoint(x: canvasBounds.x, y: canvasBounds.y) }
 }
 
 extension NSAttributedString {
