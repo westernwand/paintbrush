@@ -26,9 +26,10 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Tooling: the installed Command Line Tools (Swift 6.4, macOS 27.2 SDK) already build SwiftUI/AppKit and run Swift Testing. Optional: `brew install gh` + `gh auth login` to manage releases from the terminal. Xcode 27.3 is installed too (done), but stays optional: it's for the visual debugger, Instruments and SwiftUI previews, and the Command Line Tools remain the active toolchain.
 
 ## Milestone 1: PaintCore engine (Swift 6, tested)
-- Document model: an ordered stack of layers. Each layer has its own RGBA bitmap (premultiplied, sRGB), position, scale/rotation, opacity, blend mode, visibility and lock.
+- Document model: an ordered stack of layers. Each layer has its own RGBA bitmap (premultiplied, sRGB), position, scale/rotation, opacity, blend mode, visibility and lock (done).
 - In v1 every layer is a raster (pixel) layer. The layer type is designed so other kinds, such as editable text after v1, can be added without changing undo or the `.ora` format.
-- Compositor: flattens the visible layers over a transparent base for display and export. Redraws only the changed area.
+- Compositor: flattens the visible layers over a transparent base for display and export. Redraws only the changed area (done).
+  - Blend modes: normal, multiply, screen, overlay, darken, lighten, color dodge, color burn, hard light, soft light and difference, all available in OpenRaster. They follow the W3C formulas, which differ from Core Graphics for soft light, dodge and burn.
 - Everything is transparency-aware: tools draw into the active layer, and the eraser erases to real alpha (and can lock alpha).
 - Undo: per-operation records (the changed pixel region of a layer, or a layer-stack change).
 - File I/O: native layered format OpenRaster (`.ora`), plus flattened PNG, JPEG, TIFF, BMP, GIF and HEIC via ImageIO, keeping alpha where the format supports it.
