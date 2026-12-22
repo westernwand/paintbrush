@@ -21,6 +21,17 @@ final class DocumentController: NSDocumentController {
         }
     }
 
+    /// Makes a copied image into a new project.
+    func newFromClipboard() {
+        guard let image = CanvasView.pixels(on: .general) else { return NSSound.beep() }
+        do {
+            // It isn't saved anywhere yet, so closing it should ask.
+            try open(PaintDocument(image: image)).updateChangeCount(.changeDone)
+        } catch {
+            presentError(error)
+        }
+    }
+
     /// Shows a new, untitled document.
     @discardableResult
     func open(_ contents: PaintDocument) throws -> ImageDocument {

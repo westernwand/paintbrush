@@ -146,6 +146,18 @@ struct AppTests {
         #expect(NewImageDialog.Choices.load(from: defaults).width == 800)
     }
 
+    @Test func newImagePresets() {
+        let copied = PixelSize(width: 123, height: 45)
+        let model = NewImageDialog.Model(choices: .init(), color: .white, clipboardSize: copied)
+        #expect(model.preset == PixelSize(width: 800, height: 600))
+        model.choices.width = 801
+        #expect(model.preset == nil, "custom")
+        model.preset = copied
+        #expect(model.choices.size == copied && model.preset == copied)
+        model.preset = nil
+        #expect(model.choices.size == copied, "choosing Custom keeps the size")
+    }
+
     @Test func colorsSurviveTheColorPicker() {
         for pixel in [red, .white, .clear, Pixel(red: 10, green: 200, blue: 30, alpha: 100)] {
             #expect(Pixel(pixel.color) == pixel)

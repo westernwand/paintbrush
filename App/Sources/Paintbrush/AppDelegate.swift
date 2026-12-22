@@ -14,12 +14,25 @@ final class PaintApplication: NSApplication {
     }
 }
 
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Report every mouse position, so that fast strokes stay smooth.
         NSEvent.isMouseCoalescingEnabled = false
         NSColorPanel.shared.showsAlpha = true
     }
+
+    // Menu commands of our own reach the delegate, but not the document controller.
+    @objc func newFromClipboard(_ sender: Any?) {
+        (NSDocumentController.shared as? DocumentController)?.newFromClipboard()
+    }
+
+    func validateMenuItem(_ item: NSMenuItem) -> Bool {
+        item.action != #selector(newFromClipboard) || NSImage.canInit(with: .general)
+    }
+
+    static let website = URL(string: "https://github.com/westernwand/paintbrush")!
+
+    @objc func openWebsite(_ sender: Any?) { NSWorkspace.shared.open(Self.website) }
 
     /// Called at launch if no documents were reopened, and when the Dock icon is clicked
     /// while no windows are open.

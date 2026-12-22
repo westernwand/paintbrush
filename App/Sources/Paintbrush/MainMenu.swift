@@ -36,6 +36,7 @@ enum MainMenu {
     private static func file() -> NSMenu {
         menu("File", [
             item("New…", #selector(NSDocumentController.newDocument), "n"),
+            item("New from Clipboard", #selector(AppDelegate.newFromClipboard), "n", [.command, .option]),
             item("Open…", #selector(NSDocumentController.openDocument(_:)), "o"),
             // AppKit fills this in because of its Clear Menu command.
             submenu(menu("Open Recent", [
@@ -100,6 +101,8 @@ enum MainMenu {
             fontItem("Bold", #selector(NSFontManager.addFontTrait), "b", tag: Int(NSFontTraitMask.boldFontMask.rawValue)),
             fontItem("Italic", #selector(NSFontManager.addFontTrait), "i", tag: Int(NSFontTraitMask.italicFontMask.rawValue)),
             item("Underline", #selector(NSText.underline), "u"),
+            fontItem("Bigger", #selector(NSFontManager.modifyFont), "", tag: Int(NSFontAction.sizeUpFontAction.rawValue)),
+            fontItem("Smaller", #selector(NSFontManager.modifyFont), "", tag: Int(NSFontAction.sizeDownFontAction.rawValue)),
             .separator(),
             submenu(menu("Kern", [
                 item("Use Default", #selector(NSTextView.useStandardKerning)),
@@ -121,6 +124,14 @@ enum MainMenu {
             ])),
             .separator(),
             item("Show Colors", #selector(NSApplication.orderFrontColorPanel), "c", [.command, .shift]),
+            item("Copy Style", #selector(NSText.copyFont), "c", [.command, .option]),
+            item("Paste Style", #selector(NSText.pasteFont), "v", [.command, .option]),
+            .separator(),
+            submenu(menu("Spelling", [
+                item("Show Spelling and Grammar", #selector(NSText.showGuessPanel), ":"),
+                item("Check Now", #selector(NSText.checkSpelling), ";"),
+                item("Check While Typing", #selector(NSTextView.toggleContinuousSpellChecking)),
+            ])),
         ])
     }
 
@@ -129,6 +140,20 @@ enum MainMenu {
         result.target = NSFontManager.shared
         result.tag = tag
         return result
+    }
+
+    /// The menu for right-clicking on the canvas.
+    static func canvas() -> NSMenu {
+        menu("", [
+            item("Cut", #selector(CanvasView.cut)),
+            item("Copy", #selector(CanvasView.copy(_:))),
+            item("Paste", #selector(CanvasView.paste)),
+            item("Paste as New Layer", #selector(DocumentWindowController.pasteAsNewLayer)),
+            .separator(),
+            item("Zoom In", #selector(DocumentWindowController.zoomIn)),
+            item("Zoom Out", #selector(DocumentWindowController.zoomOut)),
+            item("Actual Size", #selector(DocumentWindowController.zoomToActualSize)),
+        ])
     }
 
     private static func view() -> NSMenu {
@@ -157,7 +182,7 @@ enum MainMenu {
     }
 
     private static func help() -> NSMenu {
-        let result = menu("Help", [])
+        let result = menu("Help", [item("\(appName) on GitHub", #selector(AppDelegate.openWebsite))])
         NSApp.helpMenu = result
         return result
     }

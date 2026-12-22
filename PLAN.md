@@ -88,22 +88,26 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
   - In the app, every layer's pixels cover at least the whole canvas, so tools can draw anywhere on any layer. Layers in opened files are converted to that.
 - Undo covers every layer operation (done).
 
-## Retire legacy/ (once Milestones 3–4 match the old features)
-- Check that every legacy tool and menu command has an equivalent in the new app, or a documented reason it was dropped.
-- Tag the last commit that contains it: `git tag legacy-reference`.
-- Remove the folder in a normal commit with `git rm -r legacy`, and drop its `.gitattributes` entry.
-- Never rewrite history to purge it: the converted SVN lineage and the `archive/svn-*` tags stay, and `git checkout legacy-reference` brings the code back.
-- Update CREDITS/README to point at the tag and the original SourceForge project.
-
 ## Milestone 5: modern macOS UI
 - Tool palette with SF Symbols, foreground/background color wells with alpha, line width, and keyboard shortcuts per tool.
 - Dark Mode, toolbar, Settings window, full-screen, accessibility labels.
+- Grid spacing and color, in Settings.
 
 ## Milestone 6: image operations
 - Resize the image or canvas (affects all layers), flip/rotate the image or a layer, invert colors, crop to selection.
 - Copy/paste (copy merged or the current layer), including growing the canvas when pasting a larger image.
 - Export dialog with format, quality and a working alpha option. Warn when an export will flatten the layers.
 - Print support.
+
+## Retire legacy/ (once Milestone 6 is finished)
+- Check that every legacy tool and menu command has an equivalent in the new app, or a documented reason it was dropped (compared; the image commands, printing, export options and Settings are still to come in Milestones 5 and 6).
+  - Added after comparing: New from Clipboard, size presets, a right-click menu on the canvas, Option-Up/Down for the line width, and Bigger, Smaller, Copy/Paste Style and spelling for text.
+  - Dropped: the default file format (projects always save as `.wpaint`), the number of undos (limited by memory instead), hiding the toolbox (it's part of the window), the update check and moving to Applications (Homebrew does both), and Find (it only searched text).
+  - Donate, Forums and Contact became one link to the GitHub page. Help waits for the release.
+- Tag the last commit that contains it: `git tag legacy-reference`.
+- Remove the folder in a normal commit with `git rm -r legacy`, and drop its `.gitattributes` entry.
+- Never rewrite history to purge it: the converted SVN lineage and the `archive/svn-*` tags stay, and `git checkout legacy-reference` brings the code back.
+- Update CREDITS/README to point at the tag and the original SourceForge project.
 
 ## Milestone 7: ship on GitHub via Homebrew (free first)
 - Public GitHub repo. GitHub Actions' free macOS runners build and run `scripts/test.sh` on every push.

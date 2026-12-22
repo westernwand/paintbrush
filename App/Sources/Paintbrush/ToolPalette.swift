@@ -102,7 +102,7 @@ struct ToolPalette: View {
                     value: Binding(get: { Double(settings.width) }, set: { settings.width = Int($0.rounded()) }),
                     in: Double(ToolSettings.widths.lowerBound)...Double(ToolSettings.widths.upperBound))
                 .accessibilityLabel("Width")
-                .help("Line width ([ and ])")
+                .help("Line width ([ and ], or Option with the up and down arrows)")
             }
         }
         if settings.tool.usesFillStyle {

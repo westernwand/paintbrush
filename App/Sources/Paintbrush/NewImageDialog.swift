@@ -58,10 +58,25 @@ struct NewImageDialog: View {
     final class Model {
         var choices: Choices
         var color: Color
+        /// The size of the copied image, if there is one.
+        let clipboardSize: PixelSize?
 
-        init(choices: Choices, color: Color) {
+        init(choices: Choices, color: Color, clipboardSize: PixelSize? = nil) {
             self.choices = choices
             self.color = color
+            self.clipboardSize = clipboardSize
+        }
+
+        static let presets = [(640, 480), (800, 600), (1024, 768), (1280, 1024), (1920, 1080)]
+            .map { PixelSize(width: $0.0, height: $0.1) }
+
+        /// The preset that matches the chosen size, or nil for a custom size.
+        var preset: PixelSize? {
+            get { Self.presets.contains(choices.size) || choices.size == clipboardSize ? choices.size : nil }
+            set {
+                guard let newValue else { return }
+                (choices.width, choices.height) = (newValue.width, newValue.height)
+            }
         }
     }
 
@@ -73,6 +88,17 @@ struct NewImageDialog: View {
         let choices = model.choices
         VStack(alignment: .leading, spacing: 16) {
             Form {
+                Picker("Size:", selection: $model.preset) {
+                    if let size = model.clipboardSize, !Model.presets.contains(size) {
+                        Text("Clipboard: \(size.width) × \(size.height)").tag(PixelSize?.some(size))
+                    }
+                    ForEach(Model.presets, id: \.self) {
+                        Text("\($0.width) × \($0.height)" + ($0 == model.clipboardSize ? " (Clipboard)" : ""))
+                            .tag(PixelSize?.some($0))
+                    }
+                    Divider()
+                    Text("Custom").tag(PixelSize?.none)
+                }
                 TextField("Width:", value: $model.choices.width, format: .number.grouping(.never))
                 TextField("Height:", value: $model.choices.height, format: .number.grouping(.never))
                 Picker("Background:", selection: $model.choices.background) {
@@ -101,7 +127,9 @@ struct NewImageDialog: View {
 
     /// Shows the dialog. Returns nil if it is cancelled.
     static func run(settings: ToolSettings = .shared) -> PaintDocument? {
-        let model = Model(choices: .load(), color: Color(nsColor: settings.background.color))
+        let model = Model(
+            choices: .load(), color: Color(nsColor: settings.background.color),
+            clipboardSize: CanvasView.pixels(on: .general)?.size)
         let dialog = NewImageDialog(model: model) { create in
             NSApp.stopModal(withCode: create ? .OK : .cancel)
         }

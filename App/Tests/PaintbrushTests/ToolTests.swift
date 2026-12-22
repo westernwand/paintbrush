@@ -270,7 +270,7 @@ struct ToolTests {
     @Test func theFormatMenuWorksOnTheTextBox() throws {
         let format = try #require(MainMenu.make().items.compactMap(\.submenu).first { $0.title == "Format" })
         let items = format.items.flatMap { $0.submenu?.items ?? [$0] }.filter { !$0.isSeparatorItem }
-        #expect(items.count == 17)
+        #expect(items.count == 24)
         let textView = NSTextView()
         for item in items {
             let action = try #require(item.action)
@@ -473,6 +473,32 @@ struct ToolTests {
         setup.drag((15, 5), (19, 9))
         setup.drag((15, 5), (25, 5))
         #expect(setup.image[25, 5] == red && setup.count(red) == 25)
+    }
+
+    // MARK: Keyboard and menus
+
+    @Test func optionWithArrowsChangesTheWidth() throws {
+        let setup = Setup(.brush)
+        func press(_ key: Int) throws {
+            let character = String(UnicodeScalar(UInt16(key))!)
+            setup.canvas.keyDown(with: try #require(NSEvent.keyEvent(
+                with: .keyDown, location: .zero, modifierFlags: [.option, .function, .numericPad], timestamp: 0,
+                windowNumber: 0, context: nil, characters: character, charactersIgnoringModifiers: character,
+                isARepeat: false, keyCode: 0)))
+        }
+        try press(NSUpArrowFunctionKey)
+        try press(NSUpArrowFunctionKey)
+        #expect(setup.settings.width == 3)
+        for _ in 0..<5 { try press(NSDownArrowFunctionKey) }
+        #expect(setup.settings.width == 1)
+    }
+
+    @Test func theCanvasMenuWorksOnTheCanvasAndItsWindow() throws {
+        let controller = DocumentWindowController(document: makeDocument(), settings: makeSettings())
+        for item in MainMenu.canvas().items where !item.isSeparatorItem {
+            let action = try #require(item.action)
+            #expect(controller.canvas.responds(to: action) || controller.responds(to: action), "\(item.title)")
+        }
     }
 
     // MARK: Everything

@@ -206,10 +206,22 @@ final class CanvasView: NSView, NSMenuItemValidation {
         tools.mouseUp()
     }
 
+    override func menu(for event: NSEvent) -> NSMenu? {
+        // The commands go to whatever has the keyboard.
+        window?.makeFirstResponder(self)
+        return MainMenu.canvas()
+    }
+
     // MARK: Keyboard
 
     override func keyDown(with event: NSEvent) {
         let settings = tools.settings
+        // Option with the up or down arrow, as in the original.
+        if event.modifierFlags.contains(.option), let arrow = event.specialKey,
+            arrow == .upArrow || arrow == .downArrow {
+            settings.width += arrow == .upArrow ? 1 : -1
+            return
+        }
         let isPlain = event.modifierFlags.isDisjoint(with: [.command, .control, .option])
         guard isPlain, let key = event.charactersIgnoringModifiers?.lowercased().first else {
             return super.keyDown(with: event)
