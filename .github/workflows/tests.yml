@@ -19,24 +19,13 @@ env:
   DEVELOPER_DIR: /Library/Developer/CommandLineTools
 
 jobs:
+  # One job, because GitHub is short of Macs: each job needs its own, and is cancelled
+  # after 15 minutes without one.
   check:
-    name: ${{ matrix.name }}
+    name: Tests and release build
     # This image runs macOS 27, the oldest version the app supports.
     runs-on: xcode-27
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: Engine tests
-            run: scripts/test.sh --package-path Packages/PaintCore
-          - name: App tests
-            run: scripts/test.sh --package-path App
-          - name: Release build
-            run: |
-              scripts/build-app.sh release
-              codesign --verify --strict "build/westernwand's Paintbrush.app"
-              test "$(lipo -archs "build/westernwand's Paintbrush.app/Contents/MacOS/Paintbrush")" = arm64
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
         with:
@@ -46,5 +35,15 @@ jobs:
           sw_vers
           swift --version
           xcrun --show-sdk-version
-      - name: ${{ matrix.name }}
-        run: ${{ matrix.run }}
+      - name: Engine tests
+        run: scripts/test.sh --package-path Packages/PaintCore
+      # The remaining steps run even if an earlier one failed, to show every problem at once.
+      - name: App tests
+        if: ${{ !cancelled() }}
+        run: scripts/test.sh --package-path App
+      - name: Release build
+        if: ${{ !cancelled() }}
+        run: |
+          scripts/build-app.sh release
+          codesign --verify --strict "build/westernwand's Paintbrush.app"
+          test "$(lipo -archs "build/westernwand's Paintbrush.app/Contents/MacOS/Paintbrush")" = arm64

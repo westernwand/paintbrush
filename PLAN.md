@@ -107,8 +107,9 @@ The original SourceForge code sat in `legacy/` while its features were rebuilt, 
 - Update CREDITS and README to point at the tag and the original SourceForge project (done).
 
 ## Milestone 7: ship on GitHub via Homebrew (free first)
-- Public GitHub repo. GitHub Actions' free macOS runners build and run `scripts/test.sh` on every push (written in `.github/workflows/tests.yml`, not yet run on GitHub). It uses the `xcode-27` runner, which has macOS 27, with the Command Line Tools rather than Xcode.
+- Public GitHub repo. GitHub Actions' free macOS runners build and run `scripts/test.sh` on every push (written in `.github/workflows/tests.yml`; the first run was cancelled because GitHub had no free Mac, a known shortage, so everything now runs in one job). It uses the `xcode-27` runner, which has macOS 27, with the Command Line Tools rather than Xcode.
 - Keep the whole app buildable with SwiftPM and the Command Line Tools: interface built in code, no `.xib` or storyboard files. This keeps the free build-from-source route open.
+- A way to build and publish a release from a local Mac too, so the shortage of runners can't block one.
 - Release workflow on a version tag: build for Apple silicon only (arm64), ad-hoc sign with `codesign --force --deep -s -`, zip, and attach to the GitHub Release. Ad-hoc signing is free.
 - Own tap `westernwand/homebrew-tap` with `Casks/westernwands-paintbrush.rb`. Install with `brew install --cask westernwand/tap/westernwands-paintbrush`, which adds the tap automatically.
 - The release workflow updates the cask's version and sha256 in the tap automatically.
