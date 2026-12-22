@@ -87,6 +87,13 @@ final class ImageDocument: NSDocument {
         if let area { redraw(area) }
     }
 
+    /// Adds a layer within the open step.
+    func addLayer(_ layer: Layer) {
+        editor.modify { $0.add(layer) }
+        redraw(layer.canvasBounds.intersection(contents.bounds))
+        onLayersChange?()
+    }
+
     var isInStep: Bool { editor.isInStep }
 
     func endStep() {
@@ -96,6 +103,7 @@ final class ImageDocument: NSDocument {
     /// Abandons the open step, and puts the canvas back as it was.
     func cancelStep() {
         redraw(editor.cancelStep())
+        onLayersChange?()
     }
 
     private var stepName = ""

@@ -453,6 +453,25 @@ final class ToolController {
         return true
     }
 
+    /// Adds an image as a new layer, scaled down to fit the canvas, and leaves it open for
+    /// adjustments. Cancelling removes the layer again.
+    func place(_ pixels: Bitmap, named name: String, as command: String) {
+        finishPending()
+        selection = nil
+        let canvas = document.contents.size
+        let empty = Bitmap(size: canvas)
+        document.beginStep(command)
+        document.addLayer(Layer(name: name, content: .raster(empty)))
+        preview = Preview(base: empty)
+        let scale = min(
+            Double(canvas.width) / Double(pixels.width), Double(canvas.height) / Double(pixels.height), 1)
+        let start = LayerTransform(
+            x: Double(canvas.width - pixels.width) / 2, y: Double(canvas.height - pixels.height) / 2,
+            scaleX: scale, scaleY: scale)
+        pending = .transform(Transforming(pixels: pixels, transform: start))
+        show(start)
+    }
+
     func flipTransform(horizontally: Bool) {
         guard case .transform(let state) = pending else { return }
         var transform = state.transform

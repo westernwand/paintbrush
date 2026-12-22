@@ -106,9 +106,16 @@ final class LayersModel {
         tools.deselect()
     }
 
-    /// Adds pixels as a layer of their own, centred on a canvas position. They keep their
-    /// size, and parts that are outside the canvas aren't lost.
+    /// Adds pixels as a layer of their own, centred on a canvas position. An image that is
+    /// larger than the canvas is made to fit instead, and can be resized right away.
     func add(_ pixels: Bitmap, named name: String? = nil, centeredAt point: CGPoint, as command: String) {
+        let canvas = document.contents.size
+        if pixels.width > canvas.width || pixels.height > canvas.height {
+            tools.place(pixels, named: name ?? document.contents.nextLayerName, as: command)
+            // So that Return and Escape work.
+            onActivate?()
+            return
+        }
         document.perform(command) {
             let transform = LayerTransform(
                 x: (point.x - Double(pixels.width) / 2).rounded(),

@@ -115,11 +115,11 @@ struct LayerTests {
         let setup = Setup()
         let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).png")
         defer { try? FileManager.default.removeItem(at: url) }
-        try ImageFile.encode(Bitmap(width: 100, height: 10, fill: red), as: .png).write(to: url)
+        try ImageFile.encode(Bitmap(width: 30, height: 10, fill: red), as: .png).write(to: url)
         #expect(setup.controller.addFiles([url], centeredAt: CGPoint(x: 20, y: 15)))
-        #expect(setup.area(of: red) == PixelRect(x: 0, y: 10, width: 40, height: 10))
+        #expect(setup.area(of: red) == PixelRect(x: 5, y: 10, width: 30, height: 10))
+        #expect(!setup.tools.hasPendingWork, "it fits, so there is nothing to ask")
         #expect(setup.names[0] == url.deletingPathExtension().lastPathComponent)
-        #expect(setup.document.contents.activeLayer.bitmap.width == 100, "nothing is cut off")
 
         // Tools can draw anywhere on it, not only on the image's own pixels.
         setup.settings.foreground = blue
@@ -141,10 +141,43 @@ struct LayerTests {
         #expect(setup.names == ["Background"])
     }
 
+    @Test func largeImagesAreFittedAndCanBeResized() {
+        let setup = Setup()
+        let large = Bitmap(width: 400, height: 200, fill: red)
+        func add() { setup.layers.add(large, named: "Photo", centeredAt: .zero, as: "Paste as New Layer") }
+        let fitted = PixelRect(x: 0, y: 5, width: 40, height: 20)
+        add()
+        #expect(setup.area(of: red) == fitted && setup.tools.status.isTransforming)
+        #expect(setup.names == ["Photo", "Background"] && setup.controller.showsLayersPanel)
+
+        #expect(setup.tools.cancelPending())
+        #expect(setup.names == ["Background"] && setup.area(of: red).isEmpty && !setup.undo.canUndo)
+
+        add()
+        setup.controller.scrollView.setZoom(8)
+        setup.drag((40, 25), (20, 15), modifiers: .shift)
+        #expect(setup.area(of: red) == PixelRect(x: 0, y: 5, width: 20, height: 10))
+        #expect(setup.tools.confirmPending() && setup.undo.undoActionName == "Paste as New Layer")
+        setup.undo.undo()
+        #expect(setup.names == ["Background"] && !setup.undo.canUndo, "one step for all of it")
+        setup.undo.redo()
+        #expect(setup.area(of: red) == PixelRect(x: 0, y: 5, width: 20, height: 10))
+
+        // Adding several keeps each of them.
+        add()
+        add()
+        setup.layers.add()
+        #expect(setup.names == ["Layer 4", "Photo", "Photo", "Photo", "Background"])
+        #expect(setup.area(of: red) == fitted)
+    }
+
     @Test func theSelectionStaysInPlaceOnAnotherLayer() {
-        let setup = Setup(.selection)
-        let background = setup.layers.activeID
-        setup.layers.add(Bitmap(width: 100, height: 60, fill: red), centeredAt: CGPoint(x: 20, y: 15), as: "Paste")
+        var contents = PaintDocument(size: small)
+        let background = contents.activeLayerID
+        contents.add(Layer(
+            name: "Large", content: .raster(Bitmap(width: 100, height: 60, fill: red)),
+            transform: LayerTransform(x: -30, y: -15)))
+        let setup = Setup(.selection, contents: contents)
         setup.tools.selectAll()
         #expect(setup.controller.canvas.selectionBounds == NSRect(x: 0, y: 0, width: 40, height: 30))
         setup.drag((5, 5), (5, 5))
