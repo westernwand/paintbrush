@@ -25,11 +25,11 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Name: **westernwand's Paintbrush**. Bundle ID `io.github.westernwand.paintbrush`, Homebrew cask token `westernwands-paintbrush`, repo `westernwand/paintbrush`, Swift package and executable `Paintbrush`. Decided: minimum macOS 27 (Liquid Glass design; builds need the macOS 27 SDK, so Xcode 27 or its Command Line Tools locally and on CI runners), GPLv3, our own package (`.wpaint`) as the native format with OpenRaster (`.ora`) for import and export, and Apple silicon (arm64) only: no Intel builds. macOS 27 doesn't run on Intel Macs anyway, so this costs no users.
 - Tooling: the installed Command Line Tools (Swift 6.4, macOS 27.3 SDK) already build SwiftUI/AppKit and run Swift Testing. Optional: `brew install gh` + `gh auth login` to manage releases from the terminal. Xcode 27.3 is installed too (done), but stays optional: it's for the visual debugger, Instruments and SwiftUI previews, and the Command Line Tools remain the active toolchain.
 
-## Milestone 1: PaintCore engine (Swift 6, tested)
+## Milestone 1: PaintCore engine (Swift 6, tested) (done)
 - Document model: an ordered stack of layers. Each layer has its own RGBA bitmap (premultiplied, sRGB), position, scale/rotation, opacity, blend mode, visibility and lock (done).
 - In v1 every layer is a raster (pixel) layer. The layer type is designed so other kinds, such as editable text after v1, can be added without changing undo or the file format's structure.
 - Rendering: Core Graphics for everything it can do (compositing, blending, transforms, shapes, text). Bitmaps share their pixels with Core Graphics without copying. Our own pixel code is only for what it doesn't offer, such as flood fill, color picking and undo comparisons.
-- Compositor: flattens the visible layers over a transparent base for display and export. Redraws only the changed area (done).
+- Compositor: flattens the visible layers over a transparent base for display and export. Redraws only the changed area, and shares big redraws between processor cores (done).
   - Blend modes: normal, multiply, screen, overlay, darken, lighten, color dodge, color burn, hard light, soft light and difference, all available in OpenRaster. Core Graphics' versions of soft light, dodge and burn differ from the W3C formulas, so layered files can look slightly different in other apps.
 - Everything is transparency-aware: tools draw into the active layer, and the eraser erases to real alpha (and can lock alpha).
 - Undo: per-operation records (the changed pixel region of a layer, or a layer-stack change) (done).
@@ -42,13 +42,14 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
   - Flood fill with a tolerance. It replaces pixels, as the original did, so see-through colours can be filled with.
   - Color picking from the active layer or from all layers.
   - Any of them can paint, erase to transparent, or keep the layer's alpha. Locked and hidden layers can't be drawn on.
-- Native file format: a package, `.wpaint` (a folder that macOS shows as one file).
+- Native file format: a package, `.wpaint` (a folder that macOS shows as one file) (done).
   - `document.json`: format version, canvas size, and each layer's properties (name, position, scale, rotation, resampling, opacity, blend mode, visibility, lock).
   - `layers/<layer ID>.png`: each layer's own pixels, before its transform.
   - `preview.png`: the flattened image, so the work can be recovered without the app.
   - Saving rewrites only the layers that changed. Files from a newer format version are refused with a clear message, not opened with parts missing.
-- OpenRaster (`.ora`) import and export. It stores only a whole-pixel position per layer, so export applies scale and rotation to the pixels.
-- Flattened import and export: PNG, JPEG, TIFF, BMP, GIF and HEIC via ImageIO, keeping alpha where the format supports it.
+- OpenRaster (`.ora`) import and export. It stores only a whole-pixel position per layer, so export applies scale and rotation to the pixels (done).
+  - Layer groups are taken apart on import if the image looks the same without them, and merged into one layer if not. The import reports anything it had to change, so the app can tell the user.
+- Flattened import and export: PNG, JPEG, TIFF, BMP, GIF and HEIC via ImageIO, keeping alpha where the format supports it (done).
 - Unit tests use Swift Testing (`import Testing`). XCTest is avoided because it needs full Xcode. Tests cover: flood fill with tolerance, shape rasterization, airbrush spray, color picking, compositing and blend math, `.wpaint` round-trip, `.ora` import and export.
 
 ## Milestone 2: app shell

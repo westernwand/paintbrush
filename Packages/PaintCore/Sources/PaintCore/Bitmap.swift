@@ -73,18 +73,50 @@ public struct Bitmap: Equatable, Sendable {
     public mutating func draw<R>(_ body: (CGContext) throws -> R) rethrows -> R {
         let size = size
         return try withMutablePixels { pixels in
-            let context = CGContext(
-                data: pixels.baseAddress, width: size.width, height: size.height,
-                bitsPerComponent: 8, bytesPerRow: size.width * MemoryLayout<Pixel>.stride,
-                space: Self.colorSpace, bitmapInfo: Self.bitmapInfo.rawValue)!
-            context.translateBy(x: 0, y: CGFloat(size.height))
-            context.scaleBy(x: 1, y: -1)
-            return try body(context)
+            try body(Self.context(pixels.baseAddress!, size: size))
         }
+    }
+
+    /// Splits an area into horizontal strips and draws them at the same time on several
+    /// cores. `body` is called once for each strip, and must only draw inside it.
+    mutating func drawConcurrently(
+        _ area: PixelRect, strips: Int, _ body: @Sendable (CGContext, PixelRect) -> Void
+    ) {
+        let area = area.intersection(bounds), width = width
+        guard !area.isEmpty else { return }
+        let strips = min(max(strips, 1), area.height)
+        withMutablePixels { pixels in
+            // Each strip has its own rows, so no two threads touch the same pixels.
+            nonisolated(unsafe) let start = pixels.baseAddress!
+            DispatchQueue.concurrentPerform(iterations: strips) { i in
+                let top = area.y + area.height * i / strips
+                let bottom = area.y + area.height * (i + 1) / strips
+                let context = Self.context(
+                    start + top * width, size: PixelSize(width: width, height: bottom - top))
+                context.translateBy(x: 0, y: -CGFloat(top))
+                body(context, PixelRect(x: area.x, y: top, width: area.width, height: bottom - top))
+            }
+        }
+    }
+
+    /// A context that draws into rows of pixels, with a top-left origin.
+    private static func context(_ pixels: UnsafeMutablePointer<Pixel>, size: PixelSize) -> CGContext {
+        let context = CGContext(
+            data: pixels, width: size.width, height: size.height,
+            bitsPerComponent: 8, bytesPerRow: size.width * MemoryLayout<Pixel>.stride,
+            space: colorSpace, bitmapInfo: bitmapInfo.rawValue)!
+        context.translateBy(x: 0, y: CGFloat(size.height))
+        context.scaleBy(x: 1, y: -1)
+        return context
     }
 
     /// The bitmap as an image. The pixels are shared, not copied.
     public func makeImage() -> CGImage {
+        makeImage(alpha: .premultipliedLast)
+    }
+
+    /// Pass `.noneSkipLast` only if every pixel is solid.
+    func makeImage(alpha: CGImageAlphaInfo) -> CGImage {
         // The image keeps the storage alive, and that extra reference makes the
         // bitmap copy its pixels if it is changed while the image still exists.
         let provider = CGDataProvider(
@@ -94,11 +126,11 @@ public struct Bitmap: Equatable, Sendable {
         return CGImage(
             width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32,
             bytesPerRow: width * MemoryLayout<Pixel>.stride, space: Self.colorSpace,
-            bitmapInfo: Self.bitmapInfo, provider: provider, decode: nil,
+            bitmapInfo: CGBitmapInfo(rawValue: alpha.rawValue), provider: provider, decode: nil,
             shouldInterpolate: true, intent: .defaultIntent)!
     }
 
-    private static let colorSpace = CGColorSpace(name: CGColorSpace.sRGB)!
+    static let colorSpace = CGColorSpace(name: CGColorSpace.sRGB)!
     private static let bitmapInfo = CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue)
 
     // MARK: Raw access

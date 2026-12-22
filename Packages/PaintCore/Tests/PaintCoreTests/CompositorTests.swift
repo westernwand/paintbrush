@@ -136,6 +136,28 @@ private func rows(_ bitmap: Bitmap) -> [[Pixel]] {
     }
 }
 
+@Test(arguments: Resampling.allCases)
+func drawingInStripsGivesTheSameImage(resampling: Resampling) {
+    var doc = PaintDocument(size: PixelSize(width: 90, height: 80))
+    for (i, mode) in BlendMode.allCases.enumerated() {
+        var layer = raster(
+            noise(width: 50, height: 40, seed: UInt64(i)),
+            LayerTransform(
+                x: Double(i) * 3.3, y: Double(i) * 2.7, scaleX: 1.3, scaleY: 0.4 + Double(i) / 5,
+                rotation: Double(i), resampling: resampling))
+        layer.blendMode = mode
+        layer.opacity = 0.7
+        doc.add(layer)
+    }
+    var whole = Bitmap(size: doc.size)
+    Compositor.draw(doc, on: &whole, area: doc.bounds, strips: 1)
+    for strips in [2, 3, 7, 16, 80, 500] {
+        var image = Bitmap(size: doc.size)
+        Compositor.draw(doc, on: &image, area: doc.bounds, strips: strips)
+        #expect(image == whole, "\(strips) strips")
+    }
+}
+
 @Test func redrawLeavesTheRestAlone() {
     let doc = PaintDocument(size: PixelSize(width: 3, height: 1))
     var image = Bitmap(width: 3, height: 1, fill: red)

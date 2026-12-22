@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import CoreGraphics
+import Foundation
 
 /// Combines a document's visible layers into one image over a transparent base,
 /// using Core Graphics.
@@ -9,7 +10,7 @@ public enum Compositor {
     /// The whole document as one flattened image.
     public static func flatten(_ document: PaintDocument) -> Bitmap {
         var result = Bitmap(size: document.size)
-        result.draw { draw(document, in: $0, area: document.bounds) }
+        draw(document, on: &result, area: document.bounds)
         return result
     }
 
@@ -20,7 +21,17 @@ public enum Compositor {
         let area = area.intersection(document.bounds)
         guard !area.isEmpty else { return }
         image.fill(area, with: .clear)
-        image.draw { draw(document, in: $0, area: area) }
+        draw(document, on: &image, area: area)
+    }
+
+    /// Big areas are shared between the processor's cores. The result is the same
+    /// however many strips there are.
+    static func draw(
+        _ document: PaintDocument, on image: inout Bitmap, area: PixelRect, strips: Int? = nil
+    ) {
+        let isBig = area.width * area.height >= 1 << 18
+        let strips = strips ?? (isBig ? ProcessInfo.processInfo.activeProcessorCount : 1)
+        image.drawConcurrently(area, strips: strips) { draw(document, in: $0, area: $1) }
     }
 
     fileprivate static func draw(_ document: PaintDocument, in context: CGContext, area: PixelRect) {
