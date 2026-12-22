@@ -9,6 +9,7 @@ struct LayersPanel: View {
     static let width: CGFloat = 210
 
     @Bindable var model: LayersModel
+    let addFromFile: () -> Void
     let addFromClipboard: () -> Void
 
     var body: some View {
@@ -55,6 +56,7 @@ struct LayersPanel: View {
     private var buttons: some View {
         HStack(spacing: 12) {
             button("New Layer", "plus") { model.add() }
+            button("Add Layer from File", "photo.badge.plus", action: addFromFile)
             button("Add Layer from Clipboard", "clipboard", action: addFromClipboard)
             button("Duplicate Layer", "plus.square.on.square") { model.duplicate() }
             button("Merge Down", "arrow.down.to.line") { model.mergeDown() }

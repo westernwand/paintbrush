@@ -17,9 +17,11 @@ final class DocumentWindowController: NSWindowController, NSToolbarDelegate, NSM
         canvas = CanvasView(document: document, settings: settings)
         scrollView = CanvasScrollView(canvas: canvas)
         layers = LayersModel(document: document, tools: canvas.tools)
-        // The button asks for the window's own command, which exists only later.
+        // These buttons use the window's own commands, which exist only later.
         weak var controller: DocumentWindowController?
-        let layersPanel = NSHostingView(rootView: LayersPanel(model: layers) { controller?.pasteAsNewLayer(nil) })
+        let layersPanel = NSHostingView(rootView: LayersPanel(
+            model: layers, addFromFile: { controller?.addLayerFromFile(nil) },
+            addFromClipboard: { controller?.pasteAsNewLayer(nil) }))
         layersPanel.sizingOptions = []
         self.layersPanel = layersPanel
         // The panel stays hidden until there is more than one layer.
