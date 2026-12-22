@@ -22,6 +22,7 @@ public struct Bitmap: Equatable, Sendable {
     public var width: Int { size.width }
     public var height: Int { size.height }
     public var bounds: PixelRect { PixelRect(size) }
+    var byteCount: Int { pixels.count * MemoryLayout<Pixel>.stride }
 
     /// The pixel at a position, which must be inside the bitmap.
     public subscript(x: Int, y: Int) -> Pixel {

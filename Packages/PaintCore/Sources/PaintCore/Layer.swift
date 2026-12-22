@@ -52,6 +52,22 @@ public struct Layer: Identifiable, Equatable, Sendable {
         }
     }
 
+    /// Changes the layer's pixels in place.
+    ///
+    /// Reading `bitmap`, changing it and storing it back would copy the whole layer
+    /// every time, which is too slow for drawing.
+    public mutating func modifyBitmap(_ change: (inout Bitmap) -> Void) {
+        switch content {
+        case .raster(var bitmap):
+            content = Self.placeholder  // So that `bitmap` is the only reference.
+            change(&bitmap)
+            content = .raster(bitmap)
+        }
+    }
+
+    /// A tiny stand-in for content that is stored elsewhere.
+    static let placeholder = LayerContent.raster(Bitmap(width: 1, height: 1))
+
     /// The canvas area this layer can touch. Redraw it when the layer changes.
     public var canvasBounds: PixelRect {
         transform.canvasBounds(of: bitmap.size)

@@ -65,19 +65,30 @@ public struct LayerTransform: Hashable, Sendable {
 
     /// The canvas area that a layer of the given size can touch.
     func canvasBounds(of size: PixelSize) -> PixelRect {
+        canvasBounds(of: size, portion: PixelRect(size))
+    }
+
+    /// The canvas area that part of a layer can touch. `portion` is in layer pixels.
+    func canvasBounds(of size: PixelSize, portion: PixelRect) -> PixelRect {
+        if portion.isEmpty { return .empty }
         if let offset = wholePixelOffset {
-            return PixelRect(x: offset.x, y: offset.y, width: size.width, height: size.height)
+            return PixelRect(
+                x: portion.x + offset.x, y: portion.y + offset.y,
+                width: portion.width, height: portion.height)
         }
         guard isDrawable else { return .empty }
         let (sin, cos) = sineAndCosine
         // Smooth edges fade out over half a layer pixel beyond the layer.
         let margin = resampling == .smooth ? 0.5 : 0
-        let halfW = (Double(size.width) / 2 + margin) * abs(scaleX)
-        let halfH = (Double(size.height) / 2 + margin) * abs(scaleY)
+        let halfW = (Double(portion.width) / 2 + margin) * abs(scaleX)
+        let halfH = (Double(portion.height) / 2 + margin) * abs(scaleY)
         let reachX = halfW * abs(cos) + halfH * abs(sin)
         let reachY = halfW * abs(sin) + halfH * abs(cos)
-        let centreX = x + Double(size.width) / 2
-        let centreY = y + Double(size.height) / 2
+        // The portion's centre, measured from the layer's centre and then transformed.
+        let fromCentreX = (Double(portion.x) + Double(portion.width - size.width) / 2) * scaleX
+        let fromCentreY = (Double(portion.y) + Double(portion.height - size.height) / 2) * scaleY
+        let centreX = x + Double(size.width) / 2 + fromCentreX * cos - fromCentreY * sin
+        let centreY = y + Double(size.height) / 2 + fromCentreX * sin + fromCentreY * cos
 
         func whole(_ v: Double) -> Int { Int(min(max(v, -Double(Self.limit)), Double(Self.limit))) }
         let left = whole((centreX - reachX).rounded(.down))

@@ -31,7 +31,9 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Compositor: flattens the visible layers over a transparent base for display and export. Redraws only the changed area (done).
   - Blend modes: normal, multiply, screen, overlay, darken, lighten, color dodge, color burn, hard light, soft light and difference, all available in OpenRaster. They follow the W3C formulas, which differ from Core Graphics for soft light, dodge and burn.
 - Everything is transparency-aware: tools draw into the active layer, and the eraser erases to real alpha (and can lock alpha).
-- Undo: per-operation records (the changed pixel region of a layer, or a layer-stack change).
+- Undo: per-operation records (the changed pixel region of a layer, or a layer-stack change) (done).
+  - `DocumentEditor` finds what changed by comparing the document before and after each step, so tools don't record anything themselves. A drag is one step.
+  - History is limited by memory (512 MB by default), not by a number of steps.
 - File I/O: native layered format OpenRaster (`.ora`), plus flattened PNG, JPEG, TIFF, BMP, GIF and HEIC via ImageIO, keeping alpha where the format supports it.
 - Unit tests use Swift Testing (`import Testing`). XCTest is avoided because it needs full Xcode. Tests cover: flood fill with tolerance, shape rasterization, airbrush spray, color picking, compositing and blend math, `.ora` round-trip.
 
