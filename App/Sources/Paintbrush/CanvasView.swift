@@ -37,6 +37,9 @@ final class CanvasView: NSView, NSMenuItemValidation {
         document.willUndoOrRedo = { [weak self] in self?.tools.cancelPending() }
         document.didUndoOrRedo = { [weak self] in self?.tools.deselect() }
         tools.onSelectionChange = { [weak self] in self?.updateOverlay() }
+        tools.onCurveChange = { [weak self] in
+            (self?.enclosingScrollView as? CanvasScrollView)?.updateCurveHandles()
+        }
         tools.mousePosition = { [weak self] in self?.mousePosition }
         tools.requestText = { [weak self] in
             guard let window = self?.window else { return }

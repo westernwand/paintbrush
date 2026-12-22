@@ -90,6 +90,42 @@ struct ToolTests {
         #expect(setup.image == white && !setup.undo.canUndo)
     }
 
+    @Test func curvesWithOneBendTakeTwoDrags() {
+        let setup = Setup(.curve)
+        setup.settings.curveBends = 1
+        setup.drag((2, 25), (36, 25))
+        #expect(setup.tools.hasPendingWork)
+        setup.drag((10, 10), (19, 5))
+        #expect(!setup.tools.hasPendingWork && setup.undo.undoActionName == "Curve")
+        for x in 2...36 {
+            for y in 0..<30 where setup.image[x, y] == red {
+                let mirrored = (y - 1...y + 1).contains { (0..<30).contains($0) && setup.image[38 - x, $0] == red }
+                #expect(mirrored, "the bend is even")
+            }
+        }
+        #expect((0..<13).contains { setup.image[19, $0] == red })
+    }
+
+    @Test func curvesShowTheirPoints() {
+        let setup = Setup(.curve)
+        let scrollView = CanvasScrollView(canvas: setup.canvas)
+        let tools = setup.tools
+        #expect(tools.curveHandles == nil && scrollView.curveHandles.isHidden)
+        setup.drag((2, 15), (35, 15))
+        #expect(tools.curveHandles == .init(start: CGPoint(x: 2.5, y: 15.5), end: CGPoint(x: 35.5, y: 15.5)))
+        #expect(!scrollView.curveHandles.isHidden)
+        setup.drag((10, -20))
+        #expect(tools.curveHandles?.bends == [CGPoint(x: 10.5, y: -19.5)], "also outside the image")
+        #expect(tools.mouseDown(at: CGPoint(x: 25.5, y: 28.5)))
+        #expect(tools.curveHandles?.bends.count == 2)
+        tools.mouseUp()
+        #expect(tools.curveHandles == nil && scrollView.curveHandles.isHidden)
+
+        setup.drag((2, 15), (35, 15))
+        tools.cancelPending()
+        #expect(scrollView.curveHandles.isHidden)
+    }
+
     @Test func unfinishedCurves() throws {
         let setup = Setup(.curve)
         setup.drag((2, 15), (35, 15))

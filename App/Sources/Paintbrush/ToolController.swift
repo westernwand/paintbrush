@@ -68,7 +68,9 @@ final class ToolController {
     private var drag: Drag?
     /// Kept outside `drag`, so that it can change without its pixels being copied.
     private var stroke: BrushStroke?
-    private var pending: Pending?
+    private var pending: Pending? {
+        didSet { onCurveChange?() }
+    }
     private var preview: Preview?
 
     private(set) var selection: Selection? {
@@ -76,6 +78,7 @@ final class ToolController {
     }
 
     var onSelectionChange: (() -> Void)?
+    var onCurveChange: (() -> Void)?
     /// Asks for text to place. The answer is nil if the user cancels.
     var requestText: ((@escaping (NSAttributedString?) -> Void) -> Void)?
     /// Zooms in or out around a canvas position.
@@ -206,6 +209,9 @@ final class ToolController {
             case 1:
                 curve.end = isSnapping ? pixel.snappedToLine(from: curve.start) : pixel
                 curve.control2 = curve.end
+            case _ where settings.curveBends == 1:
+                curve.control1 = pixel
+                curve.control2 = pixel
             case 2: curve.control1 = pixel
             default: curve.control2 = pixel
             }
@@ -241,7 +247,7 @@ final class ToolController {
             guard case .curve(let curve) = pending else { return }
             if curve.clicks == 1 && curve.start == curve.end {
                 cancelPending()
-            } else if curve.clicks == 3 {
+            } else if curve.clicks > settings.curveBends {
                 finishPending()
             }
         case .pickColor, .select, nil:
@@ -311,6 +317,27 @@ final class ToolController {
             let corner = document.contents.activeLayer.pixel(at: point)
         else { return }
         show { $0.stamp(pixels, at: corner) }
+    }
+
+    // MARK: Curve
+
+    /// The points of the unfinished curve, on the canvas.
+    var curveHandles: CurveHandlesView.Handles? {
+        guard case .curve(let curve) = pending else { return nil }
+        let isShared = curve.clicks > 1 && curve.control1 == curve.control2
+        let bends: [PixelPoint] = switch curve.clicks {
+        case 1: []
+        case 2: [curve.control1]
+        default: isShared ? [curve.control1] : [curve.control1, curve.control2]
+        }
+        let layer = document.contents.activeLayer
+        func center(of pixel: PixelPoint) -> CGPoint {
+            let corners = layer.canvasCorners(of: PixelRect(x: pixel.x, y: pixel.y, width: 1, height: 1))
+            return CGPoint(x: (corners[0].x + corners[2].x) / 2, y: (corners[0].y + corners[2].y) / 2)
+        }
+        return CurveHandlesView.Handles(
+            start: center(of: curve.start), end: center(of: curve.end), bends: bends.map(center),
+            hasSharedBend: isShared)
     }
 
     // MARK: Between clicks

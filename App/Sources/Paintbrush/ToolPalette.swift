@@ -79,6 +79,14 @@ struct ToolPalette: View {
             .labelsHidden()
         }
         switch settings.tool {
+        case .curve:
+            Picker("Bends", selection: $settings.curveBends) {
+                Text("One Bend").tag(1)
+                Text("Two Bends").tag(2)
+            }
+            .pickerStyle(.radioGroup)
+            .labelsHidden()
+            .help("Drag to draw a line, then drag once for each bend")
         case .fill:
             VStack(alignment: .leading, spacing: 2) {
                 Text("Tolerance: \(settings.tolerance)")

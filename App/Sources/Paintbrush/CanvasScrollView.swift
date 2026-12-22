@@ -14,6 +14,7 @@ final class CanvasScrollView: NSScrollView {
     var onZoom: ((CGFloat) -> Void)?
 
     let sizeLabel = SelectionSizeLabel()
+    let curveHandles = CurveHandlesView()
 
     init(canvas: CanvasView) {
         super.init(frame: NSRect(x: 0, y: 0, width: 800, height: 600))
@@ -29,17 +30,29 @@ final class CanvasScrollView: NSScrollView {
         NotificationCenter.default.addObserver(
             self, selector: #selector(pinchEnded), name: NSScrollView.didEndLiveMagnifyNotification,
             object: self)
+        addSubview(curveHandles)
         addSubview(sizeLabel)
-        // Keeps the label in place while scrolling and zooming.
+        // Keeps them in place while scrolling and zooming.
         contentView.postsBoundsChangedNotifications = true
         contentView.postsFrameChangedNotifications = true
         for name in [NSView.boundsDidChangeNotification, NSView.frameDidChangeNotification] {
             NotificationCenter.default.addObserver(
-                self, selector: #selector(updateSizeLabel), name: name, object: contentView)
+                self, selector: #selector(visibleAreaChanged), name: name, object: contentView)
         }
     }
 
-    @objc func updateSizeLabel() {
+    @objc private func visibleAreaChanged(_ notification: Notification) {
+        updateSizeLabel()
+        updateCurveHandles()
+    }
+
+    func updateCurveHandles() {
+        guard let canvas = documentView as? CanvasView else { return }
+        curveHandles.frame = contentView.frame
+        curveHandles.handles = canvas.tools.curveHandles?.map { curveHandles.convert($0, from: canvas) }
+    }
+
+    func updateSizeLabel() {
         guard let canvas = documentView as? CanvasView, let area = canvas.tools.selection?.area,
             let outline = canvas.selectionBounds
         else {

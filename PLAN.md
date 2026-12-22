@@ -63,6 +63,7 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 
 ## Milestone 3: tool parity with legacy (built, needs trying out by hand)
 - Pencil/brush, eraser, line, curve, rectangle, rounded rectangle, ellipse (stroke / fill / both) (done). As in the original, Shift snaps lines and shapes, Option swaps the two colors, and a curve takes three drags.
+  - A curve can have one bend instead of two, which takes two drags. Its ends and bends are marked while it's being drawn.
 - Fill bucket (with an adjustable tolerance, unlike the legacy hard-coded 0), eyedropper (current layer or all layers), airbrush, zoom (done).
 - Text tool, same behaviour as legacy (done):
   - Click the canvas to open a text-entry sheet with a rich-text box and the system Font and Color panels.
