@@ -3,6 +3,7 @@
 
 import AppKit
 import PaintCore
+import SwiftUI
 
 /// An open project. It owns the image and its undo history, and tells its canvas what
 /// to redraw.
@@ -223,29 +224,44 @@ final class ImageDocument: NSDocument {
     @objc func exportImage(_ sender: Any?) {
         guard let window = windowControllers.first?.window else { return }
         willPerformCommand?()
+        let options = ExportOptions(defaults: .standard)
         let panel = NSSavePanel()
         panel.title = "Export"
         panel.prompt = "Export"
-        panel.allowedContentTypes = ExportFormat.allCases.map(\.type)
-        panel.showsContentTypes = true
         panel.canCreateDirectories = true
+        panel.isExtensionHidden = false
         panel.nameFieldStringValue = (displayName as NSString).deletingPathExtension
+        let accessory = NSHostingView(rootView: ExportOptionsView(options: options, layerCount: contents.layers.count))
+        accessory.frame.size = accessory.fittingSize
+        panel.accessoryView = accessory
+        // The panel gives the file the format's extension.
+        panel.allowedContentTypes = [options.format.type]
+        options.onFormatChange = { [weak panel, weak options] in
+            guard let panel, let options else { return }
+            panel.allowedContentTypes = [options.format.type]
+        }
         panel.beginSheetModal(for: window) { [weak self] response in
             guard let self, response == .OK, let url = panel.url else { return }
             do {
-                try export(to: url)
+                try export(to: url, options: options)
+                options.save(to: .standard)
             } catch {
                 presentError(error, modalFor: window, delegate: nil, didPresent: nil, contextInfo: nil)
             }
         }
     }
 
-    /// Writes a copy in the format that the file name asks for.
-    func export(to url: URL) throws {
-        guard let format = ExportFormat(fileExtension: url.pathExtension) else {
-            throw FileError.cannotEncode
-        }
-        try format.data(for: editor.settledDocument).write(to: url, options: .atomic)
+    func export(to url: URL, options: ExportOptions, background: Pixel = ToolSettings.shared.background) throws {
+        try options.data(for: editor.settledDocument, background: background).write(to: url, options: .atomic)
+    }
+
+    // MARK: Printing
+
+    override func printOperation(withSettings settings: [NSPrintInfo.AttributeKey: Any]) throws -> NSPrintOperation {
+        willPerformCommand?()
+        let info = printInfo.copy() as! NSPrintInfo
+        info.dictionary().addEntries(from: settings)
+        return PrintView.operation(for: flattened, info: info, title: displayName)
     }
 }
 

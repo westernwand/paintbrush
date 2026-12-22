@@ -53,6 +53,8 @@ enum MainMenu {
             item("Revert to Saved", #selector(NSDocument.revertToSaved)),
             .separator(),
             item("Export…", #selector(ImageDocument.exportImage), "e", [.command, .shift]),
+            .separator(),
+            item("Print…", #selector(NSDocument.printDocument), "p"),
         ])
     }
 

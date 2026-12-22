@@ -123,7 +123,9 @@ struct AppTests {
         let ext = format == .openRaster ? "ora" : try #require(format.type.preferredFilenameExtension)
         let url = folder.appending(path: "My picture.\(ext)")
         let document = makeDocument(PaintDocument(size: small, background: red))
-        try document.export(to: url)
+        let options = ExportOptions()
+        options.format = format
+        try document.export(to: url, options: options)
 
         let imported = ImageDocument()
         try imported.importFile(at: url)

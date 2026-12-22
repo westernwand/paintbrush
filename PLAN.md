@@ -93,17 +93,17 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Dark Mode, toolbar, Settings window, full-screen, accessibility labels (done). VoiceOver can name every control and read the canvas and selection size, but not what is painted.
 - Grid spacing and color, in Settings (done). The grid is the same in every window, and lines closer than 6 points on screen aren't drawn.
 
-## Milestone 6: image operations
+## Milestone 6: image operations (built, needs trying out by hand)
 - Resize the image or canvas (affects all layers), flip/rotate the image or a layer, invert colors, crop to selection (done).
   - Image-wide changes include hidden and locked layers, so that everything keeps fitting together.
   - Making the canvas smaller keeps what is outside in the layers. Cropping discards it.
   - Invert Colors changes the selection or the current layer. The original had only one layer to invert.
 - Copy/paste (copy merged or the current layer), including growing the canvas when pasting a larger image (done). Paste asks first.
-- Export dialog with format, quality and a working alpha option. Warn when an export will flatten the layers.
-- Print support.
+- Export dialog with format, quality and a working alpha option. Warn when an export will flatten the layers (done). The choices are remembered.
+- Print support (done). The paper turns to suit the image, and an option in the print window shrinks large images to fit one page, as in the original.
 
 ## Retire legacy/ (once Milestone 6 is finished)
-- Check that every legacy tool and menu command has an equivalent in the new app, or a documented reason it was dropped (compared; the image commands, printing, export options and Settings are still to come in Milestones 5 and 6).
+- Check that every legacy tool and menu command has an equivalent in the new app, or a documented reason it was dropped (compared, and everything agreed on is built).
   - Added after comparing: New from Clipboard, size presets, a right-click menu on the canvas, Option-Up/Down for the line width, and Bigger, Smaller, Copy/Paste Style and spelling for text.
   - Dropped: the default file format (projects always save as `.wpaint`), the number of undos (limited by memory instead), hiding the toolbox (it's part of the window), the update check and moving to Applications (Homebrew does both), and Find (it only searched text).
   - Donate, Forums and Contact became one link to the GitHub page. Help waits for the release.

@@ -12,8 +12,10 @@ extension UTType {
 }
 
 /// A format that can be exported, but not kept as a project.
-enum ExportFormat: CaseIterable {
+enum ExportFormat: String, CaseIterable, Identifiable {
     case png, jpeg, heic, tiff, gif, bmp, openRaster
+
+    var id: Self { self }
 
     init?(fileExtension: String) {
         // Another app may have declared its own type for .ora, so don't rely on ours.
@@ -41,11 +43,15 @@ enum ExportFormat: CaseIterable {
         }
     }
 
-    func data(for document: PaintDocument) throws -> Data {
-        if let imageFormat {
-            try ImageFile.encode(Compositor.flatten(document), as: imageFormat)
-        } else {
-            try OpenRasterFile.write(document)
+    var name: String {
+        switch self {
+        case .png: "PNG"
+        case .jpeg: "JPEG"
+        case .heic: "HEIC"
+        case .tiff: "TIFF"
+        case .gif: "GIF"
+        case .bmp: "BMP"
+        case .openRaster: "OpenRaster"
         }
     }
 }
