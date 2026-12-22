@@ -50,17 +50,16 @@ struct ExportTests {
     }
 
     @Test func exportChoicesAreRemembered() {
-        let name = "ExportTests-\(UUID().uuidString)"
-        let defaults = UserDefaults(suiteName: name)!
-        defer { defaults.removePersistentDomain(forName: name) }
-        let first = ExportOptions(defaults: defaults)
-        #expect(first.format == .png && first.quality == 0.9 && first.keepsTransparency)
-        first.format = .heic
-        first.quality = 0.4
-        first.keepsTransparency = false
-        first.save(to: defaults)
-        let second = ExportOptions(defaults: defaults)
-        #expect(second.format == .heic && second.quality == 0.4 && !second.keepsTransparency)
+        withDefaults { defaults in
+            let first = ExportOptions(defaults: defaults)
+            #expect(first.format == .png && first.quality == 0.9 && first.keepsTransparency)
+            first.format = .heic
+            first.quality = 0.4
+            first.keepsTransparency = false
+            first.save(to: defaults)
+            let second = ExportOptions(defaults: defaults)
+            #expect(second.format == .heic && second.quality == 0.4 && !second.keepsTransparency)
+        }
     }
 
     /// Prints to a PDF file and returns it.

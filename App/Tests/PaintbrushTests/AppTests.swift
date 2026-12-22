@@ -17,6 +17,18 @@ func makeDocument(_ contents: PaintDocument = PaintDocument(size: small)) -> Ima
     return document
 }
 
+/// Empty settings for one test. They are kept in a file in the temporary folder, because
+/// macOS never deletes the files of named settings from the user's Preferences folder.
+func withDefaults(_ body: (UserDefaults) throws -> Void) rethrows {
+    let path = NSTemporaryDirectory() + "PaintbrushTests-\(UUID().uuidString)"
+    let defaults = UserDefaults(suiteName: path)!
+    defer {
+        defaults.removePersistentDomain(forName: path)
+        try? FileManager.default.removeItem(atPath: path + ".plist")
+    }
+    try body(defaults)
+}
+
 func makeSettings(_ tool: Tool = .brush, width: Int = 1) -> ToolSettings {
     let settings = ToolSettings()
     settings.tool = tool
@@ -136,16 +148,15 @@ struct AppTests {
     }
 
     @Test func theDialogRemembersItsChoices() throws {
-        let name = "PaintbrushTests-\(UUID())"
-        let defaults = try #require(UserDefaults(suiteName: name))
-        defer { defaults.removePersistentDomain(forName: name) }
-        #expect(NewImageDialog.Choices.load(from: defaults) == NewImageDialog.Choices())
-        let choices = NewImageDialog.Choices(width: 12, height: 34, background: .transparent)
-        choices.save(to: defaults)
-        #expect(NewImageDialog.Choices.load(from: defaults) == choices)
-        #expect(choices.document(backgroundColor: red).activeLayer.bitmap[0, 0] == .clear)
-        defaults.set(0, forKey: "NewImageWidth")
-        #expect(NewImageDialog.Choices.load(from: defaults).width == 800)
+        withDefaults { defaults in
+            #expect(NewImageDialog.Choices.load(from: defaults) == NewImageDialog.Choices())
+            let choices = NewImageDialog.Choices(width: 12, height: 34, background: .transparent)
+            choices.save(to: defaults)
+            #expect(NewImageDialog.Choices.load(from: defaults) == choices)
+            #expect(choices.document(backgroundColor: red).activeLayer.bitmap[0, 0] == .clear)
+            defaults.set(0, forKey: "NewImageWidth")
+            #expect(NewImageDialog.Choices.load(from: defaults).width == 800)
+        }
     }
 
     @Test func newImagePresets() {

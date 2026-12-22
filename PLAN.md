@@ -112,8 +112,8 @@ The original SourceForge code sat in `legacy/` while its features were rebuilt, 
 - `scripts/release.sh 1.2.0` tests, builds, signs and zips a release into `dist/`, with its checksum. It works on a local Mac too, so the shortage of runners can't block a release; the files are then attached to a release by hand (done).
 - Release workflow on a version tag such as `v1.2.0` or `v1.2.0-beta.1`: run that script (arm64 only, ad-hoc signed, which is free), and attach the files to a draft GitHub release, to be published by hand (done, in `.github/workflows/release.yml`; tried with `v0.1.0-beta.1`). The tag sets the app's version number.
 - An app icon: a pixel art hand painting a rainbow wave on a tilted page, a nod to early Mac paint apps, drawn from scratch (done). `swift scripts/draw-icon.swift` redraws it.
-- Own tap `westernwand/homebrew-tap` with `Casks/westernwands-paintbrush.rb`. Install with `brew install --cask westernwand/tap/westernwands-paintbrush`, which adds the tap automatically.
-- Publishing a release updates the cask's version and sha256 in the tap automatically.
+- Own tap `westernwand/homebrew-tap` with `Casks/westernwands-paintbrush.rb` (written, but not pushed until the first release gives it a version and checksum). Install with `brew install --cask westernwand/tap/westernwands-paintbrush`, which adds the tap automatically.
+- `scripts/update-cask.sh 1.2.0` updates the cask's version and sha256 after a release is published (done). Doing it automatically needs a key that lets this repo's workflow write to the tap.
 - Cask contents:
   - `url` pointing at GitHub Releases, plus `sha256`.
   - `livecheck` with `:github_latest`.
