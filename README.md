@@ -1,0 +1,33 @@
+# westernwand's Paintbrush
+
+A simple paint app for macOS, written in Swift. It's a spiritual successor to [Paintbrush](https://sourceforge.net/projects/paintbrush/) by Michael Schreiber, with layers and real transparency added.
+
+> **Status: early development.** There's no usable app to download yet. [PLAN.md](PLAN.md) shows what's planned and what's done.
+
+## Planned for version 1
+
+- The original's tools: brush, eraser, line, curve, shapes, fill, airbrush, eyedropper, text and selection.
+- Layers with opacity and blend modes, kept out of the way until you need them.
+- Real transparency throughout.
+- Layered files in the open [OpenRaster](https://www.openraster.org) format (`.ora`), plus export to PNG, JPEG, TIFF, BMP, GIF and HEIC.
+
+## Requirements
+
+- macOS 27 or later
+- A Mac with Apple silicon
+
+## Development
+
+You need Swift 6.4 and the macOS 27 SDK. The Command Line Tools are enough, and Xcode is optional:
+
+```
+xcode-select --install
+```
+
+Run tests with `scripts/test.sh`, which passes its arguments to `swift test`. It also works around a problem where the Command Line Tools intermittently can't find the Swift Testing macros.
+
+The original Objective-C source is in [`legacy/`](legacy/) as a read-only reference while its features are rebuilt.
+
+## License
+
+Free software under the GNU General Public License, version 3 or (at your option) any later version. See [LICENSE](LICENSE) for the terms and [CREDITS.md](CREDITS.md) for the people whose work this builds on.

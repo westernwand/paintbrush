@@ -1,0 +1,2 @@
+# Keep the original Objective-C source out of GitHub language stats.
+legacy/** linguist-vendored

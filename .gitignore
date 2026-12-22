@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Xcode
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Build products
+/build/
+/dist/
+*.dSYM/
+
+# Editors
+.vscode/
+.idea/
+
+# Local Claude Code settings
+.claude/settings.local.json

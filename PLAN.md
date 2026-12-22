@@ -20,8 +20,8 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Commit the `legacy/` move (done).
 - Create the GitHub repos `westernwand/paintbrush` and `westernwand/homebrew-tap`, and push `main` (done). The old SVN side lines are archived as the tags `archive/svn-1.x`, `archive/svn-2.0` and `archive/svn-3.0`.
 - Add `PLAN.md` and `CLAUDE.md` (done).
-- Add the README, LICENSE, CREDITS and .gitignore.
-- Add `.gitattributes` with `legacy/** linguist-vendored`, plus a `legacy/README.md` marking it read-only.
+- Add the README, LICENSE, CREDITS and .gitignore (done).
+- Add `.gitattributes` with `legacy/** linguist-vendored`, plus a `legacy/README.md` marking it read-only (done).
 - Name: **westernwand's Paintbrush**. Bundle ID `io.github.westernwand.paintbrush`, Homebrew cask token `westernwands-paintbrush`, repo `westernwand/paintbrush`, Swift package and executable `Paintbrush`. Decided: minimum macOS 27 (Liquid Glass design; builds need the macOS 27 SDK, so Xcode 27 or its Command Line Tools locally and on CI runners), GPLv3, OpenRaster (`.ora`) as the native format, and Apple silicon (arm64) only: no Intel builds. macOS 27 doesn't run on Intel Macs anyway, so this costs no users.
 - Tooling: the installed Command Line Tools (Swift 6.4, macOS 27.2 SDK) already build SwiftUI/AppKit and run Swift Testing. Optional: `brew install gh` + `gh auth login` to manage releases from the terminal. Xcode 27.3 is installed too (done), but stays optional: it's for the visual debugger, Instruments and SwiftUI previews, and the Command Line Tools remain the active toolchain.
 
