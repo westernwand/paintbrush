@@ -103,9 +103,9 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Print support (done). The paper turns to suit the image, and an option in the print window shrinks large images to fit one page, as in the original.
 
 ## Retire legacy/ (once Milestone 6 is finished)
-- Check that every legacy tool and menu command has an equivalent in the new app, or a documented reason it was dropped (compared, and everything agreed on is built).
-  - Added after comparing: New from Clipboard, size presets, a right-click menu on the canvas, Option-Up/Down for the line width, and Bigger, Smaller, Copy/Paste Style and spelling for text.
-  - Dropped: the default file format (projects always save as `.wpaint`), the number of undos (limited by memory instead), hiding the toolbox (it's part of the window), the update check and moving to Applications (Homebrew does both), and Find (it only searched text).
+- Check that every legacy tool and menu command has an equivalent in the new app, or a documented reason it was dropped (done).
+  - Added after comparing: New from Clipboard, size presets, a right-click menu on the canvas, Option-Up/Down for the line width, and Bigger, Smaller, Copy/Paste Style, Paste and Match Style, and spelling for text.
+  - Dropped: the default file format (projects always save as `.wpaint`), the number of undos (limited by memory instead), hiding the toolbox (it's part of the window), the update check and moving to Applications (Homebrew does both), Find and Jump to Selection (they only worked on text), and Page Setup (the print window has the paper size and orientation).
   - Donate, Forums and Contact became one link to the GitHub page. Help waits for the release.
 - Tag the last commit that contains it: `git tag legacy-reference`.
 - Remove the folder in a normal commit with `git rm -r legacy`, and drop its `.gitattributes` entry.

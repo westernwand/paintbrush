@@ -68,6 +68,7 @@ enum MainMenu {
             item("Copy Merged", #selector(CanvasView.copyMerged(_:)), "c", [.command, .option, .shift]),
             item("Paste", #selector(NSText.paste), "v"),
             item("Paste as New Layer", #selector(DocumentWindowController.pasteAsNewLayer), "v", [.command, .shift]),
+            item("Paste and Match Style", #selector(NSTextView.pasteAsPlainText), "v", [.command, .option, .shift]),
             item("Delete", #selector(NSText.delete)),
             .separator(),
             item("Select All", #selector(NSText.selectAll), "a"),
