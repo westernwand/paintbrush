@@ -81,9 +81,11 @@ struct ToolPalette: View {
     private var colors: some View {
         VStack(alignment: .leading, spacing: 6) {
             ColorPicker("Color", selection: color(\.foreground))
+                .accessibilityLabel("Drawing color")
             ColorPicker("Back", selection: color(\.background))
                 .accessibilityLabel("Background color")
             Button("Swap", systemImage: "arrow.up.arrow.down") { settings.swapColors() }
+                .accessibilityLabel("Swap colors")
                 .help("Swap the two colors (X). Hold Option while drawing to use the background color.")
         }
     }
@@ -102,6 +104,7 @@ struct ToolPalette: View {
                     value: Binding(get: { Double(settings.width) }, set: { settings.width = Int($0.rounded()) }),
                     in: Double(ToolSettings.widths.lowerBound)...Double(ToolSettings.widths.upperBound))
                 .accessibilityLabel("Width")
+                .accessibilityValue("\(settings.width)")
                 .help("Line width ([ and ], or Option with the up and down arrows)")
             }
         }
@@ -129,6 +132,7 @@ struct ToolPalette: View {
                         get: { Double(settings.tolerance) }, set: { settings.tolerance = Int($0.rounded()) }),
                     in: 0...255)
                 .accessibilityLabel("Tolerance")
+                .accessibilityValue("\(settings.tolerance)")
                 .help("How different a color can be and still be filled")
             }
         case .eyedropper:

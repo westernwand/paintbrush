@@ -12,18 +12,11 @@ final class CanvasView: NSView, NSMenuItemValidation {
     let tools: ToolController
     private let overlay: SelectionOverlay
 
-    var showsGrid = UserDefaults.standard.bool(forKey: "ShowPixelGrid") {
-        didSet {
-            UserDefaults.standard.set(showsGrid, forKey: "ShowPixelGrid")
-            needsDisplay = true
-        }
-    }
+    private let grid: GridSettings
 
-    /// The grid is only drawn when pixels are at least this many points wide.
-    static let gridZoom: CGFloat = 6
-
-    init(document: ImageDocument, settings: ToolSettings = .shared) {
+    init(document: ImageDocument, settings: ToolSettings = .shared, grid: GridSettings = .shared) {
         self.document = document
+        self.grid = grid
         tools = ToolController(document: document, settings: settings)
         overlay = SelectionOverlay(frame: NSRect(document.contents.bounds))
         super.init(frame: NSRect(document.contents.bounds))
@@ -51,11 +44,22 @@ final class CanvasView: NSView, NSMenuItemValidation {
         }
         NotificationCenter.default.addObserver(
             self, selector: #selector(toolWillChange), name: ToolSettings.toolWillChange, object: settings)
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(gridChanged), name: GridSettings.didChange, object: grid)
         addTrackingArea(NSTrackingArea(
             rect: .zero, options: [.mouseMoved, .activeInKeyWindow, .inVisibleRect], owner: self))
     }
 
     required init?(coder: NSCoder) { fatalError("Not used") }
+
+    @objc private func gridChanged(_ notification: Notification) { needsDisplay = true }
+
+    override func accessibilityValue() -> Any? {
+        let size = document.contents.size
+        let image = "\(size.width) by \(size.height) pixels"
+        guard let area = tools.selection?.area else { return image }
+        return image + ", \(area.width) by \(area.height) selected"
+    }
 
     override var isFlipped: Bool { true }
     override var isOpaque: Bool { true }
@@ -96,7 +100,7 @@ final class CanvasView: NSView, NSMenuItemValidation {
             context.draw(image, in: CGRect(x: 0, y: 0, width: area.width, height: area.height))
             context.restoreGState()
         }
-        if showsGrid && zoom >= Self.gridZoom { drawGrid(in: dirtyRect, context) }
+        if grid.isVisible(at: zoom) { drawGrid(in: dirtyRect, context) }
     }
 
     /// The background that shows through transparent pixels. Its squares stay the same
@@ -120,13 +124,14 @@ final class CanvasView: NSView, NSMenuItemValidation {
     private func drawGrid(in rect: NSRect, _ context: CGContext) {
         let line = 1 / (zoom * (window?.backingScaleFactor ?? 2))
         var lines: [CGRect] = []
-        for x in Int(rect.minX)...Int(rect.maxX.rounded(.up)) {
-            lines.append(CGRect(x: CGFloat(x), y: rect.minY, width: line, height: rect.height))
+        let spacing = CGFloat(grid.spacing)
+        for i in Int(rect.minX / spacing)...Int(rect.maxX / spacing) {
+            lines.append(CGRect(x: CGFloat(i) * spacing, y: rect.minY, width: line, height: rect.height))
         }
-        for y in Int(rect.minY)...Int(rect.maxY.rounded(.up)) {
-            lines.append(CGRect(x: rect.minX, y: CGFloat(y), width: rect.width, height: line))
+        for i in Int(rect.minY / spacing)...Int(rect.maxY / spacing) {
+            lines.append(CGRect(x: rect.minX, y: CGFloat(i) * spacing, width: rect.width, height: line))
         }
-        context.setFillColor(gray: 0.5, alpha: 0.6)
+        context.setFillColor(grid.color.color.cgColor)
         context.fill(lines)
     }
 

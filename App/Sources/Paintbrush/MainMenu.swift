@@ -23,6 +23,8 @@ enum MainMenu {
         return menu(appName, [
             item("About \(appName)", #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
             .separator(),
+            item("Settings…", #selector(AppDelegate.showSettings), ","),
+            .separator(),
             submenu(services),
             .separator(),
             item("Hide \(appName)", #selector(NSApplication.hide), "h"),
@@ -164,7 +166,7 @@ enum MainMenu {
             item("Zoom Out", #selector(DocumentWindowController.zoomOut), "-"),
             .separator(),
             item("Show Layers", #selector(DocumentWindowController.toggleLayersPanel), "l", [.command, .shift]),
-            item("Show Pixel Grid", #selector(DocumentWindowController.toggleGrid), "'"),
+            item("Show Grid", #selector(DocumentWindowController.toggleGrid), "'"),
             .separator(),
             item("Enter Full Screen", #selector(NSWindow.toggleFullScreen), "f", [.command, .control]),
         ])

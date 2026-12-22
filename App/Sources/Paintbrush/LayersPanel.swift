@@ -39,6 +39,7 @@ struct LayersPanel: View {
                 get: { row?.blendMode ?? .normal }, set: { model.setBlendMode($0) })) {
                 ForEach(BlendMode.allCases, id: \.self) { Text($0.name).tag($0) }
             }
+            .accessibilityLabel("Blend mode")
             HStack {
                 Text("Opacity")
                 Slider(value: Binding(get: { row?.opacity ?? 1 }, set: { model.setOpacity($0) }), in: 0...1) {

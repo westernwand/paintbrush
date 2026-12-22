@@ -111,14 +111,14 @@ final class DocumentWindowController: NSWindowController, NSToolbarDelegate, NSM
     @objc func zoomOut(_ sender: Any?) { scrollView.zoomOut(sender) }
     @objc func zoomToActualSize(_ sender: Any?) { scrollView.zoomToActualSize(sender) }
     @objc func zoomToFit(_ sender: Any?) { scrollView.zoomToFit(sender) }
-    @objc func toggleGrid(_ sender: Any?) { canvas.showsGrid.toggle() }
+    @objc func toggleGrid(_ sender: Any?) { GridSettings.shared.isShown.toggle() }
 
     func validateMenuItem(_ item: NSMenuItem) -> Bool {
         switch item.action {
         case #selector(zoomIn): return scrollView.magnification < scrollView.maxMagnification
         case #selector(zoomOut): return scrollView.magnification > scrollView.minMagnification
         case #selector(toggleGrid):
-            item.state = canvas.showsGrid ? .on : .off
+            item.state = GridSettings.shared.isShown ? .on : .off
             return true
         case #selector(toggleLayersPanel):
             item.title = showsLayersPanel ? "Hide Layers" : "Show Layers"

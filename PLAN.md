@@ -88,10 +88,10 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
   - In the app, every layer's pixels cover at least the whole canvas, so tools can draw anywhere on any layer. Layers in opened files are converted to that.
 - Undo covers every layer operation (done).
 
-## Milestone 5: modern macOS UI
-- Tool palette with SF Symbols, foreground/background color wells with alpha, line width, and keyboard shortcuts per tool.
-- Dark Mode, toolbar, Settings window, full-screen, accessibility labels.
-- Grid spacing and color, in Settings.
+## Milestone 5: modern macOS UI (built, needs trying out by hand)
+- Tool palette with SF Symbols, foreground/background color wells with alpha, line width, and keyboard shortcuts per tool (done).
+- Dark Mode, toolbar, Settings window, full-screen, accessibility labels (done). VoiceOver can name every control and read the canvas and selection size, but not what is painted.
+- Grid spacing and color, in Settings (done). The grid is the same in every window, and lines closer than 6 points on screen aren't drawn.
 
 ## Milestone 6: image operations
 - Resize the image or canvas (affects all layers), flip/rotate the image or a layer, invert colors, crop to selection.

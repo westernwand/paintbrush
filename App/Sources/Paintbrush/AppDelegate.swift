@@ -30,6 +30,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         item.action != #selector(newFromClipboard) || NSImage.canInit(with: .general)
     }
 
+    private lazy var settingsWindow = SettingsView.makeWindow()
+
+    @objc func showSettings(_ sender: Any?) { settingsWindow.makeKeyAndOrderFront(sender) }
+
     static let website = URL(string: "https://github.com/westernwand/paintbrush")!
 
     @objc func openWebsite(_ sender: Any?) { NSWorkspace.shared.open(Self.website) }
