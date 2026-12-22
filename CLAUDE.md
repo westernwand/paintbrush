@@ -32,11 +32,11 @@ A new Swift paint app for macOS, a spiritual successor to the original Paintbrus
   - Use `iconutil` / `sips` for icons.
 
 ## Repo layout
-- `legacy/`: original Paintbrush 2.x Objective-C (SVN r165). A **read-only reference** for porting behaviour. Never modify it; it's removed after feature parity (see PLAN.md).
+- The original Paintbrush 2.x Objective-C source (SVN r165) was removed after feature parity. Read it at the tag `legacy-reference`, for example `git show legacy-reference:legacy/SWDocument.m`. Never rewrite history to purge it.
 - `Packages/PaintCore/`: the engine (documents, layers, tools, file I/O).
 - `App/`: the Mac app (AppKit shell, SwiftUI panels).
 
 ## History notes
 - Converted from SourceForge SVN with one commit per revision. Each converted commit has a `git-svn-id:` trailer naming the SVN path and revision.
 - The SVN side lines are archived as the tags `archive/svn-1.x`, `archive/svn-2.0` and `archive/svn-3.0`.
-- `git log --follow legacy/<file>` traces a file back through its SVN history.
+- `git log --follow legacy-reference -- legacy/<file>` traces a file back through its SVN history.

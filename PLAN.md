@@ -2,15 +2,9 @@
 
 This file is the project's living plan and its source of truth. When a decision changes or a step is finished, update this file in the same commit. Mark finished items `(done)`.
 
-The original SourceForge code now sits in `legacy/` (committed as a pure rename, history intact). It is a read-only reference: we port behaviour from it, not code structure. Layers and real transparency are new features designed into the engine from day one, but the default experience stays simple.
+The original SourceForge code sat in `legacy/` while its features were rebuilt, and is kept at the tag `legacy-reference`. It is a reference: we port behaviour from it, not code structure. Layers and real transparency are new features designed into the engine from day one, but the default experience stays simple.
 
 ## Repo layout
-- `legacy/`: original Paintbrush 2.x Objective-C, unchanged. It's temporary: it serves as the spec until the new app matches the old features, then it's removed (see "Retire legacy/").
-- Downsides of keeping `legacy/` in the meantime, and how we handle them:
-  - It clutters search results; exclude it in editor and ripgrep settings.
-  - GitHub would label the repo as Objective-C; mark it `linguist-vendored` in `.gitattributes`.
-  - Contributors might edit it by mistake; a `legacy/README.md` says "read-only reference, do not modify".
-  - It adds about 3.8 MB to the repo, which is negligible.
 - `Packages/PaintCore/`: a Swift package holding the drawing engine (documents, layers, tools, file I/O). It builds with `swift build`, tests with `scripts/test.sh`, and only needs the Command Line Tools.
 - `App/`: the Mac app (AppKit shell, SwiftUI for panels and settings), with its interface built in code. It stays buildable with SwiftPM and the Command Line Tools, and Xcode is optional for debugging.
 - `scripts/`: developer scripts. `scripts/test.sh` runs `swift test` and works around the Command Line Tools intermittently not finding the Swift Testing macro plugin.
@@ -102,15 +96,15 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Export dialog with format, quality and a working alpha option. Warn when an export will flatten the layers (done). The choices are remembered.
 - Print support (done). The paper turns to suit the image, and an option in the print window shrinks large images to fit one page, as in the original.
 
-## Retire legacy/ (once Milestone 6 is finished)
+## Retire legacy/ (done)
 - Check that every legacy tool and menu command has an equivalent in the new app, or a documented reason it was dropped (done).
   - Added after comparing: New from Clipboard, size presets, a right-click menu on the canvas, Option-Up/Down for the line width, and Bigger, Smaller, Copy/Paste Style, Paste and Match Style, and spelling for text.
   - Dropped: the default file format (projects always save as `.wpaint`), the number of undos (limited by memory instead), hiding the toolbox (it's part of the window), the update check and moving to Applications (Homebrew does both), Find and Jump to Selection (they only worked on text), and Page Setup (the print window has the paper size and orientation).
   - Donate, Forums and Contact became one link to the GitHub page. Help waits for the release.
-- Tag the last commit that contains it: `git tag legacy-reference`.
-- Remove the folder in a normal commit with `git rm -r legacy`, and drop its `.gitattributes` entry.
+- Tag the last commit that contains it as `legacy-reference` (done).
+- Remove the folder in a normal commit, with its `.gitattributes` entry (done).
 - Never rewrite history to purge it: the converted SVN lineage and the `archive/svn-*` tags stay, and `git checkout legacy-reference` brings the code back.
-- Update CREDITS/README to point at the tag and the original SourceForge project.
+- Update CREDITS and README to point at the tag and the original SourceForge project (done).
 
 ## Milestone 7: ship on GitHub via Homebrew (free first)
 - Public GitHub repo. GitHub Actions' free macOS runners build and run `scripts/test.sh` on every push.

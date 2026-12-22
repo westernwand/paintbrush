@@ -34,7 +34,7 @@ open "build/westernwand's Paintbrush.app"
 
 Run tests with `scripts/test.sh`, which passes its arguments to `swift test`. It also works around a problem where the Command Line Tools intermittently can't find the Swift Testing macros.
 
-The original Objective-C source is in [`legacy/`](legacy/) as a read-only reference while its features are rebuilt.
+The source of the [original Paintbrush](https://sourceforge.net/projects/paintbrush/), in Objective-C, is kept under the tag [`legacy-reference`](https://github.com/westernwand/paintbrush/tree/legacy-reference/legacy).
 
 ## License
 
