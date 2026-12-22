@@ -1,0 +1,75 @@
+name: Release
+
+# Pushing a tag such as v1.2.0 or v1.2.0-beta.1 makes a draft release. Nobody else sees
+# it until it is published on the GitHub website.
+on:
+  push:
+    tags: ["v[0-9]*"]
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ github.ref_name }}
+
+jobs:
+  build:
+    name: Test and build
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Library/Developer/CommandLineTools
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Test, build and zip
+        run: scripts/release.sh "${TAG#v}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: dist/
+          if-no-files-found: error
+
+  draft:
+    name: Draft the release
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Only this job can change the repository's releases, and it runs none of our code.
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: dist
+      - name: Check the zip
+        run: cd dist && sha256sum --check ./*.sha256
+      - name: Draft the release
+        run: |
+          version="${TAG#v}"
+          draft="$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || true)"
+          if [ "$draft" = false ]; then
+            echo "$TAG is already published. Use a new version number instead." >&2
+            exit 1
+          elif [ "$draft" = true ]; then
+            # A repeated run: keep the notes, and replace the files.
+            gh release upload "$TAG" dist/* --clobber
+            exit 0
+          fi
+          cat > notes.md <<'END'
+          **What's new**
+
+          - (Describe the changes here before publishing.)
+
+          **Requirements:** macOS 27 or later, on a Mac with Apple silicon.
+
+          **First launch:** the app isn't notarized by Apple, so macOS blocks it the first time. Try to open it once. Then go to System Settings > Privacy & Security, scroll down, and choose Open Anyway.
+          END
+          case "$version" in *-*) set -- --prerelease ;; *) set -- ;; esac
+          gh release create "$TAG" dist/* --draft --verify-tag "$@" \
+            --title "westernwand's Paintbrush $version" --notes-file notes.md

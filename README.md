@@ -34,6 +34,8 @@ open "build/westernwand's Paintbrush.app"
 
 Run tests with `scripts/test.sh`, which passes its arguments to `swift test`. It also works around a problem where the Command Line Tools intermittently can't find the Swift Testing macros.
 
+To make a release, push a version tag such as `v1.2.0`. GitHub tests and builds it, and drafts a release to publish by hand. `scripts/release.sh 1.2.0` does the same build locally, and puts the files in `dist/`.
+
 The source of the [original Paintbrush](https://sourceforge.net/projects/paintbrush/), in Objective-C, is kept under the tag [`legacy-reference`](https://github.com/westernwand/paintbrush/tree/legacy-reference/legacy).
 
 ## License
