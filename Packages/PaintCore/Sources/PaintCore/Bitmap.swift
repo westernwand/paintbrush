@@ -52,8 +52,41 @@ public struct Bitmap: Equatable, Sendable {
         }
     }
 
+    /// Part of the bitmap as a new one. Nil if the area is outside the bitmap.
+    public func cropped(to area: PixelRect) -> Bitmap? {
+        makeImage(of: area).map(Bitmap.init)
+    }
+
+    /// The smallest rectangle around every pixel that isn't fully transparent, or nil if
+    /// there are none.
+    public var visibleBounds: PixelRect? {
+        guard let patch = BitmapPatch(from: Bitmap(size: size), to: self) else { return nil }
+        return patch.bounds
+    }
+
+    /// Draws another bitmap with its top-left corner at a position, and returns the
+    /// area it covered.
+    @discardableResult
+    public mutating func stamp(_ other: Bitmap, at origin: PixelPoint) -> PixelRect {
+        let area = PixelRect(x: origin.x, y: origin.y, width: other.width, height: other.height)
+            .intersection(bounds)
+        guard !area.isEmpty else { return .empty }
+        let image = other.makeImage()
+        draw { LayerTransform(x: Double(origin.x), y: Double(origin.y)).draw(image, in: $0) }
+        return area
+    }
+
+    /// A copy in which every pixel of exactly this colour is transparent.
+    public func removing(_ color: Pixel) -> Bitmap {
+        var result = self
+        result.withMutablePixels { pixels in
+            for i in pixels.indices where pixels[i] == color { pixels[i] = .clear }
+        }
+        return result
+    }
+
     /// Copies the pixels in a rectangle from the same place in a bitmap of the same size.
-    mutating func copy(_ rect: PixelRect, from other: Bitmap) {
+    public mutating func copy(_ rect: PixelRect, from other: Bitmap) {
         precondition(size == other.size, "The bitmaps must be the same size")
         let area = rect.intersection(bounds), width = width
         other.withPixels { source in

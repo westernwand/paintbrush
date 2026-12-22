@@ -3,14 +3,13 @@
 
 import AppKit
 import PaintCore
+import SwiftUI
 
 final class DocumentWindowController: NSWindowController, NSToolbarDelegate, NSMenuItemValidation {
     let canvas: CanvasView
     let scrollView: CanvasScrollView
-    private let settings: ToolSettings
 
     init(document: ImageDocument, settings: ToolSettings = .shared) {
-        self.settings = settings
         canvas = CanvasView(document: document, settings: settings)
         scrollView = CanvasScrollView(canvas: canvas)
 
@@ -18,13 +17,30 @@ final class DocumentWindowController: NSWindowController, NSToolbarDelegate, NSM
         let screen = NSScreen.main?.visibleFrame.size ?? NSSize(width: 1280, height: 800)
         let image = canvas.frame.size
         let size = NSSize(
-            width: min(max(image.width + 40, 640), screen.width * 0.85),
-            height: min(max(image.height + 40, 420), screen.height * 0.8))
+            width: min(max(image.width + 40 + ToolPalette.width, 640), screen.width * 0.85),
+            height: min(max(image.height + 40, 500), screen.height * 0.8))
         let window = NSWindow(
             contentRect: NSRect(origin: .zero, size: size),
             styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: true)
-        window.contentView = scrollView
-        window.contentMinSize = NSSize(width: 360, height: 240)
+        let palette = NSHostingView(rootView: ToolPalette(settings: settings))
+        palette.sizingOptions = []
+        let content = NSView()
+        for view in [palette, scrollView] {
+            view.translatesAutoresizingMaskIntoConstraints = false
+            content.addSubview(view)
+        }
+        NSLayoutConstraint.activate([
+            palette.leadingAnchor.constraint(equalTo: content.leadingAnchor),
+            palette.topAnchor.constraint(equalTo: content.topAnchor),
+            palette.bottomAnchor.constraint(equalTo: content.bottomAnchor),
+            palette.widthAnchor.constraint(equalToConstant: ToolPalette.width),
+            scrollView.leadingAnchor.constraint(equalTo: palette.trailingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: content.trailingAnchor),
+            scrollView.topAnchor.constraint(equalTo: content.topAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: content.bottomAnchor),
+        ])
+        window.contentView = content
+        window.contentMinSize = NSSize(width: 440, height: 300)
         window.tabbingMode = .automatic
         super.init(window: window)
 
@@ -71,73 +87,32 @@ final class DocumentWindowController: NSWindowController, NSToolbarDelegate, NSM
 
     // MARK: Toolbar
 
-    private static let toolsItem = NSToolbarItem.Identifier("Tools")
-    private static let colorItem = NSToolbarItem.Identifier("Color")
-    private static let widthItem = NSToolbarItem.Identifier("Width")
+    private static let zoomItem = NSToolbarItem.Identifier("Zoom")
 
-    func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
-        [Self.toolsItem, .space, Self.colorItem, .space, Self.widthItem]
-    }
-
-    func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
-        toolbarDefaultItemIdentifiers(toolbar)
-    }
+    func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { [Self.zoomItem] }
+    func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { [Self.zoomItem] }
 
     func toolbar(
         _ toolbar: NSToolbar, itemForItemIdentifier identifier: NSToolbarItem.Identifier,
         willBeInsertedIntoToolbar flag: Bool
     ) -> NSToolbarItem? {
-        switch identifier {
-        case Self.toolsItem:
-            let group = NSToolbarItemGroup(
-                itemIdentifier: identifier,
-                images: Tool.allCases.map {
-                    NSImage(systemSymbolName: $0.symbolName, accessibilityDescription: $0.name)!
-                },
-                selectionMode: .selectOne, labels: Tool.allCases.map(\.name),
-                target: self, action: #selector(chooseTool))
-            group.selectedIndex = Tool.allCases.firstIndex(of: settings.tool)!
-            for (item, tool) in zip(group.subitems, Tool.allCases) { item.toolTip = tool.name }
-            group.label = "Tools"
-            return group
-        case Self.colorItem:
-            let well = NSColorWell(style: .default)
-            well.supportsAlpha = true
-            well.color = settings.foreground.color
-            well.target = self
-            well.action = #selector(chooseColor)
-            well.setAccessibilityLabel("Color")
-            well.widthAnchor.constraint(equalToConstant: 44).isActive = true
-            return item(identifier, label: "Color", view: well)
-        case Self.widthItem:
-            let slider = NSSlider(
-                value: Double(settings.width), minValue: Double(ToolSettings.widths.lowerBound),
-                maxValue: Double(ToolSettings.widths.upperBound), target: self, action: #selector(chooseWidth))
-            slider.setAccessibilityLabel("Line width")
-            slider.widthAnchor.constraint(equalToConstant: 140).isActive = true
-            return item(identifier, label: "Line Width", view: slider)
-        default:
-            return nil
+        guard identifier == Self.zoomItem else { return nil }
+        let names = ["Zoom Out", "Zoom to Fit", "Zoom In"]
+        let symbols = ["minus.magnifyingglass", "arrow.up.left.and.down.right.magnifyingglass", "plus.magnifyingglass"]
+        let group = NSToolbarItemGroup(
+            itemIdentifier: identifier,
+            images: zip(symbols, names).map { NSImage(systemSymbolName: $0, accessibilityDescription: $1)! },
+            selectionMode: .momentary, labels: names, target: self, action: #selector(changeZoom))
+        for (item, name) in zip(group.subitems, names) { item.toolTip = name }
+        group.label = "Zoom"
+        return group
+    }
+
+    @objc private func changeZoom(_ sender: NSToolbarItemGroup) {
+        switch sender.selectedIndex {
+        case 0: zoomOut(sender)
+        case 1: zoomToFit(sender)
+        default: zoomIn(sender)
         }
-    }
-
-    private func item(_ identifier: NSToolbarItem.Identifier, label: String, view: NSView) -> NSToolbarItem {
-        let item = NSToolbarItem(itemIdentifier: identifier)
-        item.label = label
-        item.toolTip = label
-        item.view = view
-        return item
-    }
-
-    @objc private func chooseTool(_ sender: NSToolbarItemGroup) {
-        settings.tool = Tool.allCases[sender.selectedIndex]
-    }
-
-    @objc private func chooseColor(_ sender: NSColorWell) {
-        settings.foreground = Pixel(sender.color)
-    }
-
-    @objc private func chooseWidth(_ sender: NSSlider) {
-        settings.width = sender.integerValue
     }
 }

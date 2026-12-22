@@ -79,6 +79,14 @@ public struct Layer: Identifiable, Equatable, Sendable {
         transform.layerPixel(at: canvasPoint, size: bitmap.size)
     }
 
+    /// Where the corners of part of the layer are on the canvas, going around it.
+    /// `area` is in the layer's own pixels.
+    public func canvasCorners(of area: PixelRect) -> [CGPoint] {
+        [(area.x, area.y), (area.maxX, area.y), (area.maxX, area.maxY), (area.x, area.maxY)].map {
+            transform.canvasPoint(at: CGPoint(x: $0.0, y: $0.1), size: bitmap.size)
+        }
+    }
+
     /// A copy with its own identity.
     public func duplicated(name: String) -> Layer {
         Layer(

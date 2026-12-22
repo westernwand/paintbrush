@@ -5,33 +5,20 @@ import AppKit
 import Observation
 import PaintCore
 
-/// The tools that work so far. Milestone 3 adds the rest.
-enum Tool: CaseIterable {
-    case brush, eraser
-
-    var name: String {
-        switch self {
-        case .brush: "Brush"
-        case .eraser: "Eraser"
-        }
-    }
-
-    var symbolName: String {
-        switch self {
-        case .brush: "paintbrush.pointed"
-        case .eraser: "eraser"
-        }
-    }
-}
-
-/// The chosen tool, colours and line width, shared by every window.
+/// The chosen tool, colours and options, shared by every window.
 @Observable
 final class ToolSettings {
     static let shared = ToolSettings()
 
     static let widths = 1...50
+    static let toolWillChange = Notification.Name("ToolSettings.toolWillChange")
 
-    var tool = Tool.brush
+    var tool = Tool.brush {
+        willSet {
+            // Lets each canvas finish what the old tool was doing.
+            if newValue != tool { NotificationCenter.default.post(name: Self.toolWillChange, object: self) }
+        }
+    }
     var foreground = Pixel.black
     var background = Pixel.white
     var width = 5 {
@@ -40,13 +27,16 @@ final class ToolSettings {
             if width != limited { width = limited }
         }
     }
+    var fillStyle = FillStyle.outline
+    /// How different a colour can be and still be filled, from 0 to 255.
+    var tolerance = 0
+    /// Where the eyedropper looks.
+    var colorSource = ColorSource.allLayers
+    /// Leaves out the background colour when moving or pasting a selection.
+    var selectionOmitsBackground = false
 
-    /// What the current tool puts on the canvas.
-    var paint: Paint {
-        switch tool {
-        case .brush: .color(foreground)
-        case .eraser: .erase
-        }
+    func swapColors() {
+        (foreground, background) = (background, foreground)
     }
 }
 

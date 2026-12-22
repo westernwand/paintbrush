@@ -35,6 +35,7 @@ final class CanvasScrollView: NSScrollView {
     private func zoomChanged() {
         // The grid and checkerboard depend on the zoom level.
         documentView?.needsDisplay = true
+        (documentView as? CanvasView)?.updateOverlay()
         onZoom?(magnification)
     }
 
@@ -43,19 +44,22 @@ final class CanvasScrollView: NSScrollView {
         return NSPoint(x: visible.midX, y: visible.midY)
     }
 
-    func setZoom(_ zoom: CGFloat) {
-        setMagnification(min(max(zoom, minMagnification), maxMagnification), centeredAt: visibleCentre)
+    /// Zooms around a canvas position, or the middle of the view.
+    func setZoom(_ zoom: CGFloat, around point: NSPoint? = nil) {
+        setMagnification(min(max(zoom, minMagnification), maxMagnification), centeredAt: point ?? visibleCentre)
         zoomChanged()
     }
 
-    @objc func zoomIn(_ sender: Any?) {
+    func stepZoom(zoomIn: Bool, around point: NSPoint? = nil) {
         // The margin skips a step that is practically the current level.
-        setZoom(Self.zoomSteps.first { $0 > magnification * 1.01 } ?? maxMagnification)
+        let zoom = zoomIn
+            ? Self.zoomSteps.first { $0 > magnification * 1.01 } ?? maxMagnification
+            : Self.zoomSteps.last { $0 < magnification * 0.99 } ?? minMagnification
+        setZoom(zoom, around: point)
     }
 
-    @objc func zoomOut(_ sender: Any?) {
-        setZoom(Self.zoomSteps.last { $0 < magnification * 0.99 } ?? minMagnification)
-    }
+    @objc func zoomIn(_ sender: Any?) { stepZoom(zoomIn: true) }
+    @objc func zoomOut(_ sender: Any?) { stepZoom(zoomIn: false) }
 
     @objc func zoomToActualSize(_ sender: Any?) { setZoom(1) }
 

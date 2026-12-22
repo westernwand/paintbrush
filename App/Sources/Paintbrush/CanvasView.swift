@@ -6,10 +6,11 @@ import PaintCore
 
 /// Shows a document's image and draws on it with the mouse. One image pixel is one
 /// point, and the scroll view around it does the zooming.
-final class CanvasView: NSView {
+final class CanvasView: NSView, NSMenuItemValidation {
     // This is a cycle, which the document breaks when it closes.
     private let document: ImageDocument
-    private let settings: ToolSettings
+    let tools: ToolController
+    private let overlay: SelectionOverlay
 
     var showsGrid = UserDefaults.standard.bool(forKey: "ShowPixelGrid") {
         didSet {
@@ -23,13 +24,31 @@ final class CanvasView: NSView {
 
     init(document: ImageDocument, settings: ToolSettings = .shared) {
         self.document = document
-        self.settings = settings
+        tools = ToolController(document: document, settings: settings)
+        overlay = SelectionOverlay(frame: NSRect(document.contents.bounds))
         super.init(frame: NSRect(document.contents.bounds))
+        addSubview(overlay)
         clipsToBounds = true
         setAccessibilityElement(true)
         setAccessibilityRole(.image)
         setAccessibilityLabel("Canvas")
         document.onChange = { [weak self] in self?.imageChanged(in: $0) }
+        document.willPerformCommand = { [weak self] in self?.tools.finishPending() }
+        document.willUndoOrRedo = { [weak self] in self?.tools.cancelPending() }
+        document.didUndoOrRedo = { [weak self] in self?.tools.deselect() }
+        tools.onSelectionChange = { [weak self] in self?.updateOverlay() }
+        tools.mousePosition = { [weak self] in self?.mousePosition }
+        tools.requestText = { [weak self] in
+            guard let window = self?.window else { return }
+            TextEntrySheet.show(on: window, color: settings.foreground, completion: $0)
+        }
+        tools.zoom = { [weak self] zoomIn, point in
+            (self?.enclosingScrollView as? CanvasScrollView)?.stepZoom(zoomIn: zoomIn, around: point)
+        }
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(toolWillChange), name: ToolSettings.toolWillChange, object: settings)
+        addTrackingArea(NSTrackingArea(
+            rect: .zero, options: [.mouseMoved, .activeInKeyWindow, .inVisibleRect], owner: self))
     }
 
     required init?(coder: NSCoder) { fatalError("Not used") }
@@ -45,6 +64,7 @@ final class CanvasView: NSView {
         if frame.size != NSSize(width: size.width, height: size.height) {
             setFrameSize(NSSize(width: size.width, height: size.height))
             needsDisplay = true
+            updateOverlay()
         } else {
             setNeedsDisplay(NSRect(area).insetBy(dx: -smoothingMargin, dy: -smoothingMargin))
         }
@@ -106,53 +126,181 @@ final class CanvasView: NSView {
         context.fill(lines)
     }
 
-    // MARK: Mouse
+    // MARK: Selection outline
 
-    override func resetCursorRects() {
-        addCursorRect(visibleRect, cursor: .crosshair)
+    /// Call this when the selection or the zoom level changes.
+    func updateOverlay() {
+        overlay.frame = bounds
+        let corners = tools.selection.map { document.contents.activeLayer.canvasCorners(of: $0.area) }
+        overlay.show(corners, zoom: zoom)
     }
 
-    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { false }
+    // MARK: Mouse
+
+    /// The mouse's position on the canvas, if it is over the visible part.
+    private var mousePosition: CGPoint? {
+        guard let window else { return nil }
+        let point = convert(window.mouseLocationOutsideOfEventStream, from: nil)
+        return visibleRect.contains(point) ? point : nil
+    }
+
+    private func position(of event: NSEvent) -> CGPoint { convert(event.locationInWindow, from: nil) }
+
+    @objc private func toolWillChange(_ notification: Notification) {
+        tools.finishPending()
+        tools.deselect()
+        // The new tool has its own cursor. Ask again once it is in place.
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            window?.invalidateCursorRects(for: self)
+        }
+    }
+
+    override func resetCursorRects() {
+        addCursorRect(visibleRect, cursor: tools.settings.tool.cursor)
+    }
+
+    override func mouseMoved(with event: NSEvent) { tools.mouseMoved(to: position(of: event)) }
 
     override func mouseDown(with event: NSEvent) {
-        guard let window, beginStroke(at: convert(event.locationInWindow, from: nil)) else {
+        guard let window else { return }
+        window.makeFirstResponder(self)
+        guard tools.mouseDown(at: position(of: event), modifiers: event.modifierFlags) else {
             NSSound.beep()
             return
         }
+        guard tools.isDragging else { return }
         // Handle the whole drag here, so that no menu command can run in the middle.
-        window.trackEvents(
-            matching: [.leftMouseDragged, .leftMouseUp], timeout: .infinity, mode: .eventTracking
-        ) { event, stop in
-            guard let event, event.type == .leftMouseDragged else {
-                stop.pointee = true
-                return
+        var last = position(of: event)
+        var nextTick = Date.now.addingTimeInterval(0.02)
+        while true {
+            let next = window.nextEvent(
+                matching: [.leftMouseDragged, .leftMouseUp, .flagsChanged],
+                until: tools.needsTicks ? nextTick : .distantFuture, inMode: .eventTracking, dequeue: true)
+            if next?.type == .leftMouseUp { break }
+            if let next {
+                // Pressing Shift changes the shape even if the mouse stays still.
+                if next.type == .leftMouseDragged { last = position(of: next) }
+                tools.mouseDragged(to: last, modifiers: next.modifierFlags)
             }
-            self.continueStroke(to: self.convert(event.locationInWindow, from: nil))
+            if tools.needsTicks && Date.now >= nextTick {
+                tools.tick()
+                nextTick = max(nextTick.addingTimeInterval(0.02), Date.now)
+            }
         }
-        endStroke()
+        tools.mouseUp()
     }
 
-    private var stroke: BrushStroke?
+    // MARK: Keyboard
 
-    /// Starts painting at a canvas position. Returns false if the active layer can't be
-    /// drawn on.
-    func beginStroke(at point: CGPoint) -> Bool {
-        let layer = document.contents.activeLayer
-        guard layer.isVisible, !layer.isLocked, layer.pixel(at: point) != nil else { return false }
-        document.beginStep(settings.tool.name)
-        stroke = BrushStroke(on: layer.bitmap, paint: settings.paint, width: settings.width)
-        continueStroke(to: point)
+    override func keyDown(with event: NSEvent) {
+        let settings = tools.settings
+        let isPlain = event.modifierFlags.isDisjoint(with: [.command, .control, .option])
+        guard isPlain, let key = event.charactersIgnoringModifiers?.lowercased().first else {
+            return super.keyDown(with: event)
+        }
+        switch key {
+        case "\u{1b}":
+            if !tools.cancelPending() { tools.deselect() }
+        case "\u{7f}", "\u{f728}":  // Delete and Forward Delete
+            if !tools.deleteSelection() { NSSound.beep() }
+        case "[": settings.width -= 1
+        case "]": settings.width += 1
+        case "x": settings.swapColors()
+        default:
+            guard let tool = Tool.allCases.first(where: { $0.key == key }) else {
+                return super.keyDown(with: event)
+            }
+            settings.tool = tool
+        }
+    }
+
+    // MARK: Menu commands
+
+    /// Undo first abandons a curve or text that isn't finished.
+    @objc func undo(_ sender: Any?) {
+        if !tools.cancelPending() { document.undoManager?.undo() }
+    }
+
+    @objc func redo(_ sender: Any?) {
+        tools.cancelPending()
+        document.undoManager?.redo()
+    }
+
+    @objc func copy(_ sender: Any?) {
+        if !copySelection(to: .general) { NSSound.beep() }
+    }
+
+    func copySelection(to pasteboard: NSPasteboard) -> Bool {
+        guard let pixels = tools.selectedPixels, let data = try? ImageFile.encode(pixels, as: .png) else {
+            return false
+        }
+        pasteboard.clearContents()
+        pasteboard.setData(data, forType: .png)
+        // Some older apps only accept TIFF.
+        if let tiff = try? ImageFile.encode(pixels, as: .tiff) { pasteboard.setData(tiff, forType: .tiff) }
         return true
     }
 
-    func continueStroke(to point: CGPoint) {
-        guard stroke != nil, let pixel = document.contents.activeLayer.pixel(at: point) else { return }
-        document.draw { stroke!.move(to: pixel, on: &$0) }
+    @objc func cut(_ sender: Any?) {
+        // Don't delete anything that couldn't be copied.
+        guard copySelection(to: .general) else { return NSSound.beep() }
+        if !tools.deleteSelection(named: "Cut") { NSSound.beep() }
     }
 
-    func endStroke() {
-        stroke = nil
-        document.endStep()
+    @objc func delete(_ sender: Any?) {
+        if !tools.deleteSelection() { NSSound.beep() }
+    }
+
+    @objc func paste(_ sender: Any?) {
+        guard let pixels = Self.pixels(on: .general) else { return NSSound.beep() }
+        // The top-left corner of what is visible, as in the original.
+        let corner = visibleRect.intersection(bounds).origin
+        if !tools.paste(pixels, at: corner) { NSSound.beep() }
+    }
+
+    static func pixels(on pasteboard: NSPasteboard) -> Bitmap? {
+        for type in [NSPasteboard.PasteboardType.png, .tiff] {
+            if let data = pasteboard.data(forType: type), let pixels = try? ImageFile.decode(data) {
+                return pixels
+            }
+        }
+        // An image file copied in Finder, for example.
+        guard let image = NSImage(pasteboard: pasteboard), let data = image.tiffRepresentation else { return nil }
+        return try? ImageFile.decode(data)
+    }
+
+    override func selectAll(_ sender: Any?) { tools.selectAll() }
+
+    @objc func deselect(_ sender: Any?) { tools.deselect() }
+
+    @objc func clearImage(_ sender: Any?) {
+        let layer = document.contents.activeLayer
+        guard layer.isVisible, !layer.isLocked else { return NSSound.beep() }
+        document.perform("Clear Image") { document in
+            document.draw { bitmap in
+                bitmap.fill(bitmap.bounds, with: .clear)
+                return bitmap.bounds
+            }
+        }
+        tools.deselect()
+    }
+
+    func validateMenuItem(_ item: NSMenuItem) -> Bool {
+        switch item.action {
+        case #selector(undo):
+            item.title = tools.hasPendingWork ? "Undo" : document.undoManager?.undoMenuItemTitle ?? "Undo"
+            return tools.hasPendingWork || document.undoManager?.canUndo == true
+        case #selector(redo):
+            item.title = document.undoManager?.redoMenuItemTitle ?? "Redo"
+            return document.undoManager?.canRedo == true
+        case #selector(cut), #selector(copy(_:)), #selector(delete), #selector(deselect):
+            return tools.selection != nil
+        case #selector(paste):
+            return NSImage.canInit(with: .general)
+        default:
+            return true
+        }
     }
 }
 

@@ -9,7 +9,7 @@ enum MainMenu {
 
     static func make() -> NSMenu {
         let main = NSMenu()
-        for menu in [app(), file(), edit(), view(), window(), help()] {
+        for menu in [app(), file(), edit(), format(), view(), window(), help()] {
             let item = NSMenuItem()
             item.submenu = menu
             main.addItem(item)
@@ -55,14 +55,57 @@ enum MainMenu {
 
     private static func edit() -> NSMenu {
         menu("Edit", [
-            item("Undo", Selector(("undo:")), "z"),
-            item("Redo", Selector(("redo:")), "z", [.command, .shift]),
+            item("Undo", #selector(CanvasView.undo), "z"),
+            item("Redo", #selector(CanvasView.redo), "z", [.command, .shift]),
             .separator(),
             item("Cut", #selector(NSText.cut), "x"),
             item("Copy", #selector(NSText.copy(_:)), "c"),
             item("Paste", #selector(NSText.paste), "v"),
+            item("Delete", #selector(NSText.delete)),
+            .separator(),
             item("Select All", #selector(NSText.selectAll), "a"),
+            item("Deselect", #selector(CanvasView.deselect), "d"),
+            .separator(),
+            item("Clear Image", #selector(CanvasView.clearImage)),
         ])
+    }
+
+    /// Styles for the text being typed into the text tool's sheet.
+    private static func format() -> NSMenu {
+        menu("Format", [
+            fontItem("Show Fonts", #selector(NSFontManager.orderFrontFontPanel), "t"),
+            fontItem("Bold", #selector(NSFontManager.addFontTrait), "b", tag: Int(NSFontTraitMask.boldFontMask.rawValue)),
+            fontItem("Italic", #selector(NSFontManager.addFontTrait), "i", tag: Int(NSFontTraitMask.italicFontMask.rawValue)),
+            item("Underline", #selector(NSText.underline), "u"),
+            .separator(),
+            submenu(menu("Kern", [
+                item("Use Default", #selector(NSTextView.useStandardKerning)),
+                item("Use None", #selector(NSTextView.turnOffKerning)),
+                item("Tighten", #selector(NSTextView.tightenKerning)),
+                item("Loosen", #selector(NSTextView.loosenKerning)),
+            ])),
+            submenu(menu("Ligatures", [
+                item("Use Default", #selector(NSTextView.useStandardLigatures)),
+                item("Use None", #selector(NSTextView.turnOffLigatures)),
+                item("Use All", #selector(NSTextView.useAllLigatures)),
+            ])),
+            submenu(menu("Baseline", [
+                item("Use Default", #selector(NSText.unscript)),
+                item("Superscript", #selector(NSText.superscript)),
+                item("Subscript", #selector(NSText.`subscript`)),
+                item("Raise", #selector(NSTextView.raiseBaseline)),
+                item("Lower", #selector(NSTextView.lowerBaseline)),
+            ])),
+            .separator(),
+            item("Show Colors", #selector(NSApplication.orderFrontColorPanel), "c", [.command, .shift]),
+        ])
+    }
+
+    private static func fontItem(_ title: String, _ action: Selector, _ key: String, tag: Int = 0) -> NSMenuItem {
+        let result = item(title, action, key)
+        result.target = NSFontManager.shared
+        result.tag = tag
+        return result
     }
 
     private static func view() -> NSMenu {

@@ -100,6 +100,14 @@ public struct LayerTransform: Hashable, Sendable {
             height: whole((centreY + reachY).rounded(.up)) - top)
     }
 
+    /// Where a position on a layer of the given size is on the canvas.
+    func canvasPoint(at point: CGPoint, size: PixelSize) -> CGPoint {
+        let (sin, cos) = sineAndCosine
+        let halfWidth = Double(size.width) / 2, halfHeight = Double(size.height) / 2
+        let dx = (point.x - halfWidth) * scaleX, dy = (point.y - halfHeight) * scaleY
+        return CGPoint(x: x + halfWidth + dx * cos - dy * sin, y: y + halfHeight + dx * sin + dy * cos)
+    }
+
     /// The pixel of a layer of the given size that is under a canvas position.
     func layerPixel(at point: CGPoint, size: PixelSize) -> PixelPoint? {
         guard isDrawable else { return nil }

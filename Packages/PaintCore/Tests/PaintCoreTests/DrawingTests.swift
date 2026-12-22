@@ -340,3 +340,46 @@ private func bitmap(_ rows: [String]) -> Bitmap {
     #expect(doc.color(at: point(0, 1), from: .activeLayer) == .clear)
     #expect(doc.color(at: point(3, 0), from: .allLayers) == nil)
 }
+
+// MARK: Selections
+
+@Test func croppingAndStamping() throws {
+    var bitmap = Bitmap(width: 4, height: 3, fill: .white)
+    bitmap[2, 1] = red
+    let part = try #require(bitmap.cropped(to: PixelRect(x: 2, y: 1, width: 9, height: 9)))
+    #expect(part.size == PixelSize(width: 2, height: 2) && part[0, 0] == red)
+    #expect(bitmap.cropped(to: PixelRect(x: 4, y: 0, width: 1, height: 1)) == nil)
+
+    var target = Bitmap(width: 4, height: 3)
+    #expect(target.stamp(part, at: point(-1, 2)) == PixelRect(x: 0, y: 2, width: 1, height: 1))
+    #expect(target[0, 2] == .white && target[1, 2] == .clear)
+    #expect(target.stamp(part.removing(.white), at: point(1, 0)) == PixelRect(x: 1, y: 0, width: 2, height: 2))
+    #expect(target[1, 0] == red && target[2, 0] == .clear)
+}
+
+@Test func visibleBoundsSkipTransparentEdges() {
+    var bitmap = Bitmap(width: 9, height: 7)
+    #expect(bitmap.visibleBounds == nil)
+    bitmap[2, 5] = red
+    bitmap[6, 3] = seeThrough
+    #expect(bitmap.visibleBounds == PixelRect(x: 2, y: 3, width: 5, height: 3))
+}
+
+@Test func layerCornersMatchPixelPositions() {
+    let layer = Layer(
+        name: "A", content: .raster(Bitmap(width: 10, height: 6)),
+        transform: LayerTransform(x: 3, y: 4, scaleX: 2, scaleY: -1.5, rotation: 0.4))
+    let corners = layer.canvasCorners(of: PixelRect(x: 2, y: 1, width: 1, height: 1))
+    let middle = CGPoint(x: (corners[0].x + corners[2].x) / 2, y: (corners[0].y + corners[2].y) / 2)
+    #expect(layer.pixel(at: middle) == point(2, 1))
+}
+
+@Test func openStepsAreNotSettled() {
+    var editor = DocumentEditor(PaintDocument(size: PixelSize(width: 2, height: 2)))
+    let before = editor.document
+    editor.beginStep("Curve")
+    editor.modify { $0.draw { $0.floodFill(from: point(0, 0), with: .color(red)) } }
+    #expect(editor.settledDocument == before)
+    editor.endStep()
+    #expect(editor.settledDocument == editor.document && editor.document != before)
+}

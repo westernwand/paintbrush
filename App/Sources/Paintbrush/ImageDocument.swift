@@ -15,6 +15,10 @@ final class ImageDocument: NSDocument {
 
     /// Called with the canvas area to redraw after every change.
     var onChange: ((PixelRect) -> Void)?
+    /// Called before a menu command changes the document, so that tools can finish.
+    var willPerformCommand: (() -> Void)?
+    var willUndoOrRedo: (() -> Void)?
+    var didUndoOrRedo: (() -> Void)?
 
     var contents: PaintDocument { editor.document }
 
@@ -42,6 +46,7 @@ final class ImageDocument: NSDocument {
     /// Makes a change as one undo step. Returns false if nothing changed.
     @discardableResult
     func perform(_ name: String, _ change: (inout PaintDocument) -> Void) -> Bool {
+        willPerformCommand?()
         beginStep(name)
         editor.modify(change)
         let area = editor.document.bounds
@@ -68,6 +73,11 @@ final class ImageDocument: NSDocument {
         finishStep()
     }
 
+    /// Abandons the open step, and puts the canvas back as it was.
+    func cancelStep() {
+        redraw(editor.cancelStep())
+    }
+
     private var stepName = ""
 
     @discardableResult
@@ -77,24 +87,32 @@ final class ImageDocument: NSDocument {
             // The editor may have forgotten old steps to save memory. This makes the
             // Undo menu forget them too.
             undoManager.levelsOfUndo = editor.undoCount
+            // Each step is its own group. Grouping by event would join quick steps.
+            undoManager.groupsByEvent = false
+            undoManager.beginUndoGrouping()
             undoManager.registerUndo(withTarget: self) { $0.undoStep() }
             undoManager.setActionName(stepName)
+            undoManager.endUndoGrouping()
         }
         return area
     }
 
     private func undoStep() {
+        willUndoOrRedo?()
         guard let name = editor.undoName, let area = editor.undo() else { return }
         undoManager?.registerUndo(withTarget: self) { $0.redoStep() }
         undoManager?.setActionName(name)
         redraw(area)
+        didUndoOrRedo?()
     }
 
     private func redoStep() {
+        willUndoOrRedo?()
         guard let name = editor.redoName, let area = editor.redo() else { return }
         undoManager?.registerUndo(withTarget: self) { $0.undoStep() }
         undoManager?.setActionName(name)
         redraw(area)
+        didUndoOrRedo?()
     }
 
     private func redraw(_ area: PixelRect) {
@@ -109,7 +127,8 @@ final class ImageDocument: NSDocument {
     // MARK: Files
 
     override func fileWrapper(ofType typeName: String) throws -> FileWrapper {
-        try projectFile.write(contents)
+        // Leave out text or a curve that is still being placed.
+        try projectFile.write(editor.settledDocument)
     }
 
     // AppKit marks reading as safe on any thread, but only reads in the background for
@@ -168,7 +187,7 @@ final class ImageDocument: NSDocument {
         guard let format = ExportFormat(fileExtension: url.pathExtension) else {
             throw FileError.cannotEncode
         }
-        try format.data(for: contents).write(to: url, options: .atomic)
+        try format.data(for: editor.settledDocument).write(to: url, options: .atomic)
     }
 }
 

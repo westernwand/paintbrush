@@ -61,16 +61,19 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - A starter toolbar with the brush, eraser, color and line width, so the app can be tried early (done). Milestone 3 adds the other tools, and Milestone 5 the real palette.
 - `scripts/build-app.sh` builds the app bundle and signs it ad hoc (done).
 
-## Milestone 3: tool parity with legacy
-- Pencil/brush, eraser, line, curve, rectangle, rounded rectangle, ellipse (stroke / fill / both).
-- Fill bucket (with an adjustable tolerance, unlike the legacy hard-coded 0), eyedropper (current layer or all layers), airbrush, zoom.
-- Text tool, same behaviour as legacy:
+## Milestone 3: tool parity with legacy (built, needs trying out by hand)
+- Pencil/brush, eraser, line, curve, rectangle, rounded rectangle, ellipse (stroke / fill / both) (done). As in the original, Shift snaps lines and shapes, Option swaps the two colors, and a curve takes three drags.
+- Fill bucket (with an adjustable tolerance, unlike the legacy hard-coded 0), eyedropper (current layer or all layers), airbrush, zoom (done).
+- Text tool, same behaviour as legacy (done):
   - Click the canvas to open a text-entry sheet with a rich-text box and the system Font and Color panels.
-  - The box supports any font and size, mixed bold/italic/underline/colors, kerning, ligatures, baseline and multi-line text.
+  - The box supports any font and size, mixed bold/italic/underline/colors, kerning, ligatures, baseline and multi-line text. The Format menu has the styles.
   - "Place…" previews the text under the cursor, and a click stamps it into the active layer as pixels. It can't be edited after that; undo removes it.
-  - Fix the legacy preview bug, where the text didn't appear until the mouse moved.
-- Rectangle selection with real alpha: move, Option-drag to copy. The legacy color-key "transparent selection" mode is kept as an option.
-- "Clear Image" (clears the current layer) as a menu command, replacing the bomb tool.
+  - The legacy preview bug, where the text didn't appear until the mouse moved, is fixed.
+- Rectangle selection with real alpha: move, Option-drag to copy, cut, copy, paste and delete. The legacy color-key "transparent selection" mode is kept as an option (done).
+  - Moving leaves a transparent hole, not the background color.
+  - Each move is its own undo step. The original made one step of everything until you clicked elsewhere.
+- "Clear Image" (clears the current layer) as a menu command, replacing the bomb tool (done).
+- A tool palette at the side of the window, with colors and the chosen tool's options (done). Each tool has a letter key, `[` and `]` change the width, and X swaps the colors. Milestone 5 refines its look.
 
 ## Milestone 4: layers UI
 - Layers panel, hidden until first use or when a layered file is opened.

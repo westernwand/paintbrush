@@ -42,6 +42,9 @@ public struct DocumentEditor: Sendable {
     public var undoName: String? { canUndo ? undoSteps.last?.name : nil }
     public var redoName: String? { canRedo ? redoSteps.last?.name : nil }
 
+    /// The document without the changes of a step that is still open. Save this one.
+    public var settledDocument: PaintDocument { openStep?.before ?? document }
+
     /// Makes a layer active. This isn't an undo step, and it keeps the redo history.
     @discardableResult
     public mutating func activate(_ id: Layer.ID) -> Bool {

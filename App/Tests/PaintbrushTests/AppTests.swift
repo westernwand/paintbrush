@@ -7,31 +7,22 @@ import Testing
 import UniformTypeIdentifiers
 @testable import Paintbrush
 
-private let red = Pixel(red: 255, green: 0, blue: 0)
-private let small = PixelSize(width: 40, height: 30)
+let red = Pixel(red: 255, green: 0, blue: 0)
+let small = PixelSize(width: 40, height: 30)
 
-private func makeDocument(_ contents: PaintDocument = PaintDocument(size: small)) -> ImageDocument {
+func makeDocument(_ contents: PaintDocument = PaintDocument(size: small)) -> ImageDocument {
     _ = NSApplication.shared
     let document = ImageDocument()
     document.replaceContents(contents)
     return document
 }
 
-private func makeSettings(_ tool: Tool = .brush, width: Int = 1) -> ToolSettings {
+func makeSettings(_ tool: Tool = .brush, width: Int = 1) -> ToolSettings {
     let settings = ToolSettings()
     settings.tool = tool
     settings.foreground = red
     settings.width = width
     return settings
-}
-
-/// Undo steps made in one turn of the event loop normally join together. This keeps
-/// them apart, as separate clicks would be.
-private func step(_ document: ImageDocument, _ body: () -> Void) {
-    document.undoManager!.groupsByEvent = false
-    document.undoManager!.beginUndoGrouping()
-    body()
-    document.undoManager!.endUndoGrouping()
 }
 
 private func temporaryFolder() throws -> URL {
@@ -45,11 +36,9 @@ struct AppTests {
     @Test func paintingUndoesAndRedoes() throws {
         let document = makeDocument()
         let canvas = CanvasView(document: document, settings: makeSettings())
-        step(document) {
-            #expect(canvas.beginStroke(at: CGPoint(x: 2.5, y: 3.9)))
-            canvas.continueStroke(to: CGPoint(x: 9.1, y: 3.2))
-            canvas.endStroke()
-        }
+        #expect(canvas.tools.mouseDown(at: CGPoint(x: 2.5, y: 3.9)))
+        canvas.tools.mouseDragged(to: CGPoint(x: 9.1, y: 3.2))
+        canvas.tools.mouseUp()
         #expect(document.flattened[2, 3] == red && document.flattened[9, 3] == red)
         #expect(document.flattened[10, 3] == .white)
 
@@ -66,8 +55,8 @@ struct AppTests {
     @Test func theEraserMakesPixelsTransparent() {
         let document = makeDocument()
         let canvas = CanvasView(document: document, settings: makeSettings(.eraser))
-        #expect(canvas.beginStroke(at: CGPoint(x: 1, y: 1)))
-        canvas.endStroke()
+        #expect(canvas.tools.mouseDown(at: CGPoint(x: 1, y: 1)))
+        canvas.tools.mouseUp()
         #expect(document.flattened[1, 1] == .clear)
     }
 
@@ -76,7 +65,7 @@ struct AppTests {
         contents.update(contents.activeLayerID) { $0.isLocked = true }
         let document = makeDocument(contents)
         let canvas = CanvasView(document: document, settings: makeSettings())
-        #expect(!canvas.beginStroke(at: CGPoint(x: 1, y: 1)))
+        #expect(!canvas.tools.mouseDown(at: CGPoint(x: 1, y: 1)))
         #expect(!document.undoManager!.canUndo)
     }
 
@@ -85,8 +74,8 @@ struct AppTests {
         contents.update(contents.activeLayerID) { $0.transform.x = 10 }
         let document = makeDocument(contents)
         let canvas = CanvasView(document: document, settings: makeSettings())
-        _ = canvas.beginStroke(at: CGPoint(x: 15, y: 5))
-        canvas.endStroke()
+        _ = canvas.tools.mouseDown(at: CGPoint(x: 15, y: 5))
+        canvas.tools.mouseUp()
         #expect(document.flattened[15, 5] == red)
         #expect(document.contents.activeLayer.bitmap[5, 5] == red)
     }

@@ -2,7 +2,7 @@
 
 A simple paint app for macOS, written in Swift. It's a spiritual successor to [Paintbrush](https://sourceforge.net/projects/paintbrush/) by Michael Schreiber, with layers and real transparency added.
 
-> **Status: early development.** There's nothing to download yet, but you can build the app and paint with the brush and eraser. [PLAN.md](PLAN.md) shows what's planned and what's done.
+> **Status: early development.** There's nothing to download yet, but you can build the app and paint with all of the original's tools. [PLAN.md](PLAN.md) shows what's planned and what's done.
 
 ## Planned for version 1
 
