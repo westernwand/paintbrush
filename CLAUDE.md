@@ -1,0 +1,37 @@
+# westernwand's Paintbrush
+
+A new Swift paint app for macOS, a spiritual successor to the original Paintbrush (sourceforge.net/p/paintbrush, by Michael Schreiber).
+
+## Start here
+- `PLAN.md` is the living plan and the source of truth for scope, milestones and decisions. Read it before starting work.
+- When a step is finished or a decision changes, update `PLAN.md` in the same commit.
+- Work through the milestones in order unless the user says otherwise.
+
+## Fixed decisions (change only if the user asks)
+- Name: **westernwand's Paintbrush**, always with a straight apostrophe (`'`), never `’`.
+- Bundle ID `io.github.westernwand.paintbrush`. Cask token `westernwands-paintbrush`. Swift package and executable `Paintbrush`.
+- Platform: macOS 27 minimum, Apple silicon (arm64) only, with no Intel builds and no availability checks for older macOS.
+- License: GPLv3. Keep the original copyright notices and credit the original app in CREDITS.md.
+- Native format: OpenRaster (`.ora`). PNG, JPEG, TIFF, BMP, GIF and HEIC are flattened exports.
+- v1 text tool behaves like the legacy one: placed text becomes pixels. Editable text layers come after v1.
+- Distribution is free:
+  - GitHub repo `westernwand/paintbrush`, plus the tap `westernwand/homebrew-tap` (cloned at `~/homebrew-tap`).
+  - The cask is ad-hoc signed. There is no Apple Developer Program account.
+  - Never strip quarantine automatically.
+
+## Toolchain constraints
+- This Mac has only the Command Line Tools (Swift 6.4, macOS 27.2 SDK), no full Xcode.
+- Everything must build and test with `swift build` / `swift test`:
+  - Build the interface in code. No `.xib`, storyboard or asset catalog (those need Xcode).
+  - Tests use Swift Testing (`import Testing`). XCTest is unavailable without Xcode.
+  - Use `iconutil` / `sips` for icons.
+
+## Repo layout
+- `legacy/`: original Paintbrush 2.x Objective-C (SVN r165). A **read-only reference** for porting behaviour. Never modify it; it's removed after feature parity (see PLAN.md).
+- `Packages/PaintCore/`: the engine (documents, layers, tools, file I/O).
+- `App/`: the Mac app (AppKit shell, SwiftUI panels).
+
+## History notes
+- Converted from SourceForge SVN with one commit per revision. Each converted commit has a `git-svn-id:` trailer naming the SVN path and revision.
+- The SVN side lines are archived as the tags `archive/svn-1.x`, `archive/svn-2.0` and `archive/svn-3.0`.
+- `git log --follow legacy/<file>` traces a file back through its SVN history.

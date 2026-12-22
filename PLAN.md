@@ -1,0 +1,106 @@
+# Plan: westernwand's Paintbrush, a Swift successor to Paintbrush
+
+This file is the project's living plan and its source of truth. When a decision changes or a step is finished, update this file in the same commit. Mark finished items `(done)`.
+
+The original SourceForge code now sits in `legacy/` (committed as a pure rename, history intact). It is a read-only reference: we port behaviour from it, not code structure. Layers and real transparency are new features designed into the engine from day one, but the default experience stays simple.
+
+## Repo layout
+- `legacy/`: original Paintbrush 2.x Objective-C, unchanged. It's temporary: it serves as the spec until the new app matches the old features, then it's removed (see "Retire legacy/").
+- Downsides of keeping `legacy/` in the meantime, and how we handle them:
+  - It clutters search results; exclude it in editor and ripgrep settings.
+  - GitHub would label the repo as Objective-C; mark it `linguist-vendored` in `.gitattributes`.
+  - Contributors might edit it by mistake; a `legacy/README.md` says "read-only reference, do not modify".
+  - It adds about 3.8 MB to the repo, which is negligible.
+- `Packages/PaintCore/`: a Swift package holding the drawing engine (documents, layers, tools, file I/O). It builds and tests with `swift test` and only needs the Command Line Tools, so work can start before Xcode is installed.
+- `App/`: the Mac app (AppKit shell, SwiftUI for panels and settings), with its interface built in code. It stays buildable with SwiftPM and the Command Line Tools, and Xcode is optional for debugging.
+- Root: `README.md`, `LICENSE` (GPLv3), `CREDITS.md` (credits Michael Schreiber's Paintbrush), `.gitignore`.
+
+## Milestone 0: setup
+- Commit the `legacy/` move (done).
+- Create the GitHub repos `westernwand/paintbrush` and `westernwand/homebrew-tap`, and push `main` (done). The old SVN side lines are archived as the tags `archive/svn-1.x`, `archive/svn-2.0` and `archive/svn-3.0`.
+- Add `PLAN.md` and `CLAUDE.md` (done).
+- Add the README, LICENSE, CREDITS and .gitignore.
+- Add `.gitattributes` with `legacy/** linguist-vendored`, plus a `legacy/README.md` marking it read-only.
+- Name: **westernwand's Paintbrush**. Bundle ID `io.github.westernwand.paintbrush`, Homebrew cask token `westernwands-paintbrush`, repo `westernwand/paintbrush`, Swift package and executable `Paintbrush`. Decided: minimum macOS 27 (Liquid Glass design; builds need the macOS 27 SDK, so Xcode 27 or its Command Line Tools locally and on CI runners), GPLv3, OpenRaster (`.ora`) as the native format, and Apple silicon (arm64) only: no Intel builds. macOS 27 doesn't run on Intel Macs anyway, so this costs no users.
+- Tooling: the installed Command Line Tools (Swift 6.4, macOS 27.2 SDK) already build SwiftUI/AppKit and run Swift Testing. Optional: `brew install gh` + `gh auth login` to manage releases from the terminal. Optional: full Xcode for the visual debugger, Instruments and SwiftUI previews.
+
+## Milestone 1: PaintCore engine (Swift 6, tested)
+- Document model: an ordered stack of layers. Each layer has its own RGBA bitmap (premultiplied, sRGB), position, scale/rotation, opacity, blend mode, visibility and lock.
+- In v1 every layer is a raster (pixel) layer. The layer type is designed so other kinds, such as editable text after v1, can be added without changing undo or the `.ora` format.
+- Compositor: flattens the visible layers over a transparent base for display and export. Redraws only the changed area.
+- Everything is transparency-aware: tools draw into the active layer, and the eraser erases to real alpha (and can lock alpha).
+- Undo: per-operation records (the changed pixel region of a layer, or a layer-stack change).
+- File I/O: native layered format OpenRaster (`.ora`), plus flattened PNG, JPEG, TIFF, BMP, GIF and HEIC via ImageIO, keeping alpha where the format supports it.
+- Unit tests use Swift Testing (`import Testing`). XCTest is avoided because it needs full Xcode. Tests cover: flood fill with tolerance, shape rasterization, airbrush spray, color picking, compositing and blend math, `.ora` round-trip.
+
+## Milestone 2: app shell
+- NSDocument app with autosave/Versions and UTType declarations (`.ora` as the native type).
+- Canvas view: Retina-correct, nearest-neighbor pixels at high zoom, pinch/fit zoom, centered canvas, optional grid.
+- Checkerboard behind transparent areas.
+- New-image dialog with a background choice: white, background color, or transparent.
+
+## Milestone 3: tool parity with legacy
+- Pencil/brush, eraser, line, curve, rectangle, rounded rectangle, ellipse (stroke / fill / both).
+- Fill bucket (with an adjustable tolerance, unlike the legacy hard-coded 0), eyedropper (current layer or all layers), airbrush, zoom.
+- Text tool, same behaviour as legacy:
+  - Click the canvas to open a text-entry sheet with a rich-text box and the system Font and Color panels.
+  - The box supports any font and size, mixed bold/italic/underline/colors, kerning, ligatures, baseline and multi-line text.
+  - "Place…" previews the text under the cursor, and a click stamps it into the active layer as pixels. It can't be edited after that; undo removes it.
+  - Fix the legacy preview bug, where the text didn't appear until the mouse moved.
+- Rectangle selection with real alpha: move, Option-drag to copy. The legacy color-key "transparent selection" mode is kept as an option.
+- "Clear Image" (clears the current layer) as a menu command, replacing the bomb tool.
+
+## Milestone 4: layers UI
+- Layers panel, hidden until first use or when a layered file is opened.
+- Add, duplicate, delete, reorder, rename, show/hide, lock.
+- Opacity and blend mode per layer.
+- Merge Down, Merge Visible, Flatten Image.
+- Add Layer from File, by menu or drag-and-drop. Paste as New Layer.
+- Free Transform on a layer or selection: scale, rotate, flip, with Shift to keep proportions. Resampling choice: nearest-neighbor or smooth.
+- Undo covers every layer operation.
+
+## Retire legacy/ (once Milestones 3–4 match the old features)
+- Check that every legacy tool and menu command has an equivalent in the new app, or a documented reason it was dropped.
+- Tag the last commit that contains it: `git tag legacy-reference`.
+- Remove the folder in a normal commit with `git rm -r legacy`, and drop its `.gitattributes` entry.
+- Never rewrite history to purge it: the converted SVN lineage and the `archive/svn-*` tags stay, and `git checkout legacy-reference` brings the code back.
+- Update CREDITS/README to point at the tag and the original SourceForge project.
+
+## Milestone 5: modern macOS UI
+- Tool palette with SF Symbols, foreground/background color wells with alpha, line width, and keyboard shortcuts per tool.
+- Dark Mode, toolbar, Settings window, full-screen, accessibility labels.
+
+## Milestone 6: image operations
+- Resize the image or canvas (affects all layers), flip/rotate the image or a layer, invert colors, crop to selection.
+- Copy/paste (copy merged or the current layer), including growing the canvas when pasting a larger image.
+- Export dialog with format, quality and a working alpha option. Warn when an export will flatten the layers.
+- Print support.
+
+## Milestone 7: ship on GitHub via Homebrew (free first)
+- Public GitHub repo. GitHub Actions' free macOS runners build and run `swift test` on every push.
+- Keep the whole app buildable with SwiftPM and the Command Line Tools: interface built in code, no `.xib` or storyboard files. This keeps the free build-from-source route open.
+- Release workflow on a version tag: build for Apple silicon only (arm64), ad-hoc sign with `codesign --force --deep -s -`, zip, and attach to the GitHub Release. Ad-hoc signing is free.
+- Own tap `westernwand/homebrew-tap` with `Casks/westernwands-paintbrush.rb`. Install with `brew install --cask westernwand/tap/westernwands-paintbrush`, which adds the tap automatically.
+- The release workflow updates the cask's version and sha256 in the tap automatically.
+- Cask contents:
+  - `url` pointing at GitHub Releases, plus `sha256`.
+  - `livecheck` with `:github_latest`.
+  - `depends_on macos:` set to macOS 27, plus `depends_on arch: :arm64`.
+  - A `zap` stanza that removes preferences, container and saved state.
+  - `caveats` explaining the first-launch approval.
+- First launch, unnotarized: macOS blocks the app once. Users approve it in System Settings, under Privacy & Security, with "Open Anyway". The README documents this, and quarantine is never stripped automatically.
+- Free alternative: a formula in the same tap that builds from source with `swift build`. It has no Gatekeeper prompt because local builds aren't quarantined. It's slower to install, and users link the app into /Applications once.
+- Updates: `brew upgrade`. Sparkle 2 is optional; its EdDSA update signing is free.
+- CI checks: `brew audit --cask --strict --online`, `brew style`, and a test install on the macOS runner.
+- Paid upgrade, if adoption warrants it ($99/yr Apple Developer Program): Developer ID signing and notarization. That gives a launch with no prompt and makes the app eligible for the official `homebrew/cask` repo, which rejects casks that fail Gatekeeper.
+- Later: localization (String Catalog), help book, tablet pressure, layer masks and adjustment layers.
+
+## After v1: editable text layers
+- A text layer kind that keeps its attributed text and layout, renders with Core Text and caches the result. It stays sharp when transformed.
+- Type directly on the canvas, and click a text layer to edit it again. A text inspector covers alignment, line spacing, box wrapping, an anti-aliasing on/off switch, and outline/shadow.
+- Rasterize Layer converts a text layer to pixels. Merging, flattening and flattened exports rasterize text automatically. Text layers get a "T" badge in the layers panel.
+- In `.ora`, each text layer is saved as its rendered PNG (readable by GIMP and Krita), with the editable text as our own metadata. First confirm the OpenRaster spec allows this.
+
+## Decisions needed
+- Whether to install full Xcode later for debugging and profiling (not needed to build, test or ship).
+- Free route: prebuilt cask (one-time approval) or build-from-source formula, or both.
