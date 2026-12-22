@@ -20,8 +20,10 @@ A new Swift paint app for macOS, a spiritual successor to the original Paintbrus
   - Never strip quarantine automatically.
 
 ## Toolchain constraints
-- This Mac has only the Command Line Tools (Swift 6.4, macOS 27.2 SDK), no full Xcode.
-- Everything must build and test with `swift build` / `swift test`:
+- The Command Line Tools (Swift 6.4, macOS 27.2 SDK) are the active toolchain. Don't switch it with `xcode-select -s`.
+- Xcode 27.3 is installed but optional, for Instruments, the view debugger and SwiftUI previews. To use it for one command, prefix `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`.
+- Run tests with `scripts/test.sh` (it passes arguments to `swift test`). Plain `swift test` fails intermittently with the Command Line Tools: `plugin for module 'TestingMacros' not found`.
+- Everything must build and test with the Command Line Tools alone:
   - Build the interface in code. No `.xib`, storyboard or asset catalog (those need Xcode).
   - Tests use Swift Testing (`import Testing`). XCTest is unavailable without Xcode.
   - Use `iconutil` / `sips` for icons.

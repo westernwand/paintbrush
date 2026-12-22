@@ -11,8 +11,9 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
   - GitHub would label the repo as Objective-C; mark it `linguist-vendored` in `.gitattributes`.
   - Contributors might edit it by mistake; a `legacy/README.md` says "read-only reference, do not modify".
   - It adds about 3.8 MB to the repo, which is negligible.
-- `Packages/PaintCore/`: a Swift package holding the drawing engine (documents, layers, tools, file I/O). It builds and tests with `swift test` and only needs the Command Line Tools, so work can start before Xcode is installed.
+- `Packages/PaintCore/`: a Swift package holding the drawing engine (documents, layers, tools, file I/O). It builds with `swift build`, tests with `scripts/test.sh`, and only needs the Command Line Tools.
 - `App/`: the Mac app (AppKit shell, SwiftUI for panels and settings), with its interface built in code. It stays buildable with SwiftPM and the Command Line Tools, and Xcode is optional for debugging.
+- `scripts/`: developer scripts. `scripts/test.sh` runs `swift test` and works around the Command Line Tools intermittently not finding the Swift Testing macro plugin.
 - Root: `README.md`, `LICENSE` (GPLv3), `CREDITS.md` (credits Michael Schreiber's Paintbrush), `.gitignore`.
 
 ## Milestone 0: setup
@@ -22,7 +23,7 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Add the README, LICENSE, CREDITS and .gitignore.
 - Add `.gitattributes` with `legacy/** linguist-vendored`, plus a `legacy/README.md` marking it read-only.
 - Name: **westernwand's Paintbrush**. Bundle ID `io.github.westernwand.paintbrush`, Homebrew cask token `westernwands-paintbrush`, repo `westernwand/paintbrush`, Swift package and executable `Paintbrush`. Decided: minimum macOS 27 (Liquid Glass design; builds need the macOS 27 SDK, so Xcode 27 or its Command Line Tools locally and on CI runners), GPLv3, OpenRaster (`.ora`) as the native format, and Apple silicon (arm64) only: no Intel builds. macOS 27 doesn't run on Intel Macs anyway, so this costs no users.
-- Tooling: the installed Command Line Tools (Swift 6.4, macOS 27.2 SDK) already build SwiftUI/AppKit and run Swift Testing. Optional: `brew install gh` + `gh auth login` to manage releases from the terminal. Optional: full Xcode for the visual debugger, Instruments and SwiftUI previews.
+- Tooling: the installed Command Line Tools (Swift 6.4, macOS 27.2 SDK) already build SwiftUI/AppKit and run Swift Testing. Optional: `brew install gh` + `gh auth login` to manage releases from the terminal. Xcode 27.3 is installed too (done), but stays optional: it's for the visual debugger, Instruments and SwiftUI previews, and the Command Line Tools remain the active toolchain.
 
 ## Milestone 1: PaintCore engine (Swift 6, tested)
 - Document model: an ordered stack of layers. Each layer has its own RGBA bitmap (premultiplied, sRGB), position, scale/rotation, opacity, blend mode, visibility and lock.
@@ -77,7 +78,7 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Print support.
 
 ## Milestone 7: ship on GitHub via Homebrew (free first)
-- Public GitHub repo. GitHub Actions' free macOS runners build and run `swift test` on every push.
+- Public GitHub repo. GitHub Actions' free macOS runners build and run `scripts/test.sh` on every push.
 - Keep the whole app buildable with SwiftPM and the Command Line Tools: interface built in code, no `.xib` or storyboard files. This keeps the free build-from-source route open.
 - Release workflow on a version tag: build for Apple silicon only (arm64), ad-hoc sign with `codesign --force --deep -s -`, zip, and attach to the GitHub Release. Ad-hoc signing is free.
 - Own tap `westernwand/homebrew-tap` with `Casks/westernwands-paintbrush.rb`. Install with `brew install --cask westernwand/tap/westernwands-paintbrush`, which adds the tap automatically.
@@ -102,5 +103,4 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - In `.ora`, each text layer is saved as its rendered PNG (readable by GIMP and Krita), with the editable text as our own metadata. First confirm the OpenRaster spec allows this.
 
 ## Decisions needed
-- Whether to install full Xcode later for debugging and profiling (not needed to build, test or ship).
 - Free route: prebuilt cask (one-time approval) or build-from-source formula, or both.
