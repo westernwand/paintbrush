@@ -92,7 +92,7 @@ extension DocumentWindowController {
         case #selector(flattenImage): return layers.canFlatten
         case #selector(freeTransform): return row?.isVisible == true && row?.isLocked == false
         case #selector(pasteAsNewLayer): return NSImage.canInit(with: .general)
-        default: return true
+        default: return validateImageItem(item)
         }
     }
 }

@@ -13,6 +13,8 @@ final class CanvasView: NSView, NSMenuItemValidation {
     private let overlay: SelectionOverlay
 
     private let grid: GridSettings
+    /// Called when the canvas has a new size.
+    var onResize: (() -> Void)?
 
     init(document: ImageDocument, settings: ToolSettings = .shared, grid: GridSettings = .shared) {
         self.document = document
@@ -73,6 +75,7 @@ final class CanvasView: NSView, NSMenuItemValidation {
             setFrameSize(NSSize(width: size.width, height: size.height))
             needsDisplay = true
             updateOverlay()
+            onResize?()
         } else {
             setNeedsDisplay(NSRect(area).insetBy(dx: -smoothingMargin, dy: -smoothingMargin))
         }
@@ -153,6 +156,13 @@ final class CanvasView: NSView, NSMenuItemValidation {
         guard let corners = selectionCorners else { return nil }
         let x = corners.map(\.x), y = corners.map(\.y)
         return NSRect(x: x.min()!, y: y.min()!, width: x.max()! - x.min()!, height: y.max()! - y.min()!)
+    }
+
+    /// The selected part of the canvas, in whole pixels.
+    var selectedCanvasArea: PixelRect? {
+        guard let bounds = selectionBounds else { return nil }
+        let area = PixelRect(covering: bounds).intersection(document.contents.bounds)
+        return area.isEmpty ? nil : area
     }
 
     // MARK: Mouse
@@ -266,9 +276,12 @@ final class CanvasView: NSView, NSMenuItemValidation {
     }
 
     func copySelection(to pasteboard: NSPasteboard) -> Bool {
-        guard let pixels = tools.selectedPixels, let data = try? ImageFile.encode(pixels, as: .png) else {
-            return false
-        }
+        guard let pixels = tools.selectedPixels else { return false }
+        return Self.write(pixels, to: pasteboard)
+    }
+
+    private static func write(_ pixels: Bitmap, to pasteboard: NSPasteboard) -> Bool {
+        guard let data = try? ImageFile.encode(pixels, as: .png) else { return false }
         pasteboard.clearContents()
         pasteboard.setData(data, forType: .png)
         // Some older apps only accept TIFF.
@@ -288,9 +301,39 @@ final class CanvasView: NSView, NSMenuItemValidation {
 
     @objc func paste(_ sender: Any?) {
         guard let pixels = Self.pixels(on: .general) else { return NSSound.beep() }
+        let canvas = document.contents.size
+        guard pixels.width > canvas.width || pixels.height > canvas.height, let window else {
+            return place(pixels, growingCanvas: false)
+        }
+        let alert = NSAlert()
+        alert.messageText = "The copied image is larger than the canvas"
+        alert.informativeText = "It is \(pixels.width) × \(pixels.height) pixels, and the canvas is "
+            + "\(canvas.width) × \(canvas.height). Paste as New Layer can shrink it to fit instead."
+        alert.addButton(withTitle: "Enlarge Canvas")
+        alert.addButton(withTitle: "Keep Canvas Size")
+        alert.addButton(withTitle: "Cancel")
+        alert.beginSheetModal(for: window) { [weak self] response in
+            guard response != .alertThirdButtonReturn else { return }
+            self?.place(pixels, growingCanvas: response == .alertFirstButtonReturn)
+        }
+    }
+
+    private func place(_ pixels: Bitmap, growingCanvas: Bool) {
         // The top-left corner of what is visible, as in the original.
         let corner = visibleRect.intersection(bounds).origin
-        if !tools.paste(pixels, at: corner) { NSSound.beep() }
+        if !tools.paste(pixels, at: corner, growingCanvas: growingCanvas) { NSSound.beep() }
+    }
+
+    @objc func copyMerged(_ sender: Any?) {
+        if !copyMerged(to: .general) { NSSound.beep() }
+    }
+
+    /// Copies the image as it looks, with all layers, or the selected part of it.
+    func copyMerged(to pasteboard: NSPasteboard) -> Bool {
+        guard let pixels = document.flattened.cropped(to: selectedCanvasArea ?? document.contents.bounds) else {
+            return false
+        }
+        return Self.write(pixels, to: pasteboard)
     }
 
     static func pixels(on pasteboard: NSPasteboard) -> Bitmap? {

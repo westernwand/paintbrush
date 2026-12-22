@@ -87,6 +87,12 @@ final class ImageDocument: NSDocument {
         if let area { redraw(area) }
     }
 
+    /// Changes the whole image within the open step.
+    func changeImage(_ change: (inout PaintDocument) -> Void) {
+        editor.modify(change)
+        redraw(contents.bounds)
+    }
+
     /// Adds a layer within the open step.
     func addLayer(_ layer: Layer) {
         editor.modify { $0.add(layer) }

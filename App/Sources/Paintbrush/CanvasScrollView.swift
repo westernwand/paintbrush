@@ -73,6 +73,14 @@ final class CanvasScrollView: NSScrollView {
 
     required init?(coder: NSCoder) { fatalError("Not used") }
 
+    /// Brings the canvas back into place after its size has changed.
+    func canvasResized() {
+        contentView.scroll(to: contentView.constrainBoundsRect(contentView.bounds).origin)
+        reflectScrolledClipView(contentView)
+        updateSizeLabel()
+        updateGuides()
+    }
+
     // MARK: Dropping images
 
     override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {

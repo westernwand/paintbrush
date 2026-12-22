@@ -9,7 +9,7 @@ enum MainMenu {
 
     static func make() -> NSMenu {
         let main = NSMenu()
-        for menu in [app(), file(), edit(), layer(), format(), view(), window(), help()] {
+        for menu in [app(), file(), edit(), image(), layer(), format(), view(), window(), help()] {
             let item = NSMenuItem()
             item.submenu = menu
             main.addItem(item)
@@ -63,6 +63,7 @@ enum MainMenu {
             .separator(),
             item("Cut", #selector(NSText.cut), "x"),
             item("Copy", #selector(NSText.copy(_:)), "c"),
+            item("Copy Merged", #selector(CanvasView.copyMerged(_:)), "c", [.command, .option, .shift]),
             item("Paste", #selector(NSText.paste), "v"),
             item("Paste as New Layer", #selector(DocumentWindowController.pasteAsNewLayer), "v", [.command, .shift]),
             item("Delete", #selector(NSText.delete)),
@@ -72,6 +73,21 @@ enum MainMenu {
             .separator(),
             item("Free Transform", #selector(DocumentWindowController.freeTransform), "t", [.command, .option]),
             item("Clear Image", #selector(CanvasView.clearImage)),
+        ])
+    }
+
+    private static func image() -> NSMenu {
+        menu("Image", [
+            item("Image Size…", #selector(DocumentWindowController.resizeImage), "i", [.command, .option]),
+            item("Canvas Size…", #selector(DocumentWindowController.resizeCanvas), "c", [.command, .control]),
+            item("Crop to Selection", #selector(DocumentWindowController.cropToSelection), "k"),
+            .separator(),
+            item("Flip Horizontal", #selector(DocumentWindowController.flipImageHorizontal)),
+            item("Flip Vertical", #selector(DocumentWindowController.flipImageVertical)),
+            item("Rotate Right", #selector(DocumentWindowController.rotateImageRight), "r"),
+            item("Rotate Left", #selector(DocumentWindowController.rotateImageLeft), "l"),
+            .separator(),
+            item("Invert Colors", #selector(DocumentWindowController.invertColors), "i", [.command, .shift]),
         ])
     }
 
@@ -86,6 +102,10 @@ enum MainMenu {
             .separator(),
             item("Hide Layer", #selector(DocumentWindowController.toggleLayerVisibility)),
             item("Lock Layer", #selector(DocumentWindowController.toggleLayerLock)),
+            .separator(),
+            item("Flip Layer Horizontal", #selector(DocumentWindowController.flipLayerHorizontal)),
+            item("Flip Layer Vertical", #selector(DocumentWindowController.flipLayerVertical)),
+            item("Rotate Layer Right", #selector(DocumentWindowController.rotateLayer)),
             .separator(),
             item("Move Up", #selector(DocumentWindowController.moveLayerUp), "]"),
             item("Move Down", #selector(DocumentWindowController.moveLayerDown), "["),

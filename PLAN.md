@@ -94,8 +94,11 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Grid spacing and color, in Settings (done). The grid is the same in every window, and lines closer than 6 points on screen aren't drawn.
 
 ## Milestone 6: image operations
-- Resize the image or canvas (affects all layers), flip/rotate the image or a layer, invert colors, crop to selection.
-- Copy/paste (copy merged or the current layer), including growing the canvas when pasting a larger image.
+- Resize the image or canvas (affects all layers), flip/rotate the image or a layer, invert colors, crop to selection (done).
+  - Image-wide changes include hidden and locked layers, so that everything keeps fitting together.
+  - Making the canvas smaller keeps what is outside in the layers. Cropping discards it.
+  - Invert Colors changes the selection or the current layer. The original had only one layer to invert.
+- Copy/paste (copy merged or the current layer), including growing the canvas when pasting a larger image (done). Paste asks first.
 - Export dialog with format, quality and a working alpha option. Warn when an export will flatten the layers.
 - Print support.
 

@@ -75,6 +75,11 @@ final class DocumentWindowController: NSWindowController, NSToolbarDelegate, NSM
             scrollView.zoomToFit(nil)
         }
         scrollView.onZoom = { [weak self] in self?.showZoom($0) }
+        canvas.onResize = { [weak self] in
+            guard let self else { return }
+            scrollView.canvasResized()
+            showZoom(scrollView.magnification)
+        }
         showZoom(scrollView.magnification)
         layers.isShown = showsLayers
         layers.onActivate = { [weak self] in self?.focusCanvas() }

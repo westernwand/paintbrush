@@ -36,6 +36,7 @@ final class LayersModel {
     @ObservationIgnored private let tools: ToolController
     /// The layers that the thumbnails show.
     @ObservationIgnored private var pictured: [Layer.ID: Layer] = [:]
+    @ObservationIgnored private var picturedSize: PixelSize?
     @ObservationIgnored private var isUpdateScheduled = false
     /// Called after choosing a layer, so that the canvas can take the keyboard back.
     @ObservationIgnored var onActivate: (() -> Void)?
@@ -79,7 +80,9 @@ final class LayersModel {
     func updateThumbnails() {
         let contents = document.contents
         let ids = Set(contents.layers.map(\.id))
-        for id in pictured.keys where !ids.contains(id) {
+        if picturedSize != contents.size { pictured = [:] }
+        picturedSize = contents.size
+        for id in thumbnails.keys where !ids.contains(id) {
             pictured[id] = nil
             thumbnails[id] = nil
         }

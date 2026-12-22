@@ -413,7 +413,7 @@ final class ToolController {
     /// Starts transforming the selection, or everything on the active layer. Returns false
     /// if there is nothing to transform, or the layer can't be changed.
     @discardableResult
-    func beginTransform() -> Bool {
+    func beginTransform(named name: String = "Free Transform") -> Bool {
         if case .transform = pending { return true }
         if pending != nil { finishPending() }
         let layer = document.contents.activeLayer
@@ -442,7 +442,7 @@ final class ToolController {
         }
         guard pixels.visibleBounds != nil else { return false }
 
-        document.beginStep("Free Transform")
+        document.beginStep(name)
         preview = Preview(base: base, area: area)
         let origin = layer.origin
         let start = LayerTransform(x: Double(area.x + origin.x), y: Double(area.y + origin.y))
@@ -652,21 +652,32 @@ final class ToolController {
         return true
     }
 
-    /// Adds pixels to the active layer as a selection that can be moved.
+    /// Adds pixels to the active layer as a selection that can be moved. The canvas can
+    /// grow to fit them, as part of the same undo step.
     @discardableResult
-    func paste(_ pixels: Bitmap, at point: CGPoint) -> Bool {
+    func paste(_ pixels: Bitmap, at point: CGPoint, growingCanvas: Bool = false) -> Bool {
         guard document.contents.activeLayer.isVisible, !document.contents.activeLayer.isLocked else {
             return false
         }
         settings.tool = .selection
         finishPending()
-        // Finishing may have changed the layer, so look at it only now.
+        document.beginStep("Paste")
+        var point = point
+        if growingCanvas {
+            let old = document.contents.size
+            let new = PixelSize(width: max(old.width, pixels.width), height: max(old.height, pixels.height))
+            if new.isSupported { document.changeImage { $0.resizeCanvas(to: new) } }
+            point = .zero
+        }
+        // All of that may have changed the layer, so look at it only now.
         let layer = document.contents.activeLayer
-        guard let corner = layer.pixel(at: point) else { return false }
+        guard let corner = layer.pixel(at: point) else {
+            document.cancelStep()
+            return false
+        }
         selection = Selection(
             area: PixelRect(x: corner.x, y: corner.y, width: pixels.width, height: pixels.height),
             floating: Floating(pixels: pixels, shown: withoutBackground(pixels), base: layer.bitmap))
-        document.beginStep("Paste")
         preview = Preview(base: layer.bitmap)
         moveSelection(to: corner)
         preview = nil
