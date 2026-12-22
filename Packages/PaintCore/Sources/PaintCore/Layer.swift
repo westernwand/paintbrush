@@ -73,6 +73,12 @@ public struct Layer: Identifiable, Equatable, Sendable {
         transform.canvasBounds(of: bitmap.size)
     }
 
+    /// The layer pixel under a canvas position, which may be outside the layer.
+    /// Returns nil if the layer is squashed to nothing.
+    public func pixel(at canvasPoint: CGPoint) -> PixelPoint? {
+        transform.layerPixel(at: canvasPoint, size: bitmap.size)
+    }
+
     /// A copy with its own identity.
     public func duplicated(name: String) -> Layer {
         Layer(

@@ -1,0 +1,183 @@
+// Part of westernwand's Paintbrush.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+import AppKit
+import PaintCore
+
+/// An open project. It owns the image and its undo history, and tells its canvas what
+/// to redraw.
+final class ImageDocument: NSDocument {
+    private var editor = DocumentEditor(PaintDocument(size: PixelSize(width: 800, height: 600)))
+    /// The image as it looks on the canvas, kept up to date with the document.
+    private(set) var flattened = Bitmap(width: 800, height: 600, fill: .white)
+    private let projectFile = ProjectFile()
+    private var importNotes: Set<OpenRasterFile.Note> = []
+
+    /// Called with the canvas area to redraw after every change.
+    var onChange: ((PixelRect) -> Void)?
+
+    var contents: PaintDocument { editor.document }
+
+    nonisolated override static var autosavesInPlace: Bool { true }
+
+    override func makeWindowControllers() {
+        addWindowController(DocumentWindowController(document: self))
+    }
+
+    override func showWindows() {
+        super.showWindows()
+        showImportNotes()
+    }
+
+    /// Starts over with other contents and no undo history.
+    func replaceContents(_ contents: PaintDocument) {
+        editor = DocumentEditor(contents)
+        flattened = Compositor.flatten(contents)
+        undoManager?.removeAllActions()
+        onChange?(contents.bounds)
+    }
+
+    // MARK: Editing
+
+    /// Makes a change as one undo step. Returns false if nothing changed.
+    @discardableResult
+    func perform(_ name: String, _ change: (inout PaintDocument) -> Void) -> Bool {
+        beginStep(name)
+        editor.modify(change)
+        let area = editor.document.bounds
+        let changed = finishStep()
+        if let changed, !changed.isEmpty { redraw(changed.intersection(area)) }
+        return changed != nil
+    }
+
+    /// Starts a step made of several changes, such as a brush stroke.
+    func beginStep(_ name: String) {
+        endStep()
+        editor.beginStep(name)
+        stepName = name
+    }
+
+    /// Draws on the active layer within the open step, and updates the canvas.
+    func draw(_ body: (inout Bitmap) -> PixelRect) {
+        var area: PixelRect?
+        editor.modify { area = $0.draw(body) }
+        if let area { redraw(area) }
+    }
+
+    func endStep() {
+        finishStep()
+    }
+
+    private var stepName = ""
+
+    @discardableResult
+    private func finishStep() -> PixelRect? {
+        guard let area = editor.endStep() else { return nil }
+        if let undoManager {
+            // The editor may have forgotten old steps to save memory. This makes the
+            // Undo menu forget them too.
+            undoManager.levelsOfUndo = editor.undoCount
+            undoManager.registerUndo(withTarget: self) { $0.undoStep() }
+            undoManager.setActionName(stepName)
+        }
+        return area
+    }
+
+    private func undoStep() {
+        guard let name = editor.undoName, let area = editor.undo() else { return }
+        undoManager?.registerUndo(withTarget: self) { $0.redoStep() }
+        undoManager?.setActionName(name)
+        redraw(area)
+    }
+
+    private func redoStep() {
+        guard let name = editor.redoName, let area = editor.redo() else { return }
+        undoManager?.registerUndo(withTarget: self) { $0.undoStep() }
+        undoManager?.setActionName(name)
+        redraw(area)
+    }
+
+    private func redraw(_ area: PixelRect) {
+        if flattened.size == contents.size {
+            Compositor.redraw(contents, in: &flattened, area: area)
+        } else {
+            flattened = Compositor.flatten(contents)
+        }
+        onChange?(area)
+    }
+
+    // MARK: Files
+
+    override func fileWrapper(ofType typeName: String) throws -> FileWrapper {
+        try projectFile.write(contents)
+    }
+
+    // AppKit marks reading as safe on any thread, but only reads in the background for
+    // classes that ask for it, and this one doesn't.
+    nonisolated override func read(from fileWrapper: FileWrapper, ofType typeName: String) throws {
+        nonisolated(unsafe) let fileWrapper = fileWrapper
+        try MainActor.assumeIsolated {
+            replaceContents(try projectFile.read(fileWrapper))
+        }
+    }
+
+    /// Loads another kind of image into this untitled document.
+    func importFile(at url: URL) throws {
+        let data = try Data(contentsOf: url)
+        if ExportFormat(fileExtension: url.pathExtension) == .openRaster {
+            let imported = try OpenRasterFile.read(data)
+            replaceContents(imported.document)
+            importNotes = imported.notes
+        } else {
+            replaceContents(PaintDocument(image: try ImageFile.decode(data)))
+        }
+        displayName = url.deletingPathExtension().lastPathComponent
+    }
+
+    /// Explains anything that an imported file had to lose.
+    private func showImportNotes() {
+        guard !importNotes.isEmpty, let window = windowControllers.first?.window else { return }
+        let alert = NSAlert()
+        alert.messageText = "Some parts of this image were changed to open it"
+        alert.informativeText = importNotes.map(\.explanation).sorted().joined(separator: "\n")
+        importNotes = []
+        alert.beginSheetModal(for: window)
+    }
+
+    @objc func exportImage(_ sender: Any?) {
+        guard let window = windowControllers.first?.window else { return }
+        let panel = NSSavePanel()
+        panel.title = "Export"
+        panel.prompt = "Export"
+        panel.allowedContentTypes = ExportFormat.allCases.map(\.type)
+        panel.showsContentTypes = true
+        panel.canCreateDirectories = true
+        panel.nameFieldStringValue = (displayName as NSString).deletingPathExtension
+        panel.beginSheetModal(for: window) { [weak self] response in
+            guard let self, response == .OK, let url = panel.url else { return }
+            do {
+                try export(to: url)
+            } catch {
+                presentError(error, modalFor: window, delegate: nil, didPresent: nil, contextInfo: nil)
+            }
+        }
+    }
+
+    /// Writes a copy in the format that the file name asks for.
+    func export(to url: URL) throws {
+        guard let format = ExportFormat(fileExtension: url.pathExtension) else {
+            throw FileError.cannotEncode
+        }
+        try format.data(for: contents).write(to: url, options: .atomic)
+    }
+}
+
+extension OpenRasterFile.Note {
+    fileprivate var explanation: String {
+        switch self {
+        case .mergedGroup: "• A layer group was merged into one layer."
+        case .replacedBlendMode: "• A blend mode that isn’t available was changed to Normal."
+        case .skippedContent: "• Content that isn’t made of pixels was left out."
+        }
+    }
+}

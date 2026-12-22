@@ -70,7 +70,7 @@ extension PaintDocument {
     var editor = DocumentEditor(PaintDocument(size: size))
     editor.perform("Brush") { $0.paint(PixelRect(x: 0, y: 0, width: 1, height: 1), red) }
     editor.undo()
-    #expect(editor.perform("Fill") { $0.paint($0.bounds, .white) }.isEmpty)
+    #expect(editor.perform("Fill") { $0.paint($0.bounds, .white) } == nil)
     #expect(!editor.canUndo && editor.canRedo)
     editor.perform("Fill") { $0.paint($0.bounds, .black) }
     #expect(!editor.canRedo)
@@ -90,7 +90,7 @@ extension PaintDocument {
 @Test func invisibleChangesNeedNoRedraw() {
     var editor = DocumentEditor(PaintDocument(size: size))
     let id = editor.document.activeLayerID
-    #expect(editor.perform("Rename") { $0.update(id) { $0.name = "Sky" } }.isEmpty)
+    #expect(editor.perform("Rename") { $0.update(id) { $0.name = "Sky" } } == .empty)
     #expect(editor.canUndo)
     editor.undo()
     #expect(editor.document.activeLayer.name == "Background")
@@ -168,10 +168,11 @@ func randomHistoriesReplayExactly(seed: UInt64) {
         let area = editor.perform("Edit") { doc in
             for _ in 0..<Int.random(in: 1...2, using: &random) { randomEdit(&doc, &random) }
         }
-        if editor.document.layers != before.layers || editor.document.size != before.size {
-            states.append(editor.document)
-        }
-        check(area, "edit")
+        let changed = editor.document.layers != before.layers || editor.document.size != before.size
+        #expect((area != nil) == changed)
+        if changed { states.append(editor.document) }
+        #expect(editor.undoCount == states.count - 1)
+        check(area ?? .empty, "edit")
     }
 
     func same(_ a: PaintDocument, _ b: PaintDocument) -> Bool { a.size == b.size && a.layers == b.layers }

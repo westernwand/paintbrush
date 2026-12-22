@@ -33,6 +33,8 @@ public struct DocumentEditor: Sendable {
         self.memoryLimit = memoryLimit
     }
 
+    /// How many steps can be undone.
+    public var undoCount: Int { undoSteps.count }
     public var isInStep: Bool { openStep != nil }
     public var canUndo: Bool { !isInStep && !undoSteps.isEmpty }
     public var canRedo: Bool { !isInStep && !redoSteps.isEmpty }
@@ -46,12 +48,13 @@ public struct DocumentEditor: Sendable {
         document.activate(id)
     }
 
-    /// Makes a change as one undo step, and returns the canvas area to redraw.
-    /// If nothing changed, no step is added and the area is empty.
+    /// Makes a change as one undo step, and returns the canvas area to redraw, which is
+    /// empty for changes that can't be seen. Returns nil, and adds no step, if nothing
+    /// changed.
     @discardableResult
     public mutating func perform(
         _ name: String, _ change: (inout PaintDocument) throws -> Void
-    ) rethrows -> PixelRect {
+    ) rethrows -> PixelRect? {
         beginStep(name)
         do {
             try change(&document)
@@ -77,13 +80,14 @@ public struct DocumentEditor: Sendable {
         return true
     }
 
-    /// Finishes the open step, and returns the area it changed.
+    /// Finishes the open step, and returns the area it changed. Returns nil, and adds no
+    /// step to the history, if nothing changed or no step was open.
     @discardableResult
-    public mutating func endStep() -> PixelRect {
-        guard let step = openStep else { return .empty }
+    public mutating func endStep() -> PixelRect? {
+        guard let step = openStep else { return nil }
         openStep = nil
         // Stored backwards: the edit that would undo the step.
-        guard let edit = DocumentEdit(from: document, to: step.before) else { return .empty }
+        guard let edit = DocumentEdit(from: document, to: step.before) else { return nil }
         undoSteps.append(Step(name: step.name, edit: edit))
         redoSteps.removeAll()
         forgetOldSteps()

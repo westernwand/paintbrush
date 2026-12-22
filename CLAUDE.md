@@ -24,9 +24,11 @@ A new Swift paint app for macOS, a spiritual successor to the original Paintbrus
 - The Command Line Tools (Swift 6.4, macOS 27.3 SDK) are the active toolchain. Don't switch it with `xcode-select -s`.
 - Xcode 27.3 is installed but optional, for Instruments, the view debugger and SwiftUI previews. To use it for one command, prefix `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`.
 - Run tests with `scripts/test.sh` (it passes arguments to `swift test`). Plain `swift test` fails intermittently with the Command Line Tools: `plugin for module 'TestingMacros' not found`.
+- Test the engine with `scripts/test.sh --package-path Packages/PaintCore` and the app with `scripts/test.sh --package-path App`. `scripts/build-app.sh` puts the app in `build/`.
 - Everything must build and test with the Command Line Tools alone:
   - Build the interface in code. No `.xib`, storyboard or asset catalog (those need Xcode).
   - Tests use Swift Testing (`import Testing`). XCTest is unavailable without Xcode.
+  - In SwiftUI, don't use `@State`: its macro plugin only comes with Xcode. Use an `@Observable` model with `@Bindable`.
   - Use `iconutil` / `sips` for icons.
 
 ## Repo layout

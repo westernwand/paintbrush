@@ -115,6 +115,28 @@ public struct Bitmap: Equatable, Sendable {
         makeImage(alpha: .premultipliedLast)
     }
 
+    /// Part of the bitmap as an image with its own copy of the pixels. Nil if the area is
+    /// outside the bitmap.
+    ///
+    /// Use this for the screen. macOS can hold on to what a view draws, and with a
+    /// shared image, the next change would have to copy the whole bitmap.
+    public func makeImage(of area: PixelRect) -> CGImage? {
+        let area = area.intersection(bounds)
+        guard !area.isEmpty else { return nil }
+        var part = Bitmap(width: area.width, height: area.height)
+        let width = width
+        withPixels { source in
+            part.withMutablePixels { target in
+                for y in 0..<area.height {
+                    let start = (area.y + y) * width + area.x
+                    _ = target[(y * area.width)..<((y + 1) * area.width)]
+                        .update(fromContentsOf: source[start..<(start + area.width)])
+                }
+            }
+        }
+        return part.makeImage()
+    }
+
     /// Pass `.noneSkipLast` only if every pixel is solid.
     func makeImage(alpha: CGImageAlphaInfo) -> CGImage {
         // The image keeps the storage alive, and that extra reference makes the

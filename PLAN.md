@@ -52,11 +52,14 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Flattened import and export: PNG, JPEG, TIFF, BMP, GIF and HEIC via ImageIO, keeping alpha where the format supports it (done).
 - Unit tests use Swift Testing (`import Testing`). XCTest is avoided because it needs full Xcode. Tests cover: flood fill with tolerance, shape rasterization, airbrush spray, color picking, compositing and blend math, `.wpaint` round-trip, `.ora` import and export.
 
-## Milestone 2: app shell
-- NSDocument app with autosave/Versions and UTType declarations: `.wpaint` as the native type (exported, `io.github.westernwand.paintbrush.document`, conforming to `com.apple.package`), and `.ora` for import and export.
-- Canvas view: Retina-correct, nearest-neighbor pixels at high zoom, pinch/fit zoom, centered canvas, optional grid.
-- Checkerboard behind transparent areas.
-- New-image dialog with a background choice: white, background color, or transparent.
+## Milestone 2: app shell (built, needs trying out by hand)
+- NSDocument app with autosave/Versions and UTType declarations: `.wpaint` as the native type (exported, `io.github.westernwand.paintbrush.document`, conforming to `com.apple.package`), and `.ora` for import and export (done).
+  - Other images, including `.ora`, open as a new, untitled project. Saving can then never flatten layers into the original file. File > Export writes the other formats.
+- Canvas view: Retina-correct, nearest-neighbor pixels at high zoom, pinch/fit zoom, centered canvas, optional grid (done). At 100%, one image pixel is one point.
+- Checkerboard behind transparent areas (done).
+- New-image dialog with a background choice: white, background color, or transparent (done).
+- A starter toolbar with the brush, eraser, color and line width, so the app can be tried early (done). Milestone 3 adds the other tools, and Milestone 5 the real palette.
+- `scripts/build-app.sh` builds the app bundle and signs it ad hoc (done).
 
 ## Milestone 3: tool parity with legacy
 - Pencil/brush, eraser, line, curve, rectangle, rounded rectangle, ellipse (stroke / fill / both).

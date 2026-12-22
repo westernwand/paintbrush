@@ -1,6 +1,7 @@
 // Part of westernwand's Paintbrush.
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import CoreGraphics
 import Testing
 @testable import PaintCore
 
@@ -232,4 +233,36 @@ func blendModesDoWhatTheirNamesSay(mode: BlendMode) {
     }
     // Core Graphics rounds more than once, so allow a little over one level.
     #expect(worstDifference(mode, backdrop: backdrop, source: source) <= 2)
+}
+
+@Test func canvasPositionsMapToLayerPixels() {
+    var random = SeededGenerator(state: 3)
+    let bitmap = noise(width: 12, height: 9, seed: 8)
+    for _ in 0..<50 {
+        let layer = raster(bitmap, LayerTransform(
+            x: .random(in: -5...20, using: &random), y: .random(in: -5...20, using: &random),
+            scaleX: .random(in: 2...3, using: &random), scaleY: .random(in: -3 ... -2, using: &random),
+            rotation: .random(in: 0...7, using: &random)))
+        let image = render(layer, width: 40, height: 40)
+        var matches = 0, total = 0
+        for y in 0..<40 {
+            for x in 0..<40 {
+                let p = layer.pixel(at: CGPoint(x: Double(x) + 0.5, y: Double(y) + 0.5))!
+                guard bitmap.bounds.contains(p) else { continue }
+                total += 1
+                if image[x, y] == bitmap[p.x, p.y] { matches += 1 }
+            }
+        }
+        // Positions right on the line between two pixels can go either way.
+        #expect(Double(matches) >= Double(total) * 0.95)
+    }
+    #expect(raster(bitmap, LayerTransform(scaleX: 0)).pixel(at: .zero) == nil)
+}
+
+@Test func partsOfABitmapAsImages() {
+    let bitmap = noise(width: 6, height: 5, seed: 1)
+    let part = Bitmap(bitmap.makeImage(of: PixelRect(x: 4, y: 3, width: 9, height: 9))!)
+    #expect(part.size == PixelSize(width: 2, height: 2))
+    #expect(part[0, 0] == bitmap[4, 3] && part[1, 1] == bitmap[5, 4])
+    #expect(bitmap.makeImage(of: PixelRect(x: 6, y: 0, width: 1, height: 1)) == nil)
 }

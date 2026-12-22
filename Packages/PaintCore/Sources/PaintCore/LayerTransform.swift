@@ -100,6 +100,19 @@ public struct LayerTransform: Hashable, Sendable {
             height: whole((centreY + reachY).rounded(.up)) - top)
     }
 
+    /// The pixel of a layer of the given size that is under a canvas position.
+    func layerPixel(at point: CGPoint, size: PixelSize) -> PixelPoint? {
+        guard isDrawable else { return nil }
+        let (sin, cos) = sineAndCosine
+        let halfWidth = Double(size.width) / 2, halfHeight = Double(size.height) / 2
+        let dx = point.x - x - halfWidth, dy = point.y - y - halfHeight
+        let layerX = (dx * cos + dy * sin) / scaleX + halfWidth
+        let layerY = (dy * cos - dx * sin) / scaleY + halfHeight
+        // Beyond this, drawing would be meaningless and could overflow.
+        guard abs(layerX) < 1e6, abs(layerY) < 1e6 else { return nil }
+        return PixelPoint(x: Int(layerX.rounded(.down)), y: Int(layerY.rounded(.down)))
+    }
+
     /// Draws a layer's image where this transform puts it. The context's origin must
     /// be the canvas's top-left corner, with y growing downwards.
     func draw(_ image: CGImage, in context: CGContext) {

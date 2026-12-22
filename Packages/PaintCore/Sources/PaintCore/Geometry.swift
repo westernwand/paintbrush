@@ -72,7 +72,7 @@ public struct PixelRect: Hashable, Sendable {
     }
 
     /// The smallest rectangle containing every pixel that `rect` touches.
-    init(covering rect: CGRect) {
+    public init(covering rect: CGRect) {
         let whole = rect.integral
         self.init(x: Int(whole.minX), y: Int(whole.minY), width: Int(whole.width), height: Int(whole.height))
     }

@@ -2,7 +2,7 @@
 
 A simple paint app for macOS, written in Swift. It's a spiritual successor to [Paintbrush](https://sourceforge.net/projects/paintbrush/) by Michael Schreiber, with layers and real transparency added.
 
-> **Status: early development.** There's no usable app to download yet. [PLAN.md](PLAN.md) shows what's planned and what's done.
+> **Status: early development.** There's nothing to download yet, but you can build the app and paint with the brush and eraser. [PLAN.md](PLAN.md) shows what's planned and what's done.
 
 ## Planned for version 1
 
@@ -23,6 +23,13 @@ You need Swift 6.4 and the macOS 27 SDK. The Command Line Tools are enough, and 
 
 ```
 xcode-select --install
+```
+
+Build and open the app:
+
+```
+scripts/build-app.sh
+open "build/westernwand's Paintbrush.app"
 ```
 
 Run tests with `scripts/test.sh`, which passes its arguments to `swift test`. It also works around a problem where the Command Line Tools intermittently can't find the Swift Testing macros.
