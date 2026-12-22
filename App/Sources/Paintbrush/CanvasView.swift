@@ -131,8 +131,19 @@ final class CanvasView: NSView, NSMenuItemValidation {
     /// Call this when the selection or the zoom level changes.
     func updateOverlay() {
         overlay.frame = bounds
-        let corners = tools.selection.map { document.contents.activeLayer.canvasCorners(of: $0.area) }
-        overlay.show(corners, zoom: zoom)
+        overlay.show(selectionCorners, zoom: zoom)
+        (enclosingScrollView as? CanvasScrollView)?.updateSizeLabel()
+    }
+
+    private var selectionCorners: [CGPoint]? {
+        tools.selection.map { document.contents.activeLayer.canvasCorners(of: $0.area) }
+    }
+
+    /// The smallest rectangle on the canvas around the selection.
+    var selectionBounds: NSRect? {
+        guard let corners = selectionCorners else { return nil }
+        let x = corners.map(\.x), y = corners.map(\.y)
+        return NSRect(x: x.min()!, y: y.min()!, width: x.max()! - x.min()!, height: y.max()! - y.min()!)
     }
 
     // MARK: Mouse

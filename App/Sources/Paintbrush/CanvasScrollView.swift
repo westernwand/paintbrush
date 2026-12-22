@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import AppKit
+import PaintCore
 
 /// Scrolls and zooms the canvas, keeping it centred when it is smaller than the window.
 final class CanvasScrollView: NSScrollView {
@@ -11,6 +12,8 @@ final class CanvasScrollView: NSScrollView {
 
     /// Called when the zoom level changes.
     var onZoom: ((CGFloat) -> Void)?
+
+    let sizeLabel = SelectionSizeLabel()
 
     init(canvas: CanvasView) {
         super.init(frame: NSRect(x: 0, y: 0, width: 800, height: 600))
@@ -26,6 +29,26 @@ final class CanvasScrollView: NSScrollView {
         NotificationCenter.default.addObserver(
             self, selector: #selector(pinchEnded), name: NSScrollView.didEndLiveMagnifyNotification,
             object: self)
+        addSubview(sizeLabel)
+        // Keeps the label in place while scrolling and zooming.
+        contentView.postsBoundsChangedNotifications = true
+        contentView.postsFrameChangedNotifications = true
+        for name in [NSView.boundsDidChangeNotification, NSView.frameDidChangeNotification] {
+            NotificationCenter.default.addObserver(
+                self, selector: #selector(updateSizeLabel), name: name, object: contentView)
+        }
+    }
+
+    @objc func updateSizeLabel() {
+        guard let canvas = documentView as? CanvasView, let area = canvas.tools.selection?.area,
+            let outline = canvas.selectionBounds
+        else {
+            sizeLabel.isHidden = true
+            return
+        }
+        sizeLabel.show(
+            PixelSize(width: area.width, height: area.height), near: convert(outline, from: canvas),
+            in: contentView.frame)
     }
 
     required init?(coder: NSCoder) { fatalError("Not used") }

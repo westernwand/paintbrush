@@ -249,6 +249,27 @@ struct ToolTests {
         return Setup(.selection, contents: contents)
     }
 
+    @Test func theSelectionShowsItsSize() {
+        let document = makeDocument(PaintDocument(size: small))
+        let controller = DocumentWindowController(document: document, settings: makeSettings(.selection))
+        let tools = controller.canvas.tools, scrollView = controller.scrollView
+        let label = scrollView.sizeLabel
+        #expect(label.isHidden)
+        #expect(tools.mouseDown(at: CGPoint(x: 5.5, y: 5.5)))
+        tools.mouseDragged(to: CGPoint(x: 16.5, y: 9.5))
+        #expect(!label.isHidden && label.text == "12 × 5", "while dragging")
+        tools.mouseDragged(to: CGPoint(x: 90, y: 90))
+        #expect(label.text == "35 × 25", "stops at the edge of the image")
+        tools.mouseUp()
+
+        for zoom in CanvasScrollView.zoomSteps {
+            scrollView.setZoom(zoom)
+            #expect(label.isHidden || scrollView.contentView.frame.contains(label.frame), "at \(zoom)")
+        }
+        tools.deselect()
+        #expect(label.isHidden)
+    }
+
     @Test func movingASelection() {
         let setup = setupWithSquare()
         let before = setup.image

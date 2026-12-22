@@ -70,6 +70,7 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
   - "Place…" previews the text under the cursor, and a click stamps it into the active layer as pixels. It can't be edited after that; undo removes it.
   - The legacy preview bug, where the text didn't appear until the mouse moved, is fixed.
 - Rectangle selection with real alpha: move, Option-drag to copy, cut, copy, paste and delete. The legacy color-key "transparent selection" mode is kept as an option (done).
+  - A label next to the selection shows its size in pixels.
   - Moving leaves a transparent hole, not the background color.
   - Each move is its own undo step. The original made one step of everything until you clicked elsewhere.
 - "Clear Image" (clears the current layer) as a menu command, replacing the bomb tool (done).
