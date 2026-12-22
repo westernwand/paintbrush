@@ -21,7 +21,7 @@ if [ -n "${VERSION:-}" ]; then
   # This one may only hold numbers, so "1.2.0-beta.1" becomes "1.2.0".
   plutil -replace CFBundleVersion -string "${VERSION%%-*}" "$app/Contents/Info.plist"
 fi
-cp LICENSE CREDITS.md "$app/Contents/Resources/"
+cp LICENSE CREDITS.md App/Support/AppIcon.icns "$app/Contents/Resources/"
 plutil -lint -s "$app/Contents/Info.plist"
 
 # An ad-hoc signature. It's free, and Apple silicon requires one.

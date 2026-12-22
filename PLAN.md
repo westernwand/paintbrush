@@ -110,8 +110,8 @@ The original SourceForge code sat in `legacy/` while its features were rebuilt, 
 - Public GitHub repo. GitHub Actions' free macOS runners build and run `scripts/test.sh` on every push (done, in `.github/workflows/tests.yml`). Everything runs in one job, because GitHub is short of Macs and cancels jobs that wait 15 minutes for one. It uses the `xcode-27` runner, which has macOS 27, with the Command Line Tools rather than Xcode.
 - Keep the whole app buildable with SwiftPM and the Command Line Tools: interface built in code, no `.xib` or storyboard files. This keeps the free build-from-source route open.
 - `scripts/release.sh 1.2.0` tests, builds, signs and zips a release into `dist/`, with its checksum. It works on a local Mac too, so the shortage of runners can't block a release; the files are then attached to a release by hand (done).
-- Release workflow on a version tag such as `v1.2.0` or `v1.2.0-beta.1`: run that script (arm64 only, ad-hoc signed, which is free), and attach the files to a draft GitHub release, to be published by hand (written in `.github/workflows/release.yml`, not yet run on GitHub). The tag sets the app's version number.
-- An app icon, which the app doesn't have yet.
+- Release workflow on a version tag such as `v1.2.0` or `v1.2.0-beta.1`: run that script (arm64 only, ad-hoc signed, which is free), and attach the files to a draft GitHub release, to be published by hand (done, in `.github/workflows/release.yml`; tried with `v0.1.0-beta.1`). The tag sets the app's version number.
+- An app icon: a pixel art hand painting a rainbow wave on a tilted page, a nod to early Mac paint apps, drawn from scratch (done). `swift scripts/draw-icon.swift` redraws it.
 - Own tap `westernwand/homebrew-tap` with `Casks/westernwands-paintbrush.rb`. Install with `brew install --cask westernwand/tap/westernwands-paintbrush`, which adds the tap automatically.
 - Publishing a release updates the cask's version and sha256 in the tap automatically.
 - Cask contents:
