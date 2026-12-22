@@ -127,6 +127,20 @@ struct LayerTests {
         #expect(setup.area(of: blue) == PixelRect(x: 3, y: 3, width: 7, height: 1))
     }
 
+    @Test func theClipboardBecomesALayer() throws {
+        let setup = Setup()
+        let pasteboard = NSPasteboard.withUniqueName()
+        defer { pasteboard.releaseGlobally() }
+        #expect(!setup.controller.addLayer(from: pasteboard), "nothing copied")
+        pasteboard.clearContents()
+        pasteboard.setData(try ImageFile.encode(Bitmap(width: 6, height: 4, fill: red), as: .png), forType: .png)
+        #expect(setup.controller.addLayer(from: pasteboard))
+        #expect(setup.names == ["Layer 1", "Background"])
+        #expect(setup.area(of: red).width == 6 && setup.area(of: red).height == 4)
+        setup.undo.undo()
+        #expect(setup.names == ["Background"])
+    }
+
     @Test func theSelectionStaysInPlaceOnAnotherLayer() {
         let setup = Setup(.selection)
         let background = setup.layers.activeID

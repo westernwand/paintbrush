@@ -82,7 +82,7 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Add, duplicate, delete, reorder, rename, show/hide, lock (done).
 - Opacity and blend mode per layer (done).
 - Merge Down, Merge Visible, Flatten Image (done). Locked layers can't be merged, and flattening discards hidden layers.
-- Add Layer from File, by menu or drag-and-drop. Paste as New Layer (done). Images keep their size, and parts outside the canvas aren't lost.
+- Add Layer from File, by menu or drag-and-drop. Paste as New Layer, also in the Layer menu and panel as Add Layer from Clipboard (done). Images keep their size, and parts outside the canvas aren't lost.
 - Free Transform on a layer or selection: scale, rotate, flip, with Shift to keep proportions. Resampling choice: nearest-neighbor or smooth (done).
   - It can be adjusted freely until it's applied. The result then becomes ordinary pixels, so transforming again starts from those.
   - In the app, every layer's pixels cover at least the whole canvas, so tools can draw anywhere on any layer. Layers in opened files are converted to that.

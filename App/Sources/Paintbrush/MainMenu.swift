@@ -76,6 +76,7 @@ enum MainMenu {
         menu("Layer", [
             item("New Layer", #selector(DocumentWindowController.newLayer), "n", [.command, .shift]),
             item("Add Layer from File…", #selector(DocumentWindowController.addLayerFromFile)),
+            item("Add Layer from Clipboard", #selector(DocumentWindowController.pasteAsNewLayer)),
             item("Duplicate Layer", #selector(DocumentWindowController.duplicateLayer), "j"),
             item("Rename Layer", #selector(DocumentWindowController.renameLayer)),
             item("Delete Layer", #selector(DocumentWindowController.deleteLayer)),

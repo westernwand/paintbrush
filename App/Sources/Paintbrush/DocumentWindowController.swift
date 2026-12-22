@@ -17,7 +17,9 @@ final class DocumentWindowController: NSWindowController, NSToolbarDelegate, NSM
         canvas = CanvasView(document: document, settings: settings)
         scrollView = CanvasScrollView(canvas: canvas)
         layers = LayersModel(document: document, tools: canvas.tools)
-        let layersPanel = NSHostingView(rootView: LayersPanel(model: layers))
+        // The button asks for the window's own command, which exists only later.
+        weak var controller: DocumentWindowController?
+        let layersPanel = NSHostingView(rootView: LayersPanel(model: layers) { controller?.pasteAsNewLayer(nil) })
         layersPanel.sizingOptions = []
         self.layersPanel = layersPanel
         // The panel stays hidden until there is more than one layer.
@@ -56,6 +58,7 @@ final class DocumentWindowController: NSWindowController, NSToolbarDelegate, NSM
         window.contentMinSize = NSSize(width: 560, height: 300)
         window.tabbingMode = .automatic
         super.init(window: window)
+        controller = self
 
         let toolbar = NSToolbar(identifier: "Document")
         toolbar.delegate = self

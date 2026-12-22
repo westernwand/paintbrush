@@ -34,8 +34,14 @@ extension DocumentWindowController {
     }
 
     @objc func pasteAsNewLayer(_ sender: Any?) {
-        guard let pixels = CanvasView.pixels(on: .general) else { return NSSound.beep() }
+        if !addLayer(from: .general) { NSSound.beep() }
+    }
+
+    /// Adds a copied image as a layer in the middle of what is visible.
+    func addLayer(from pasteboard: NSPasteboard) -> Bool {
+        guard let pixels = CanvasView.pixels(on: pasteboard) else { return false }
         layers.add(pixels, centeredAt: visibleCenter, as: "Paste as New Layer")
+        return true
     }
 
     @objc func addLayerFromFile(_ sender: Any?) {
