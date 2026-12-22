@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push replaces a run that is still going.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The Command Line Tools, as in local development, instead of the runner's Xcode.
+  DEVELOPER_DIR: /Library/Developer/CommandLineTools
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    # This image runs macOS 27, the oldest version the app supports.
+    runs-on: xcode-27
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Engine tests
+            run: scripts/test.sh --package-path Packages/PaintCore
+          - name: App tests
+            run: scripts/test.sh --package-path App
+          - name: Release build
+            run: |
+              scripts/build-app.sh release
+              codesign --verify --strict "build/westernwand's Paintbrush.app"
+              test "$(lipo -archs "build/westernwand's Paintbrush.app/Contents/MacOS/Paintbrush")" = arm64
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Show versions
+        run: |
+          sw_vers
+          swift --version
+          xcrun --show-sdk-version
+      - name: ${{ matrix.name }}
+        run: ${{ matrix.run }}
