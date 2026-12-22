@@ -52,6 +52,20 @@ public struct Bitmap: Equatable, Sendable {
         }
     }
 
+    /// Copies the pixels in a rectangle from the same place in a bitmap of the same size.
+    mutating func copy(_ rect: PixelRect, from other: Bitmap) {
+        precondition(size == other.size, "The bitmaps must be the same size")
+        let area = rect.intersection(bounds), width = width
+        other.withPixels { source in
+            withMutablePixels { target in
+                for y in area.y..<area.maxY {
+                    let row = (y * width + area.x)..<(y * width + area.maxX)
+                    _ = target[row].update(fromContentsOf: source[row])
+                }
+            }
+        }
+    }
+
     // MARK: Core Graphics
 
     /// Draws into the bitmap with Core Graphics. The origin is the top-left corner

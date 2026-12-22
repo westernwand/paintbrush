@@ -23,7 +23,7 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Add the README, LICENSE, CREDITS and .gitignore (done).
 - Add `.gitattributes` with `legacy/** linguist-vendored`, plus a `legacy/README.md` marking it read-only (done).
 - Name: **westernwand's Paintbrush**. Bundle ID `io.github.westernwand.paintbrush`, Homebrew cask token `westernwands-paintbrush`, repo `westernwand/paintbrush`, Swift package and executable `Paintbrush`. Decided: minimum macOS 27 (Liquid Glass design; builds need the macOS 27 SDK, so Xcode 27 or its Command Line Tools locally and on CI runners), GPLv3, our own package (`.wpaint`) as the native format with OpenRaster (`.ora`) for import and export, and Apple silicon (arm64) only: no Intel builds. macOS 27 doesn't run on Intel Macs anyway, so this costs no users.
-- Tooling: the installed Command Line Tools (Swift 6.4, macOS 27.2 SDK) already build SwiftUI/AppKit and run Swift Testing. Optional: `brew install gh` + `gh auth login` to manage releases from the terminal. Xcode 27.3 is installed too (done), but stays optional: it's for the visual debugger, Instruments and SwiftUI previews, and the Command Line Tools remain the active toolchain.
+- Tooling: the installed Command Line Tools (Swift 6.4, macOS 27.3 SDK) already build SwiftUI/AppKit and run Swift Testing. Optional: `brew install gh` + `gh auth login` to manage releases from the terminal. Xcode 27.3 is installed too (done), but stays optional: it's for the visual debugger, Instruments and SwiftUI previews, and the Command Line Tools remain the active toolchain.
 
 ## Milestone 1: PaintCore engine (Swift 6, tested)
 - Document model: an ordered stack of layers. Each layer has its own RGBA bitmap (premultiplied, sRGB), position, scale/rotation, opacity, blend mode, visibility and lock (done).
@@ -35,6 +35,13 @@ The original SourceForge code now sits in `legacy/` (committed as a pure rename,
 - Undo: per-operation records (the changed pixel region of a layer, or a layer-stack change) (done).
   - `DocumentEditor` finds what changed by comparing the document before and after each step, so tools don't record anything themselves. A drag is one step.
   - History is limited by memory (512 MB by default), not by a number of steps.
+- Drawing operations, hard-edged like the original (done). The tools in Milestone 3 connect them to the mouse.
+  - Shapes: line, curve, rectangle, rounded rectangle and ellipse, with an outline, a fill or both, plus Shift snapping to squares and 45° lines.
+  - Freehand strokes for the pencil, brush and eraser. A see-through colour stays even where a stroke crosses itself.
+  - Airbrush with the original's spread and density.
+  - Flood fill with a tolerance. It replaces pixels, as the original did, so see-through colours can be filled with.
+  - Color picking from the active layer or from all layers.
+  - Any of them can paint, erase to transparent, or keep the layer's alpha. Locked and hidden layers can't be drawn on.
 - Native file format: a package, `.wpaint` (a folder that macOS shows as one file).
   - `document.json`: format version, canvas size, and each layer's properties (name, position, scale, rotation, resampling, opacity, blend mode, visibility, lock).
   - `layers/<layer ID>.png`: each layer's own pixels, before its transform.

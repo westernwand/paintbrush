@@ -78,6 +78,21 @@ public struct PaintDocument: Equatable, Sendable {
         return true
     }
 
+    /// Draws on the active layer, and returns the canvas area to redraw.
+    /// Returns nil, without calling `body`, if the layer is locked or hidden.
+    ///
+    /// `body` works in the layer's own pixels and returns the area it changed.
+    @discardableResult
+    public mutating func draw(_ body: (inout Bitmap) -> PixelRect) -> PixelRect? {
+        let i = index(of: activeLayerID)!
+        guard layers[i].isVisible, !layers[i].isLocked else { return nil }
+        var changed = PixelRect.empty
+        layers[i].modifyBitmap { changed = body(&$0) }
+        return layers[i].transform
+            .canvasBounds(of: layers[i].bitmap.size, portion: changed)
+            .intersection(bounds)
+    }
+
     /// Changes a layer in place, and returns the canvas area to redraw.
     /// Returns nil if the layer isn't in the document.
     @discardableResult

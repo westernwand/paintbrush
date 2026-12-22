@@ -23,7 +23,7 @@ public enum Compositor {
         image.draw { draw(document, in: $0, area: area) }
     }
 
-    private static func draw(_ document: PaintDocument, in context: CGContext, area: PixelRect) {
+    fileprivate static func draw(_ document: PaintDocument, in context: CGContext, area: PixelRect) {
         context.clip(to: CGRect(area))
         for layer in document.layers where layer.isVisible && layer.opacity > 0 {
             guard !layer.canvasBounds.intersection(area).isEmpty else { continue }
@@ -33,6 +33,33 @@ public enum Compositor {
             layer.transform.draw(layer.bitmap.makeImage(), in: context)
             context.restoreGState()
         }
+    }
+}
+
+/// Which layers the eyedropper looks at.
+public enum ColorSource: CaseIterable, Sendable {
+    /// The active layer by itself, ignoring its opacity and blend mode.
+    case activeLayer
+    /// The image as it looks on the canvas.
+    case allLayers
+}
+
+extension PaintDocument {
+    /// The colour at a canvas position, or nil if it is outside the canvas.
+    public func color(at point: PixelPoint, from source: ColorSource) -> Pixel? {
+        guard bounds.contains(point) else { return nil }
+        var result = Bitmap(width: 1, height: 1)
+        result.draw { context in
+            context.translateBy(x: -CGFloat(point.x), y: -CGFloat(point.y))
+            switch source {
+            case .activeLayer:
+                activeLayer.transform.draw(activeLayer.bitmap.makeImage(), in: context)
+            case .allLayers:
+                Compositor.draw(
+                    self, in: context, area: PixelRect(x: point.x, y: point.y, width: 1, height: 1))
+            }
+        }
+        return result[0, 0]
     }
 }
 
