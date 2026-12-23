@@ -1,0 +1,77 @@
+name: Report a problem
+description: Something in wpaint crashes, freezes or doesn't work properly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. Everything you post here is public, so leave out anything private.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - wpaint crashed (it quit by itself)
+        - wpaint froze (I had to force quit it)
+        - A drawing was lost, damaged or wouldn't open
+        - Something else doesn't work properly
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I make it happen?
+      description: List each step, starting from opening wpaint. Name the tool you were using, and anything you hadn't finished, such as a curve or Free Transform.
+      placeholder: |
+        1. Open a saved drawing
+        2. Start a curve
+        3. Press ⌘S
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the exact text of any error message. You can drag screenshots in here.
+    validations:
+      required: true
+  - type: dropdown
+    id: often
+    attributes:
+      label: Does it happen every time?
+      options:
+        - Every time
+        - Sometimes
+        - Only once so far
+        - I haven't tried again
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: wpaint version
+      description: Choose wpaint > About wpaint.
+      placeholder: 0.1.1
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac model
+      description: Choose Apple menu > About This Mac. Leave out the serial number.
+      placeholder: macOS 27.3.1, MacBook Air (M4)
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Crash or freeze report
+      description: |
+        For a crash or freeze, please attach the report that macOS saved. The one macOS offers to send goes to Apple, and I can't see it.
+
+        1. In Finder, choose Go > Go to Folder.
+        2. For a crash, enter `~/Library/Logs/DiagnosticReports`. For a freeze, enter `/Library/Logs/DiagnosticReports`.
+        3. Find the newest file whose name starts with `wpaint`. If there isn't one, say so here.
+        4. Control-click it, choose Compress, and drag the zip file into this box.
+
+        A freeze report also lists the other apps that were running. If you'd rather not share that, say that you have a report but haven't attached it.
