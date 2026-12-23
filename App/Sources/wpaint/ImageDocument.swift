@@ -173,21 +173,35 @@ final class ImageDocument: NSDocument {
     // A curve or transform may still be open for adjustments. Keep it before anything that
     // the user expects to include it. Autosaving leaves it alone.
 
-    override func save(_ sender: Any?) {
+    /// Keeps an open edit, and then runs `body`.
+    ///
+    /// When a saved document changes, AppKit starts checking that it is safe to autosave,
+    /// and finishes a moment later. Saving, closing or duplicating before then would wait
+    /// for that check while blocking it, and the app would freeze. So take a turn behind it.
+    func finishEditing(then body: @escaping () -> Void) {
+        let hadOpenEdit = isInStep
         willPerformCommand?()
-        super.save(sender)
+        guard hadOpenEdit else { return body() }
+        performActivity(withSynchronousWaiting: false) { finish in
+            finish()
+            body()
+        }
+    }
+
+    override func save(_ sender: Any?) {
+        finishEditing { super.save(sender) }
     }
 
     override func duplicate(_ sender: Any?) {
-        willPerformCommand?()
-        super.duplicate(sender)
+        finishEditing { super.duplicate(sender) }
     }
 
     override func canClose(
         withDelegate delegate: Any, shouldClose: Selector?, contextInfo: UnsafeMutableRawPointer?
     ) {
-        willPerformCommand?()
-        super.canClose(withDelegate: delegate, shouldClose: shouldClose, contextInfo: contextInfo)
+        finishEditing {
+            super.canClose(withDelegate: delegate, shouldClose: shouldClose, contextInfo: contextInfo)
+        }
     }
 
     override func fileWrapper(ofType typeName: String) throws -> FileWrapper {

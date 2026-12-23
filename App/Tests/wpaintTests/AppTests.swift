@@ -128,6 +128,33 @@ struct AppTests {
         #expect(reopened.flattened[7, 7] == red)
     }
 
+    @Test func savingKeepsAnOpenEditWithoutFreezing() async throws {
+        let folder = try temporaryFolder()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let document = makeDocument()
+        let canvas = CanvasView(document: document, settings: makeSettings(.curve))
+        let type = UTType.wpaintProject.identifier
+        try await document.save(to: folder.appending(path: "Test.wpaint"), ofType: type, for: .saveAsOperation)
+
+        #expect(canvas.tools.mouseDown(at: CGPoint(x: 2, y: 3)))
+        canvas.tools.mouseDragged(to: CGPoint(x: 20, y: 3))
+        canvas.tools.mouseUp()
+        #expect(document.isInStep)
+        var isReady = false
+        document.finishEditing { isReady = true }
+        #expect(!document.isInStep)
+        // Saving at this point would freeze: AppKit is still busy with the change.
+        #expect(!isReady)
+        for _ in 0..<100 where !isReady { try await Task.sleep(for: .milliseconds(20)) }
+        #expect(isReady)
+        #expect(document.flattened[10, 3] == red)
+
+        // With nothing open there is nothing to wait for.
+        isReady = false
+        document.finishEditing { isReady = true }
+        #expect(isReady)
+    }
+
     @Test func projectsAreKnownByTheirExtension() throws {
         // The old app may still be installed, and macOS then says the files are its own.
         let ours = UTType.wpaintProject.identifier
