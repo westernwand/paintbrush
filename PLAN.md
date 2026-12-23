@@ -47,7 +47,8 @@ The original SourceForge code sat in `legacy/` while its features were rebuilt, 
 - Unit tests use Swift Testing (`import Testing`). XCTest is avoided because it needs full Xcode. Tests cover: flood fill with tolerance, shape rasterization, airbrush spray, color picking, compositing and blend math, `.wpaint` round-trip, `.ora` import and export.
 
 ## Milestone 2: app shell (built, needs trying out by hand)
-- NSDocument app with autosave/Versions and UTType declarations: `.wpaint` as the native type (exported, `io.github.westernwand.wpaint.document`, conforming to `com.apple.package`), and `.ora` for import and export (done).
+- Files change only when the user saves. Closing or quitting with unsaved changes asks first. A hidden copy of unsaved changes is kept in case of a crash, and deleted after saving or closing (done). This replaces autosave/Versions, decided on 2026-12-23.
+- NSDocument app with UTType declarations: `.wpaint` as the native type (exported, `io.github.westernwand.wpaint.document`, conforming to `com.apple.package`), and `.ora` for import and export (done).
   - Other images, including `.ora`, open as a new, untitled project. Saving can then never flatten layers into the original file. File > Export writes the other formats.
 - Canvas view: Retina-correct, nearest-neighbor pixels at high zoom, pinch/fit zoom, centered canvas, optional grid (done). At 100%, one image pixel is one point.
 - Checkerboard behind transparent areas (done).

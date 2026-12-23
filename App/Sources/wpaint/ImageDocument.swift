@@ -26,7 +26,9 @@ final class ImageDocument: NSDocument {
 
     var contents: PaintDocument { editor.document }
 
-    nonisolated override static var autosavesInPlace: Bool { true }
+    /// The file only changes when the user saves. Closing or quitting asks about unsaved
+    /// changes. `DocumentController` has AppKit keep a separate copy, in case of a crash.
+    nonisolated override static var autosavesInPlace: Bool { false }
 
     /// Always saves as our own type, though the app also opens the one it used to have.
     nonisolated override func writableTypes(for saveOperation: NSDocument.SaveOperationType) -> [String] {
@@ -171,37 +173,40 @@ final class ImageDocument: NSDocument {
     // MARK: Files
 
     // A curve or transform may still be open for adjustments. Keep it before anything that
-    // the user expects to include it. Autosaving leaves it alone.
+    // the user expects to include it. The copy for crashes leaves it out.
 
-    /// Keeps an open edit, and then runs `body`.
-    ///
-    /// When a saved document changes, AppKit starts checking that it is safe to autosave,
-    /// and finishes a moment later. Saving, closing or duplicating before then would wait
-    /// for that check while blocking it, and the app would freeze. So take a turn behind it.
-    func finishEditing(then body: @escaping () -> Void) {
-        let hadOpenEdit = isInStep
-        willPerformCommand?()
-        guard hadOpenEdit else { return body() }
-        performActivity(withSynchronousWaiting: false) { finish in
-            finish()
-            body()
+    /// Keeps the copy for crashes out of sight. AppKit would put it next to the user's file.
+    override func autosave(
+        withImplicitCancellability isCancellable: Bool, completionHandler: @escaping ((any Error)?) -> Void
+    ) {
+        if fileURL != nil, autosavedContentsFileURL == nil,
+            let folder = try? FileManager.default.url(
+                for: .autosavedInformationDirectory, in: .userDomainMask, appropriateFor: nil, create: true) {
+            autosavedContentsFileURL = folder.appending(path: "wpaint \(UUID().uuidString).wpaint")
         }
+        super.autosave(withImplicitCancellability: isCancellable, completionHandler: completionHandler)
+    }
+
+    override func prepareSavePanel(_ savePanel: NSSavePanel) -> Bool {
+        savePanel.isExtensionHidden = false
+        return super.prepareSavePanel(savePanel)
     }
 
     override func save(_ sender: Any?) {
-        finishEditing { super.save(sender) }
+        willPerformCommand?()
+        super.save(sender)
     }
 
     override func duplicate(_ sender: Any?) {
-        finishEditing { super.duplicate(sender) }
+        willPerformCommand?()
+        super.duplicate(sender)
     }
 
     override func canClose(
         withDelegate delegate: Any, shouldClose: Selector?, contextInfo: UnsafeMutableRawPointer?
     ) {
-        finishEditing {
-            super.canClose(withDelegate: delegate, shouldClose: shouldClose, contextInfo: contextInfo)
-        }
+        willPerformCommand?()
+        super.canClose(withDelegate: delegate, shouldClose: shouldClose, contextInfo: contextInfo)
     }
 
     override func fileWrapper(ofType typeName: String) throws -> FileWrapper {

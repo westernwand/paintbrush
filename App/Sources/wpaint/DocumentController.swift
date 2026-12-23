@@ -10,6 +10,15 @@ import UniformTypeIdentifiers
 /// Projects open normally. Other images are imported: they open as a new, untitled
 /// project, so that saving can never flatten layers into the original file.
 final class DocumentController: NSDocumentController {
+    override init() {
+        super.init()
+        // Keep a copy of unsaved changes, away from the user's file, to bring back after a
+        // crash. AppKit deletes it once the document is saved or closed.
+        autosavingDelay = 15
+    }
+
+    required init?(coder: NSCoder) { fatalError("Not used") }
+
     override var defaultType: String? { UTType.wpaintProject.identifier }
 
     /// Goes by the extension, as another app may have declared its own type for it.
