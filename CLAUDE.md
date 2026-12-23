@@ -1,4 +1,4 @@
-# westernwand's Paintbrush
+# wpaint
 
 A new Swift paint app for macOS, a spiritual successor to the original Paintbrush (sourceforge.net/p/paintbrush, by Michael Schreiber).
 
@@ -8,15 +8,15 @@ A new Swift paint app for macOS, a spiritual successor to the original Paintbrus
 - Work through the milestones in order unless the user says otherwise.
 
 ## Fixed decisions (change only if the user asks)
-- Name: **westernwand's Paintbrush**, always with a straight apostrophe (`'`), never `’`.
-- Bundle ID `io.github.westernwand.paintbrush`. Cask token `westernwands-paintbrush`. Swift package and executable `Paintbrush`.
+- Name: **wpaint**, all lowercase, even at the start of a sentence. It was called "westernwand's Paintbrush" up to `v0.1.0`. "Paintbrush" now only means Michael Schreiber's original app.
+- Bundle ID `io.github.westernwand.wpaint`. Cask token `wpaint`. Swift package and executable `wpaint`.
 - Platform: macOS 27 minimum, Apple silicon (arm64) only, with no Intel builds and no availability checks for older macOS.
 - License: GPLv3. Keep the original copyright notices and credit the original app in CREDITS.md.
 - Rendering: Core Graphics. Write our own pixel code only for what it doesn't offer (flood fill, color picking, undo comparisons).
 - Native format: our own package, `.wpaint` (a folder that macOS shows as one file; layout in PLAN.md). OpenRaster (`.ora`) is import and export only. PNG, JPEG, TIFF, BMP, GIF and HEIC are flattened exports.
 - v1 text tool behaves like the legacy one: placed text becomes pixels. Editable text layers come after v1.
 - Distribution is free:
-  - GitHub repo `westernwand/paintbrush`, plus the tap `westernwand/homebrew-tap` (cloned at `~/homebrew-tap`).
+  - GitHub repo `westernwand/wpaint`, plus the tap `westernwand/homebrew-tap` (cloned at `~/homebrew-tap`).
   - The cask is ad-hoc signed. There is no Apple Developer Program account.
   - Never strip quarantine automatically.
 

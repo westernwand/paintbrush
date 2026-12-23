@@ -1,4 +1,4 @@
-// Part of westernwand's Paintbrush.
+// Part of wpaint.
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // Draws the app icon, a hand painting in the style of early Mac icons, and saves it as

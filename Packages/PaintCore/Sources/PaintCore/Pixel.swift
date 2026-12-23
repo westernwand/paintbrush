@@ -1,4 +1,4 @@
-// Part of westernwand's Paintbrush.
+// Part of wpaint.
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /// One sRGB pixel with 8 bits per channel and premultiplied alpha:

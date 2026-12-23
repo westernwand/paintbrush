@@ -10,8 +10,8 @@ set -eu
 
 cd "$(dirname "$0")/.."
 version="${1:-}"
-name="westernwands-paintbrush-$version"
-app="build/westernwand's Paintbrush.app"
+name="wpaint-$version"
+app="build/wpaint.app"
 
 if ! printf '%s\n' "$version" | grep -Eqx '[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?'; then
   echo "Give a version such as 1.2.0 or 1.2.0-beta.1, without a \"v\"." >&2
@@ -37,9 +37,9 @@ ditto -c -k --norsrc --keepParent "$app" "dist/$name.zip"
 check="$(mktemp -d)"
 trap 'rm -rf "$check"' EXIT
 ditto -x -k "dist/$name.zip" "$check"
-unpacked="$check/westernwand's Paintbrush.app"
+unpacked="$check/wpaint.app"
 codesign --verify --strict "$unpacked"
-test "$(lipo -archs "$unpacked/Contents/MacOS/Paintbrush")" = arm64
+test "$(lipo -archs "$unpacked/Contents/MacOS/wpaint")" = arm64
 test "$(plutil -extract CFBundleShortVersionString raw "$unpacked/Contents/Info.plist")" = "$version"
 
 (cd dist && shasum -a 256 "$name.zip" > "$name.zip.sha256")

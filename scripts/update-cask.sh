@@ -6,9 +6,9 @@
 set -eu
 
 version="${1:-}"
-cask="${TAP:-$HOME/homebrew-tap}/Casks/westernwands-paintbrush.rb"
-name="westernwands-paintbrush-$version.zip"
-url="${RELEASES:-https://github.com/westernwand/paintbrush/releases/download}/v$version"
+cask="${TAP:-$HOME/homebrew-tap}/Casks/wpaint.rb"
+name="wpaint-$version.zip"
+url="${RELEASES:-https://github.com/westernwand/wpaint/releases/download}/v$version"
 
 # Test versions such as 1.2.0-beta.1 aren't offered through Homebrew.
 if ! printf '%s\n' "$version" | grep -Eqx '[0-9]+\.[0-9]+\.[0-9]+'; then

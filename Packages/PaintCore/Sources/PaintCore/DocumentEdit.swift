@@ -1,4 +1,4 @@
-// Part of westernwand's Paintbrush.
+// Part of wpaint.
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /// The difference between two versions of a document, holding only what changed.

@@ -2,12 +2,12 @@
 
 ## The original Paintbrush
 
-westernwand's Paintbrush is based on [Paintbrush](https://sourceforge.net/projects/paintbrush/) for Mac OS X by Michael Schreiber.
+wpaint is based on [Paintbrush](https://sourceforge.net/projects/paintbrush/) for Mac OS X by Michael Schreiber.
 
 > Paintbrush
 > Copyright (C) 2007-2019 Michael Schreiber
 
-The original is licensed under the GNU General Public License, version 3 or (at your option) any later version. Its last source is in [`legacy/` at the tag `legacy-reference`](https://github.com/westernwand/paintbrush/tree/legacy-reference/legacy), with its copyright notices intact, and its revision history is part of this repository's Git history.
+The original is licensed under the GNU General Public License, version 3 or (at your option) any later version. Its last source is in [`legacy/` at the tag `legacy-reference`](https://github.com/westernwand/wpaint/tree/legacy-reference/legacy), with its copyright notices intact, and its revision history is part of this repository's Git history.
 
 This is a separate project. It isn't affiliated with or endorsed by the original author.
 

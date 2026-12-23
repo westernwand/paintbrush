@@ -1,4 +1,4 @@
-// Part of westernwand's Paintbrush.
+// Part of wpaint.
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /// The pixels that turn one bitmap into another of the same size.

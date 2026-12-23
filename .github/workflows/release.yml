@@ -72,4 +72,4 @@ jobs:
           END
           case "$version" in *-*) set -- --prerelease ;; *) set -- ;; esac
           gh release create "$TAG" dist/* --draft --verify-tag "$@" \
-            --title "westernwand's Paintbrush $version" --notes-file notes.md
+            --title "wpaint $version" --notes-file notes.md

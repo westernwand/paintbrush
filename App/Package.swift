@@ -2,19 +2,19 @@
 import PackageDescription
 
 let package = Package(
-    name: "Paintbrush",
+    name: "wpaint",
     platforms: [.macOS("27.0")],
     dependencies: [
         .package(path: "../Packages/PaintCore")
     ],
     targets: [
         .executableTarget(
-            name: "Paintbrush",
+            name: "wpaint",
             dependencies: ["PaintCore"],
             swiftSettings: [.defaultIsolation(MainActor.self)]),
         .testTarget(
-            name: "PaintbrushTests",
-            dependencies: ["Paintbrush", "PaintCore"],
+            name: "wpaintTests",
+            dependencies: ["wpaint", "PaintCore"],
             swiftSettings: [.defaultIsolation(MainActor.self)]),
     ]
 )

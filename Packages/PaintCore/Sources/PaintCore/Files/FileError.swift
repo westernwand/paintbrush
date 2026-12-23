@@ -1,4 +1,4 @@
-// Part of westernwand's Paintbrush.
+// Part of wpaint.
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import Foundation
@@ -20,16 +20,16 @@ public enum FileError: Error, Equatable {
 extension FileError: LocalizedError {
     public var errorDescription: String? {
         switch self {
-        case .wrongFormat: "The file isn't in a format that Paintbrush can read."
-        case .newerVersion: "The file was made by a newer version of Paintbrush."
-        case .damaged(let part): "The file is damaged. Paintbrush couldn't read \(part)."
-        case .tooLarge: "The image is too large for Paintbrush."
+        case .wrongFormat: "The file isn't in a format that wpaint can read."
+        case .newerVersion: "The file was made by a newer version of wpaint."
+        case .damaged(let part): "The file is damaged. wpaint couldn't read \(part)."
+        case .tooLarge: "The image is too large for wpaint."
         case .cannotEncode: "The image couldn't be saved in this format."
         }
     }
 
     public var recoverySuggestion: String? {
-        self == .newerVersion ? "Update Paintbrush, and then open the file again." : nil
+        self == .newerVersion ? "Update wpaint, and then open the file again." : nil
     }
 }
 

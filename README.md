@@ -1,8 +1,8 @@
-# westernwand's Paintbrush
+# wpaint
 
 A simple paint app for macOS, written in Swift. It's a spiritual successor to [Paintbrush](https://sourceforge.net/projects/paintbrush/) by Michael Schreiber, with layers and real transparency added.
 
-> **Status: early release.** Version 0.1.0 is out. It's still new, so keep copies of important work, and please [report any problems](https://github.com/westernwand/paintbrush/issues). [PLAN.md](PLAN.md) shows what's planned and what's done.
+> **Status: early release.** Version 0.1.0 is out, under the app's old name, westernwand's Paintbrush. It's still new, so keep copies of important work, and please [report any problems](https://github.com/westernwand/wpaint/issues). [PLAN.md](PLAN.md) shows what's planned and what's done.
 
 ## Features
 
@@ -22,10 +22,10 @@ A simple paint app for macOS, written in Swift. It's a spiritual successor to [P
 With [Homebrew](https://brew.sh):
 
 ```
-brew install --cask westernwand/tap/westernwands-paintbrush
+brew install --cask westernwand/tap/wpaint
 ```
 
-Or download the zip from the [Releases page](https://github.com/westernwand/paintbrush/releases), open it, and move the app to your Applications folder.
+Or download the zip from the [Releases page](https://github.com/westernwand/wpaint/releases), open it, and move the app to your Applications folder.
 
 ### Opening it the first time
 
@@ -49,14 +49,14 @@ Build and open the app:
 
 ```
 scripts/build-app.sh
-open "build/westernwand's Paintbrush.app"
+open "build/wpaint.app"
 ```
 
 Run tests with `scripts/test.sh`, which passes its arguments to `swift test`. It also works around a problem where the Command Line Tools intermittently can't find the Swift Testing macros.
 
 To make a release, push a version tag such as `v1.2.0`. GitHub tests and builds it, and drafts a release to publish by hand. `scripts/release.sh 1.2.0` does the same build locally, and puts the files in `dist/`. After publishing, `scripts/update-cask.sh 1.2.0` points the Homebrew cask at the new release.
 
-The source of the [original Paintbrush](https://sourceforge.net/projects/paintbrush/), in Objective-C, is kept under the tag [`legacy-reference`](https://github.com/westernwand/paintbrush/tree/legacy-reference/legacy).
+The source of the [original Paintbrush](https://sourceforge.net/projects/paintbrush/), in Objective-C, is kept under the tag [`legacy-reference`](https://github.com/westernwand/wpaint/tree/legacy-reference/legacy).
 
 ## License
 

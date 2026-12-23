@@ -45,5 +45,5 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           scripts/build-app.sh release
-          codesign --verify --strict "build/westernwand's Paintbrush.app"
-          test "$(lipo -archs "build/westernwand's Paintbrush.app/Contents/MacOS/Paintbrush")" = arm64
+          codesign --verify --strict "build/wpaint.app"
+          test "$(lipo -archs "build/wpaint.app/Contents/MacOS/wpaint")" = arm64

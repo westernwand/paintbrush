@@ -1,4 +1,4 @@
-# Plan: westernwand's Paintbrush, a Swift successor to Paintbrush
+# Plan: wpaint, a Swift successor to Paintbrush
 
 This file is the project's living plan and its source of truth. When a decision changes or a step is finished, update this file in the same commit. Mark finished items `(done)`.
 
@@ -12,11 +12,11 @@ The original SourceForge code sat in `legacy/` while its features were rebuilt, 
 
 ## Milestone 0: setup
 - Commit the `legacy/` move (done).
-- Create the GitHub repos `westernwand/paintbrush` and `westernwand/homebrew-tap`, and push `main` (done). The old SVN side lines are archived as the tags `archive/svn-1.x`, `archive/svn-2.0` and `archive/svn-3.0`.
+- Create the GitHub repos `westernwand/wpaint` and `westernwand/homebrew-tap`, and push `main` (done). The old SVN side lines are archived as the tags `archive/svn-1.x`, `archive/svn-2.0` and `archive/svn-3.0`.
 - Add `PLAN.md` and `CLAUDE.md` (done).
 - Add the README, LICENSE, CREDITS and .gitignore (done).
 - Add `.gitattributes` with `legacy/** linguist-vendored`, plus a `legacy/README.md` marking it read-only (done).
-- Name: **westernwand's Paintbrush**. Bundle ID `io.github.westernwand.paintbrush`, Homebrew cask token `westernwands-paintbrush`, repo `westernwand/paintbrush`, Swift package and executable `Paintbrush`. Decided: minimum macOS 27 (Liquid Glass design; builds need the macOS 27 SDK, so Xcode 27 or its Command Line Tools locally and on CI runners), GPLv3, our own package (`.wpaint`) as the native format with OpenRaster (`.ora`) for import and export, and Apple silicon (arm64) only: no Intel builds. macOS 27 doesn't run on Intel Macs anyway, so this costs no users.
+- Name: **wpaint** (called "westernwand's Paintbrush" up to `v0.1.0`; renamed on 2026-12-23). Bundle ID `io.github.westernwand.wpaint`, Homebrew cask token `wpaint`, repo `westernwand/wpaint`, Swift package and executable `wpaint`. Decided: minimum macOS 27 (Liquid Glass design; builds need the macOS 27 SDK, so Xcode 27 or its Command Line Tools locally and on CI runners), GPLv3, our own package (`.wpaint`) as the native format with OpenRaster (`.ora`) for import and export, and Apple silicon (arm64) only: no Intel builds. macOS 27 doesn't run on Intel Macs anyway, so this costs no users.
 - Tooling: the installed Command Line Tools (Swift 6.4, macOS 27.3 SDK) already build SwiftUI/AppKit and run Swift Testing. Optional: `brew install gh` + `gh auth login` to manage releases from the terminal. Xcode 27.3 is installed too (done), but stays optional: it's for the visual debugger, Instruments and SwiftUI previews, and the Command Line Tools remain the active toolchain.
 
 ## Milestone 1: PaintCore engine (Swift 6, tested) (done)
@@ -47,7 +47,7 @@ The original SourceForge code sat in `legacy/` while its features were rebuilt, 
 - Unit tests use Swift Testing (`import Testing`). XCTest is avoided because it needs full Xcode. Tests cover: flood fill with tolerance, shape rasterization, airbrush spray, color picking, compositing and blend math, `.wpaint` round-trip, `.ora` import and export.
 
 ## Milestone 2: app shell (built, needs trying out by hand)
-- NSDocument app with autosave/Versions and UTType declarations: `.wpaint` as the native type (exported, `io.github.westernwand.paintbrush.document`, conforming to `com.apple.package`), and `.ora` for import and export (done).
+- NSDocument app with autosave/Versions and UTType declarations: `.wpaint` as the native type (exported, `io.github.westernwand.wpaint.document`, conforming to `com.apple.package`), and `.ora` for import and export (done).
   - Other images, including `.ora`, open as a new, untitled project. Saving can then never flatten layers into the original file. File > Export writes the other formats.
 - Canvas view: Retina-correct, nearest-neighbor pixels at high zoom, pinch/fit zoom, centered canvas, optional grid (done). At 100%, one image pixel is one point.
 - Checkerboard behind transparent areas (done).
@@ -113,7 +113,7 @@ The original SourceForge code sat in `legacy/` while its features were rebuilt, 
 - `scripts/release.sh 1.2.0` tests, builds, signs and zips a release into `dist/`, with its checksum. It works on a local Mac too, so the shortage of runners can't block a release; the files are then attached to a release by hand (done).
 - Release workflow on a version tag such as `v1.2.0` or `v1.2.0-beta.1`: run that script (arm64 only, ad-hoc signed, which is free), and attach the files to a draft GitHub release, to be published by hand (done, in `.github/workflows/release.yml`; tried with `v0.1.0-beta.1`). The tag sets the app's version number. GitHub had no free Mac for `v0.1.0`, so that release was built with the script on a local Mac and published by hand.
 - An app icon: a pixel art hand painting a rainbow wave on a tilted page, a nod to early Mac paint apps, drawn from scratch (done). `swift scripts/draw-icon.swift` redraws it.
-- Own tap `westernwand/homebrew-tap` with `Casks/westernwands-paintbrush.rb` (written, and pointing at `v0.1.0`). Install with `brew install --cask westernwand/tap/westernwands-paintbrush`, which adds the tap automatically.
+- Own tap `westernwand/homebrew-tap` with `Casks/wpaint.rb`. For `v0.1.0` it was `westernwands-paintbrush`; `cask_renames.json` moves people over, and goes out with the first release named wpaint. Install with `brew install --cask westernwand/tap/wpaint`, which adds the tap automatically.
 - `scripts/update-cask.sh 1.2.0` updates the cask's version and sha256 after a release is published (done). Doing it automatically needs a key that lets this repo's workflow write to the tap.
 - Cask contents:
   - `url` pointing at GitHub Releases, plus `sha256`.
