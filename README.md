@@ -2,7 +2,7 @@
 
 A simple paint app for macOS, written in Swift. It's a spiritual successor to [Paintbrush](https://sourceforge.net/projects/paintbrush/) by Michael Schreiber, with layers and real transparency added.
 
-> **Status: early release.** Version 0.1.0 is out, under the app's old name, westernwand's Paintbrush. It's still new, so keep copies of important work, and please [report any problems](https://github.com/westernwand/wpaint/issues). [PLAN.md](PLAN.md) shows what's planned and what's done.
+> **Status: early release.** Version 0.1.1 is out. (Version 0.1.0 was called westernwand's Paintbrush.) It's still new, so keep copies of important work, and please [report any problems](https://github.com/westernwand/wpaint/issues). [PLAN.md](PLAN.md) shows what's planned and what's done.
 
 ## Features
 
