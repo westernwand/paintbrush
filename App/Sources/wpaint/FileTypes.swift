@@ -6,8 +6,13 @@ import UniformTypeIdentifiers
 
 extension UTType {
     /// The app's own format. Declared in Info.plist.
-    static let wpaintProject = UTType(
+    nonisolated static let wpaintProject = UTType(
         exportedAs: "io.github.westernwand.wpaint.document", conformingTo: .package)
+    /// Everything macOS may call a `.wpaint` file. While version 0.1.0 (westernwand's
+    /// Paintbrush) is still on the Mac, they can have the type that it declared.
+    static var wpaintProjects: [UTType] {
+        [.wpaintProject] + [UTType("io.github.westernwand.paintbrush.document")].compactMap(\.self)
+    }
     static let openRaster = UTType(importedAs: "org.openraster.ora", conformingTo: .data)
 }
 

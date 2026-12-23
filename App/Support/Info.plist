@@ -42,6 +42,8 @@
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>io.github.westernwand.wpaint.document</string>
+				<!-- The type that version 0.1.0, westernwand's Paintbrush, declared. -->
+				<string>io.github.westernwand.paintbrush.document</string>
 			</array>
 			<key>LSTypeIsPackage</key>
 			<true/>

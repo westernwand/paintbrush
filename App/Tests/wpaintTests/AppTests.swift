@@ -128,6 +128,16 @@ struct AppTests {
         #expect(reopened.flattened[7, 7] == red)
     }
 
+    @Test func projectsAreKnownByTheirExtension() throws {
+        // The old app may still be installed, and macOS then says the files are its own.
+        let ours = UTType.wpaintProject.identifier
+        for name in ["Test.wpaint", "Test.WPAINT"] {
+            #expect(try DocumentController().typeForContents(of: URL(filePath: "/tmp/\(name)")) == ours)
+        }
+        #expect(UTType.wpaintProjects.first == .wpaintProject)
+        #expect(ImageDocument().writableTypes(for: .saveAsOperation) == [ours])
+    }
+
     @Test(arguments: ExportFormat.allCases)
     func exportingAndImporting(format: ExportFormat) throws {
         let folder = try temporaryFolder()

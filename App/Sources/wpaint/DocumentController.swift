@@ -12,6 +12,12 @@ import UniformTypeIdentifiers
 final class DocumentController: NSDocumentController {
     override var defaultType: String? { UTType.wpaintProject.identifier }
 
+    /// Goes by the extension, as another app may have declared its own type for it.
+    override func typeForContents(of url: URL) throws -> String {
+        if url.pathExtension.lowercased() == "wpaint" { return UTType.wpaintProject.identifier }
+        return try super.typeForContents(of: url)
+    }
+
     override func newDocument(_ sender: Any?) {
         guard let document = NewImageDialog.run() else { return }
         do {
@@ -44,8 +50,9 @@ final class DocumentController: NSDocumentController {
     }
 
     override func makeDocument(withContentsOf url: URL, ofType typeName: String) throws -> NSDocument {
-        guard UTType(typeName)?.conforms(to: .wpaintProject) != true else {
-            return try super.makeDocument(withContentsOf: url, ofType: typeName)
+        let type = try typeForContents(of: url)
+        guard type != UTType.wpaintProject.identifier else {
+            return try super.makeDocument(withContentsOf: url, ofType: type)
         }
         let document = try makeUntitledDocument(ofType: UTType.wpaintProject.identifier) as! ImageDocument
         try document.importFile(at: url)

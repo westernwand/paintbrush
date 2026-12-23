@@ -50,7 +50,7 @@ extension DocumentWindowController {
         panel.message = "Choose images to add as layers"
         panel.prompt = "Add"
         panel.allowsMultipleSelection = true
-        panel.allowedContentTypes = [.image, .wpaintProject, .openRaster]
+        panel.allowedContentTypes = [.image, .openRaster] + UTType.wpaintProjects
         panel.beginSheetModal(for: window) { [weak self] response in
             guard let self, response == .OK else { return }
             let center = CGPoint(x: canvas.bounds.midX, y: canvas.bounds.midY)

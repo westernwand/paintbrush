@@ -4,6 +4,7 @@
 import AppKit
 import PaintCore
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// An open project. It owns the image and its undo history, and tells its canvas what
 /// to redraw.
@@ -26,6 +27,11 @@ final class ImageDocument: NSDocument {
     var contents: PaintDocument { editor.document }
 
     nonisolated override static var autosavesInPlace: Bool { true }
+
+    /// Always saves as our own type, though the app also opens the one it used to have.
+    nonisolated override func writableTypes(for saveOperation: NSDocument.SaveOperationType) -> [String] {
+        [UTType.wpaintProject.identifier]
+    }
 
     override func makeWindowControllers() {
         addWindowController(DocumentWindowController(document: self))
